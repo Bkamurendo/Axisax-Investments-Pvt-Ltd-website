@@ -37,12 +37,28 @@ export const homeFaqs = [
 // Service selector (revised blueprint: lead with product supply and service delivery).
 const services = [
   ['boxes', 'Product Categories & Supply', 'Business, office, medical, cleaning, PPE and other supplies for once-off, bulk and repeat orders.', 'products-supply/'],
-  ['briefcase', 'Business Consultancy', 'Company registration, compliance documentation and business paperwork with clear scope and deliverables.', 'business-consultancy/'],
-  ['shield', 'Axisax Technologies', 'Cybersecurity and VAPT consultancy and contracts, plus our own software and apps in development.', 'technologies/'],
   ['wifi', 'Connectivity & ICT', 'Connectivity, networking and ICT equipment supplied to specification, with setup where agreed.', 'connectivity-ict/'],
   ['building', 'Institutional & Contract Supply', 'Bulk, recurring and multi-category supply for institutions, organisations and contracts.', 'institutional-contract-supply/'],
   ['layers', 'Special Projects', 'Agreed project requirements supplied and delivered, with delivery coordination.', 'special-projects/'],
 ];
+
+// Named divisions of the company (shown separately from services).
+const divisions = [
+  ['shield', 'Axisax Technologies', 'Cybersecurity and VAPT consultancy and contracts, plus our own software and apps in development.', 'technologies/'],
+  ['briefcase', 'Axisax Consultancy', 'Company registration, compliance documentation and business paperwork with clear scope and deliverables.', 'business-consultancy/'],
+  ['catering', 'Axisax Foods', 'The food division of Axisax. Contact us with food product enquiries.', 'foods/'],
+];
+
+const cardList = (L, items, grid) => `<ul class="card-grid ${grid}">${items
+  .map(
+    ([ic, t, d, href]) => `<li class="card card-link card-service">
+      <span class="card-icon">${icon(ic)}</span>
+      <h3><a href="${L(href)}">${t}</a></h3>
+      <p>${d}</p>
+      <span class="card-more" aria-hidden="true">Learn more ${icon('arrow')}</span>
+    </li>`,
+  )
+  .join('')}</ul>`;
 
 // Core capability statements (revised blueprint).
 const capabilities = [
@@ -93,21 +109,15 @@ export default {
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">What we do</p>
-      <h2 id="services-h">Products and services from one company</h2>
+      <h2 id="services-h">Products and services</h2>
       <p>${esc(site.company.supportingLine)} Choose the area that matches what you need.</p>
     </div>
-    <ul class="card-grid card-grid-3">
-      ${services
-        .map(
-          ([ic, t, d, href]) => `<li class="card card-link card-service">
-            <span class="card-icon">${icon(ic)}</span>
-            <h3><a href="${L(href)}">${t}</a></h3>
-            <p>${d}</p>
-            <span class="card-more" aria-hidden="true">Learn more ${icon('arrow')}</span>
-          </li>`,
-        )
-        .join('')}
-    </ul>
+    ${cardList(L, services, 'card-grid-4')}
+    <div class="section-head subsection-head" id="divisions">
+      <h2>Our divisions</h2>
+      <p>Specialist divisions of ${esc(site.company.legalName)}, each focused on its own field.</p>
+    </div>
+    ${cardList(L, divisions, 'card-grid-3')}
   </div>
 </section>
 

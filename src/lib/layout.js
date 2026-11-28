@@ -104,7 +104,6 @@ function footer(L) {
   const c = site.company;
   const k = site.contact;
   const wa = whatsappLink();
-  const cats = publishedCategories().slice(0, 6);
   return `
 <footer class="site-footer">
   <div class="container footer-grid">
@@ -115,17 +114,17 @@ function footer(L) {
     </div>
     <div>
       <h2 class="footer-heading">Services</h2>
-      <ul class="footer-links">${serviceLinks().map(([h, t]) => `<li><a href="${L(h)}">${esc(t)}</a></li>`).join('')}
-        <li><a href="${L('technologies/')}">Axisax Technologies</a></li>
-        <li><a href="${L('foods/')}">Axisax Foods</a></li>
+      <ul class="footer-links">${serviceLinks()
+        .filter(([h]) => h !== 'business-consultancy/')
+        .map(([h, t]) => `<li><a href="${L(h)}">${esc(t)}</a></li>`)
+        .join('')}
+        <li><a href="${L('product-categories/')}">Product Categories</a></li>
         <li><a href="${L('suppliers-partnerships/')}">Suppliers &amp; Partnerships</a></li>
       </ul>
     </div>
     <div>
-      <h2 class="footer-heading">Categories</h2>
-      <ul class="footer-links">${cats.map((x) => `<li><a href="${L(`product-categories/${x.slug}/`)}">${esc(x.name)}</a></li>`).join('')}
-        <li><a href="${L('product-categories/')}">All categories</a></li>
-      </ul>
+      <h2 class="footer-heading">Divisions</h2>
+      <ul class="footer-links">${divisionLinks().map(([h, t]) => `<li><a href="${L(h)}">${esc(t)}</a></li>`).join('')}</ul>
     </div>
     <div>
       <h2 class="footer-heading">Contact</h2>
