@@ -1,5 +1,5 @@
 import { site } from '../data/site.js';
-import { publishedCategories } from '../data/categories.js';
+import { publishedCategories, featuredCategories } from '../data/categories.js';
 import { icon } from './icons.js';
 
 export const esc = (s) =>
@@ -113,12 +113,19 @@ function footer(L) {
       <p class="muted-light">Company number: ${esc(c.number)}</p>
     </div>
     <div>
+      <h2 class="footer-heading">Products</h2>
+      <ul class="footer-links">
+        <li><a href="${L('products-supply/')}">Product Supply</a></li>
+        <li><a href="${L('product-categories/')}">All Product Categories</a></li>
+        ${featuredCategories().map((c) => `<li><a href="${L(`product-categories/${c.slug}/`)}">${esc(c.name)}</a></li>`).join('')}
+      </ul>
+    </div>
+    <div>
       <h2 class="footer-heading">Services</h2>
       <ul class="footer-links">${serviceLinks()
-        .filter(([h]) => h !== 'business-consultancy/')
+        .filter(([h]) => !['products-supply/', 'business-consultancy/'].includes(h))
         .map(([h, t]) => `<li><a href="${L(h)}">${esc(t)}</a></li>`)
         .join('')}
-        <li><a href="${L('product-categories/')}">Product Categories</a></li>
         <li><a href="${L('suppliers-partnerships/')}">Suppliers &amp; Partnerships</a></li>
       </ul>
     </div>

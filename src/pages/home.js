@@ -36,7 +36,6 @@ export const homeFaqs = [
 
 // Service selector (revised blueprint: lead with product supply and service delivery).
 const services = [
-  ['boxes', 'Product Categories & Supply', 'Business, office, medical, cleaning, PPE and other supplies for once-off, bulk and repeat orders.', 'products-supply/'],
   ['wifi', 'Connectivity & ICT', 'Connectivity, networking and ICT equipment supplied to specification, with setup where agreed.', 'connectivity-ict/'],
   ['building', 'Institutional & Contract Supply', 'Bulk, recurring and multi-category supply for institutions, organisations and contracts.', 'institutional-contract-supply/'],
   ['layers', 'Special Projects', 'Agreed project requirements supplied and delivered, with delivery coordination.', 'special-projects/'],
@@ -105,14 +104,28 @@ export default {
   </div>
 </section>
 
+<section class="section section-tint" id="products" aria-labelledby="cats-h">
+  <div class="container">
+    <div class="section-head section-head-split">
+      <div>
+        <p class="eyebrow">Products</p>
+        <h2 id="cats-h">Products &amp; supplies</h2>
+        <p>Availability, lead time and price for each item are confirmed on your quotation.</p>
+      </div>
+      <a class="btn btn-secondary" href="${L('product-categories/')}">All categories</a>
+    </div>
+    ${categoryCards(L, featuredCategories())}
+  </div>
+</section>
+
 <section class="section" id="services" aria-labelledby="services-h">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow">What we do</p>
-      <h2 id="services-h">Products and services</h2>
-      <p>${esc(site.company.supportingLine)} Choose the area that matches what you need.</p>
+      <p class="eyebrow">Services</p>
+      <h2 id="services-h">Our services</h2>
+      <p>Services delivered by Axisax, with clear scope and deliverables.</p>
     </div>
-    ${cardList(L, services, 'card-grid-4')}
+    ${cardList(L, services, 'card-grid-3')}
     <div class="section-head subsection-head" id="divisions">
       <h2>Our divisions</h2>
       <p>Specialist divisions of ${esc(site.company.legalName)}, each focused on its own field.</p>
@@ -121,19 +134,6 @@ export default {
   </div>
 </section>
 
-<section class="section section-tint" aria-labelledby="cats-h">
-  <div class="container">
-    <div class="section-head section-head-split">
-      <div>
-        <p class="eyebrow">Products &amp; supplies</p>
-        <h2 id="cats-h">Featured product categories</h2>
-        <p>Availability, lead time and price for each item are confirmed on your quotation.</p>
-      </div>
-      <a class="btn btn-secondary" href="${L('product-categories/')}">All categories</a>
-    </div>
-    ${categoryCards(L, featuredCategories())}
-  </div>
-</section>
 
 <section class="section" aria-labelledby="how-h">
   <div class="container">

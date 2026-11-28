@@ -427,7 +427,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(201, 162, 39
 .site-footer a:hover { color: var(--white); text-decoration: underline; }
 .footer-grid { display: grid; gap: 32px; padding-bottom: 40px; }
 @media (min-width: 700px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1000px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; } }
+@media (min-width: 1000px) { .footer-grid { grid-template-columns: 1.3fr 1.1fr 1fr 1fr 1.2fr; gap: 28px; } }
 .footer-logo { display: block; height: 48px; width: auto; margin-bottom: 16px; }
 .footer-about p { margin-bottom: .5em; }
 .footer-heading { color: var(--white); font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 14px; }
