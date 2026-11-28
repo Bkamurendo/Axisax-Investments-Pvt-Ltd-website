@@ -183,14 +183,35 @@
   }
 
   // FormSubmit's AJAX endpoint takes JSON; other providers get multipart data.
+  // For FormSubmit, fields are sent with readable labels (e.g. "Customer type")
+  // and option text instead of codes, so the notification email is easy to read.
+  var KEY_OVERRIDES = { consent: 'Agreed to Privacy Notice', request_documents: 'Include company documents' };
+
+  function readableKey(el) {
+    if (KEY_OVERRIDES[el.name]) return KEY_OVERRIDES[el.name];
+    var label = labelText(el);
+    var item = el.name.match(/^item_(\d+)_/);
+    return item ? 'Item ' + item[1] + ': ' + label : label;
+  }
+
   function requestFor(form, endpoint) {
     var data = new FormData(form);
     if (!/formsubmit\.co\/ajax\//.test(endpoint)) return { method: 'POST', body: data, headers: { Accept: 'application/json' } };
     var json = {};
     data.forEach(function (v, k) {
-      if (typeof v !== 'string') return;
-      json[k] = k in json ? json[k] + ' | ' + v : v;
+      if (typeof v === 'string' && k.charAt(0) === '_') json[k] = v;
     });
+    fields(form).forEach(function (el) {
+      if (el.type === 'file') return;
+      if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
+      var v = el.tagName === 'SELECT' ? (el.value ? el.options[el.selectedIndex].text : '') : (el.value || '').trim();
+      if (el.type === 'checkbox' && KEY_OVERRIDES[el.name]) v = 'Yes';
+      if (!v) return;
+      var key = readableKey(el);
+      json[key] = key in json ? json[key] + ' | ' + v : v;
+    });
+    var email = $('input[name="email"]', form);
+    if (email && email.value) json._replyto = email.value.trim();
     return { method: 'POST', body: JSON.stringify(json), headers: { 'Content-Type': 'application/json', Accept: 'application/json' } };
   }
 
