@@ -45,7 +45,6 @@ function divisionLinks() {
 function nav(L, current) {
   const isCurrent = (p) => (current === p ? ' aria-current="page"' : '');
   const inSection = (prefixes) => prefixes.some((p) => current.startsWith(p));
-  const cats = publishedCategories();
   const sub = (id, label, active, items, footer = '') => `
       <li class="nav-item has-sub">
         <button class="nav-link sub-toggle${active ? ' is-active' : ''}" type="button" aria-expanded="false" aria-controls="${id}">
@@ -64,7 +63,7 @@ function nav(L, current) {
         'sub-products',
         'Products',
         inSection(['product-categories', 'products-supply']),
-        [['products-supply/', 'Product Supply overview'], ['product-categories/', 'All product categories'], ...cats.map((c) => [`product-categories/${c.slug}/`, c.name])],
+        [['products-supply/', 'Product Supply overview'], ...featuredCategories().map((c) => [`product-categories/${c.slug}/`, c.name]), ['product-categories/', 'All product categories →']],
       )}
       ${sub('sub-services', 'Services', inSection(['connectivity', 'institutional', 'special-projects', 'construction']), serviceLinks().filter(([h]) => !['products-supply/', 'business-consultancy/'].includes(h)))}
       ${sub('sub-divisions', 'Divisions', inSection(['technologies', 'foods', 'business-consultancy']), divisionLinks())}
