@@ -160,17 +160,19 @@
     return { html: html, text: text };
   }
 
-  function showStatus(form, type, title, body, withFallback) {
+  function showStatus(form, type, title, body, withFallback, detail) {
     var status = $('.form-status', form);
     var fb = withFallback ? fallbackButtons(form) : null;
     var hasFiles = filesOf(form).length > 0;
     status.innerHTML =
       '<div class="notice notice-' + type + '" tabindex="-1" role="' + (type === 'success' ? 'status' : 'alert') + '">' +
       '<h2 class="notice-title"></h2><p class="notice-body"></p>' +
+      (detail ? '<p class="small notice-detail"></p>' : '') +
       (fb ? '<p>' + fb.html + '</p>' + (hasFiles ? '<p class="small">Please attach your files to the email yourself; they cannot be added automatically.</p>' : '') : '') +
       '</div>';
     $('.notice-title', status).textContent = title;
     $('.notice-body', status).textContent = body;
+    if (detail) $('.notice-detail', status).textContent = 'Technical details: ' + detail;
     var copy = $('[data-copy]', status);
     if (copy) {
       copy.addEventListener('click', function () {
@@ -234,13 +236,15 @@
         syncItems(form);
         showStatus(form, 'success', 'Thank you – your enquiry has been sent', 'We have received your details and will contact you using the information you provided.', false);
       })
-      .catch(function () {
+      .catch(function (err) {
+        // Show the form service's own reason (e.g. activation pending) to help diagnose problems.
         showStatus(
           form,
           'error',
           'Sorry, your enquiry could not be sent',
           'Nothing has been submitted. Please check your connection and try again, or send your details by email or WhatsApp instead.',
           true,
+          err && err.message ? String(err.message).slice(0, 300) : '',
         );
       })
       .then(function () {
