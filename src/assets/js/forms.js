@@ -58,7 +58,7 @@
       return '';
     }
     if (el.type === 'file') {
-      var max = parseFloat(el.getAttribute('data-max-mb') || '5') * 1024 * 1024;
+      var max = parseFloat(el.getAttribute('data-max-mb') || '4') * 1024 * 1024;
       var bad = Array.prototype.slice.call(el.files || []).filter(function (f) {
         return ALLOWED.indexOf(f.name.split('.').pop().toLowerCase()) === -1;
       });
@@ -182,9 +182,8 @@
     $('.notice', status).focus();
   }
 
-  // FormSubmit's AJAX endpoint takes JSON; other providers get multipart data.
-  // For FormSubmit, fields are sent with readable labels (e.g. "Customer type")
-  // and option text instead of codes, so the notification email is easy to read.
+  // Fields are sent with readable labels (e.g. "Customer type") and option
+  // text instead of codes, so the notification email is easy to read.
   var KEY_OVERRIDES = { consent: 'Agreed to Privacy Notice', request_documents: 'Include company documents' };
 
   function readableKey(el) {
@@ -194,13 +193,10 @@
     return item ? 'Item ' + item[1] + ': ' + label : label;
   }
 
-  function requestFor(form, endpoint) {
-    var data = new FormData(form);
-    if (!/formsubmit\.co\/ajax\//.test(endpoint)) return { method: 'POST', body: data, headers: { Accept: 'application/json' } };
-    var json = {};
-    data.forEach(function (v, k) {
-      if (typeof v === 'string' && k.charAt(0) === '_') json[k] = v;
-    });
+  // Ordered [label, value] pairs for every filled-in field (files excluded).
+  function readablePairs(form) {
+    var pairs = [];
+    var index = {};
     fields(form).forEach(function (el) {
       if (el.type === 'file') return;
       if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
@@ -208,19 +204,94 @@
       if (el.type === 'checkbox' && KEY_OVERRIDES[el.name]) v = 'Yes';
       if (!v) return;
       var key = readableKey(el);
-      json[key] = key in json ? json[key] + ' | ' + v : v;
+      if (key in index) pairs[index[key]][1] += ' | ' + v;
+      else index[key] = pairs.push([key, v]) - 1;
     });
-    var email = $('input[name="email"]', form);
-    if (email && email.value) json._replyto = email.value.trim();
+    return pairs;
+  }
+
+  function fieldValue(form, name) {
+    var el = $('[name="' + name + '"]', form);
+    return el ? (el.value || '').trim() : '';
+  }
+
+  // Primary route: the site's own enquiry handler (branded emails, attachments).
+  function primaryRequest(form) {
+    var body = new FormData();
+    body.append('_form', form.getAttribute('data-form-name'));
+    body.append('_honey', fieldValue(form, '_honey'));
+    body.append('_payload', JSON.stringify(readablePairs(form)));
+    body.append('_reply_name', fieldValue(form, 'name'));
+    body.append('_reply_email', fieldValue(form, 'email'));
+    body.append('_consent', ($('input[name="consent"]', form) || {}).checked ? 'yes' : '');
+    filesOf(form).forEach(function (f) { body.append('attachments', f, f.name); });
+    return { method: 'POST', body: body, headers: { Accept: 'application/json' } };
+  }
+
+  // Fallback route: FormSubmit's AJAX endpoint takes JSON.
+  function formSubmitRequest(form) {
+    var json = {};
+    new FormData(form).forEach(function (v, k) {
+      if (typeof v === 'string' && k.charAt(0) === '_') json[k] = v;
+    });
+    readablePairs(form).forEach(function (p) { json[p[0]] = p[1]; });
+    var email = fieldValue(form, 'email');
+    if (email) json._replyto = email;
     return { method: 'POST', body: JSON.stringify(json), headers: { 'Content-Type': 'application/json', Accept: 'application/json' } };
   }
 
+  function readJson(res) {
+    return res.json().catch(function () { return {}; });
+  }
+
+  function sendViaFormSubmit(form, endpoint) {
+    // Files can't go through FormSubmit's AJAX endpoint: submit the form
+    // normally instead. FormSubmit only redirects to our thank-you page once
+    // it has accepted the submission.
+    if (filesOf(form).length) {
+      $('input[name="_next"]', form).value = new URL(form.getAttribute('data-thanks'), window.location.href).href;
+      HTMLFormElement.prototype.submit.call(form);
+      return new Promise(function () {}); // the page is navigating away
+    }
+    return fetch(endpoint, formSubmitRequest(form)).then(function (res) {
+      return readJson(res).then(function (data) {
+        // FormSubmit answers 200 with success "false" e.g. before activation.
+        if (!res.ok || data.success === false || data.success === 'false') throw new Error(data.message || 'HTTP ' + res.status);
+        return {};
+      });
+    });
+  }
+
+  function send(form) {
+    var primary = form.getAttribute('data-primary');
+    var fallback = form.getAttribute('data-endpoint');
+    if (!primary) return sendViaFormSubmit(form, fallback);
+    return fetch(primary, primaryRequest(form))
+      .then(
+        function (res) {
+          return readJson(res).then(function (data) { return { res: res, data: data }; });
+        },
+        function () {
+          return { res: { ok: false, status: 0 }, data: {} }; // network failure
+        },
+      )
+      .then(function (r) {
+        // Handler unavailable, not set up, overloaded or unable to deliver
+        // (any 5xx, too-large 413, missing 404, or no response): the enquiry
+        // was not sent, so use FormSubmit and it still arrives.
+        var s = r.res.status;
+        var unavailable = s === 0 || s === 404 || s === 413 || s >= 500;
+        if (unavailable && fallback) return sendViaFormSubmit(form, fallback);
+        if (!r.res.ok || r.data.ok !== true) throw new Error(r.data.message || 'HTTP ' + s);
+        return r.data;
+      });
+  }
+
   function submit(form) {
-    var endpoint = form.getAttribute('data-endpoint');
     var btn = $('button[type="submit"]', form);
     var label = btn.textContent;
 
-    if (!endpoint) {
+    if (!form.getAttribute('data-primary') && !form.getAttribute('data-endpoint')) {
       showStatus(
         form,
         'warn',
@@ -235,30 +306,16 @@
     btn.textContent = 'Sending…';
     $('.form-status', form).innerHTML = '';
 
-    // Files can't go through FormSubmit's AJAX endpoint: submit the form
-    // normally instead. FormSubmit only redirects to our thank-you page once
-    // it has accepted the submission.
-    if (/formsubmit\.co\/ajax\//.test(endpoint) && filesOf(form).length) {
-      $('input[name="_next"]', form).value = new URL(form.getAttribute('data-thanks'), window.location.href).href;
-      HTMLFormElement.prototype.submit.call(form);
-      return;
-    }
-
-    fetch(endpoint, requestFor(form, endpoint))
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (data) {
-          // FormSubmit answers 200 with success "false" e.g. before activation.
-          if (!res.ok || data.success === false || data.success === 'false' || data.ok === false) throw new Error(data.message || 'HTTP ' + res.status);
-        });
-      })
-      .then(function () {
+    send(form)
+      .then(function (result) {
         form.reset();
         $$('[data-line-item]', form).slice(1).forEach(function (n) { n.remove(); });
         syncItems(form);
-        showStatus(form, 'success', 'Thank you – your enquiry has been sent', 'We have received your details and will contact you using the information you provided.', false);
+        var ref = result && result.reference ? ' Your reference is ' + result.reference + '.' : '';
+        showStatus(form, 'success', 'Thank you – your enquiry has been sent', 'We have received your details and will contact you using the information you provided.' + ref, false);
       })
       .catch(function (err) {
-        // Show the form service's own reason (e.g. activation pending) to help diagnose problems.
+        // Show the service's own reason (e.g. activation pending) to help diagnose problems.
         showStatus(
           form,
           'error',

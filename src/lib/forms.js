@@ -89,7 +89,7 @@ export function fileInput({ name, label, hint }) {
     label,
     type: 'file',
     hint,
-    attrs: 'multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png" data-max-mb="5"',
+    attrs: 'multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png" data-max-mb="4"',
   });
 }
 
@@ -111,7 +111,7 @@ export function formShell({ id, name, endpoint, submitLabel, subject, fields, L 
   // redirects to the thank-you page only after accepting the submission.
   const action = endpoint.replace('formsubmit.co/ajax/', 'formsubmit.co/');
   return `
-<form class="enquiry-form" id="${id}" data-form-name="${esc(name)}" data-endpoint="${esc(endpoint)}" data-thanks="${L('thank-you/')}" data-email="${esc(site.contact.email)}" data-whatsapp="${esc(wa)}"
+<form class="enquiry-form" id="${id}" data-form-name="${esc(name)}" data-primary="${esc(site.forms.primary || '')}" data-endpoint="${esc(endpoint)}" data-thanks="${L('thank-you/')}" data-email="${esc(site.contact.email)}" data-whatsapp="${esc(wa)}"
   ${endpoint ? `action="${esc(action)}" method="post" enctype="multipart/form-data"` : ''} novalidate>
   <noscript><div class="notice notice-warn"><p><strong>JavaScript is turned off.</strong> ${endpoint ? 'You can still submit this form.' : `Please email your enquiry to <a href="mailto:${site.contact.email}">${site.contact.email}</a> or call ${site.contact.phoneDisplay}.`}</p></div></noscript>
   <div class="error-summary" tabindex="-1" role="alert" hidden>

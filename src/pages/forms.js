@@ -101,7 +101,7 @@ ${pageHero({ eyebrow: 'Get a quotation', title: 'Request a Supply or Service Quo
         ${radios({ name: 'fulfilment', legend: 'Delivery, collection or installation', options: ['Delivery', 'Collection', 'Installation or setup needed', 'Not sure yet'] })}
 
         <h2 class="form-section">4. Attachments and notes</h2>
-        ${fileInput({ name: 'attachments', label: 'Attachments', hint: 'BOQ, specification sheet, product photo or RFQ document. PDF, Word, Excel, CSV, JPG or PNG; up to 5 MB in total.' })}
+        ${fileInput({ name: 'attachments', label: 'Attachments', hint: 'BOQ, specification sheet, product photo or RFQ document. PDF, Word, Excel, CSV, JPG or PNG; up to 4 MB in total.' })}
         ${textarea({ name: 'notes', label: 'Anything else we should know?', rows: 4, hint: 'For example: submission deadline, budget, reference number or preferred brands. For security work, do not include passwords, credentials or vulnerability details.' })}
         <div class="field">
           <label class="choice" for="f-request_documents"><input type="checkbox" id="f-request_documents" name="request_documents" value="yes"><span>Please include company registration documents with the quotation.</span></label>
@@ -174,7 +174,7 @@ ${pageHero(
         </div>
 
         <h2 class="form-section">4. Documents</h2>
-        ${fileInput({ name: 'catalogue', label: 'Catalogue and wholesale price list', hint: 'PDF, Word, Excel, CSV, JPG or PNG; up to 5 MB in total across all attachments.' })}
+        ${fileInput({ name: 'catalogue', label: 'Catalogue and wholesale price list', hint: 'PDF, Word, Excel, CSV, JPG or PNG; up to 4 MB in total across all attachments.' })}
         ${fileInput({ name: 'quality_documents', label: 'Quality, regulatory or authorisation documents', hint: 'For example: certificates, registrations or distributor authorisation letters.' })}
         ${textarea({ name: 'message', label: 'Message', rows: 4 })}
         ${consent(L, 'I agree that Axisax may store and use these details to assess and contact my company about supply opportunities.')}`,

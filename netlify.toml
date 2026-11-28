@@ -7,3 +7,10 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# Enquiry handler (netlify/functions/enquiry.mjs), served at /api/enquiry.
+# Set RESEND_API_KEY under Site configuration → Environment variables to
+# turn on branded emails; see README → Forms.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

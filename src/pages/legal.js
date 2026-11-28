@@ -32,6 +32,7 @@ ${pageHero({ title: 'Privacy Notice', lead: `Last updated: ${LAST_UPDATED}`, cru
     <h2>How we use your information</h2>
     <ul>
       <li>to respond to enquiries and prepare quotations;</li>
+      <li>to send you an automatic confirmation email, with a reference number, when you submit a form;</li>
       <li>to supply products and deliver services, including ordering items from our suppliers where needed;</li>
       <li>to process, deliver and follow up on orders you confirm;</li>
       <li>to assess and contact suppliers and partners;</li>

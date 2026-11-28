@@ -55,23 +55,30 @@ Features: responsive layout and mobile menu, keyboard and screen-reader support,
 
 Run `npm run check` after editing.
 
-## Forms (FormSubmit — one activation step needed)
+## Forms and enquiry emails
 
-All three forms send to **bkamurendo.work1@gmail.com** through [FormSubmit](https://formsubmit.co), a free service that needs no account. **Before submissions arrive, the inbox owner must activate them once:**
+Enquiries are handled by the site's own function, `netlify/functions/enquiry.mjs` (served at `/api/enquiry`). It sends **branded Axisax emails** through [Resend](https://resend.com):
 
-1. After the site is live, submit a test enquiry through each form on the live site.
-2. FormSubmit emails an **"Activate Form"** link to bkamurendo.work1@gmail.com (check spam too). Click it.
-3. Submit another test, including one with an attachment, and confirm the email arrives.
+- **To Axisax** (`MAIL_TO`, default bkamurendo.work1@gmail.com): a branded notification with a reference number, the customer's details, an items table, any attachments, and Reply and WhatsApp buttons. Replying goes straight to the customer.
+- **To the customer:** a short branded confirmation with the same reference number. It never repeats what they typed, so the form can't be used to send spam to other people.
 
-Until activation, visitors are told their enquiry **could not be sent** and are offered pre-filled email and WhatsApp messages instead. The site only confirms that an enquiry was sent once FormSubmit reports success (Blueprint §8).
+The email designs are in `netlify/lib/email-templates.mjs`. Run `npm test` to check the handler; set `PREVIEW_DIR=some/folder` to also save the rendered emails.
 
-How it works:
-- Text-only submissions are sent in the background, and the visitor sees the result on the same page.
-- Submissions with attachments (5 MB in total at most) are posted directly to FormSubmit, which may show a quick spam check and then redirects to `/thank-you/` only after accepting the submission.
-- Spam protection comes from FormSubmit's `_honey` honeypot field, plus FormSubmit's CAPTCHA on direct posts.
-- Emails arrive as a table, with the visitor's address set as reply-to.
+**Fallback:** until `RESEND_API_KEY` is set, the handler reports "not configured" and the forms automatically use FormSubmit instead (already activated for www.axisaxinvestments.co.zw), so enquiries keep arriving. The site only says an enquiry was sent once a service confirms it (Blueprint §8). If sending fails, the visitor sees the reason and is offered pre-filled email and WhatsApp messages.
 
-**Changing the address or provider:** edit `forms` in `src/data/site.js`. After activation, FormSubmit also offers a random alias you can use in place of the email address in the URL. To switch to another provider (e.g. Formspree, which adds a dashboard), paste its endpoint URLs there instead. Leaving an endpoint empty turns that form's online sending off.
+### Turning on branded emails (one-off setup)
+
+1. **Create a free Resend account** at resend.com.
+2. **Add the domain:** in Resend, go to **Domains → Add domain** and enter `axisaxinvestments.co.zw`.
+3. **Add the DNS records** Resend shows (usually an MX and a TXT record on `send`, and a DKIM TXT record on `resend._domainkey`). Add each one in the domain's **DNS Manager** at the registrar. Leave "Cloudflare proxy" unticked. Then click **Verify** in Resend; it can take a few minutes to a few hours.
+4. **Create an API key:** in Resend, go to **API Keys → Create API key**, with sending access.
+5. **Add it to Netlify:** in **Site configuration → Environment variables**, add `RESEND_API_KEY` with that key. Optional variables:
+   - `MAIL_TO`: where enquiries go (default bkamurendo.work1@gmail.com);
+   - `MAIL_FROM`: the sender (default `Axisax Website <enquiries@axisaxinvestments.co.zw>`);
+   - `SEND_CONFIRMATION=false`: turns off customer confirmations.
+6. **Redeploy:** go to **Deploys → Trigger deploy**, then send a test from each form, including one with an attachment.
+
+Spam protection: a hidden honeypot field, an origin check (only the Axisax site may post), and limits on file types and sizes (PDF, Word, Excel, CSV, JPG, PNG; 4 MB in total).
 
 ## Deployment (no GitHub Actions needed)
 

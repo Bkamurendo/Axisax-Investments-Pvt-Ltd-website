@@ -46,6 +46,10 @@ export const site = {
   // sent and offer email/WhatsApp instead. The site never claims an enquiry
   // was submitted unless the endpoint confirms success (Blueprint §8).
   forms: {
+    // Primary: the site's own handler (netlify/functions/enquiry.mjs), which
+    // sends branded emails via Resend. Until RESEND_API_KEY is set in Netlify
+    // it reports "not configured" and the forms fall back to FormSubmit below.
+    primary: '/api/enquiry',
     quote: 'https://formsubmit.co/ajax/bkamurendo.work1@gmail.com',
     supplier: 'https://formsubmit.co/ajax/bkamurendo.work1@gmail.com',
     contact: 'https://formsubmit.co/ajax/bkamurendo.work1@gmail.com',
