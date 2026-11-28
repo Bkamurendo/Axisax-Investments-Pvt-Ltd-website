@@ -34,13 +34,16 @@ Upload the contents of `dist/` to any web host, or let the included GitHub Actio
 | Construction & Property Services (**off by default**) | `/construction-property-services/` |
 | Suppliers & Partnerships (supplier form) | `/suppliers-partnerships/` |
 | Request a Quote (RFQ form) | `/request-a-quote/` |
+| Request a VAPT Quote (security scoping form) | `/request-a-vapt-quote/` |
+| Submit a Tender or RFQ (tender form) | `/submit-a-tender/` |
+| Axisax Foods register-interest form | `/foods/register-interest/` |
 | Contact (contact form) | `/contact/` |
 | Privacy Notice, Terms & Conditions | `/privacy-notice/`, `/terms-and-conditions/` |
 | Thank-you page, 404 page, `sitemap.xml`, `robots.txt` | |
 
 Old addresses (`/general-supplies-procurement/`, `/institutional-project-procurement/`) redirect to their replacements on Netlify.
 
-Features: responsive layout and mobile menu, keyboard and screen-reader support, skip link, accessible form errors, SEO titles and descriptions, canonical URLs, Organization and FAQ structured data, and a print stylesheet. Category links pre-select the category on the quote form (e.g. `/request-a-quote/?category=cleaning-hygiene`), and the RFQ form supports up to 20 line items plus attachments.
+Features: responsive layout and mobile menu, keyboard and screen-reader support, skip link, accessible form errors, SEO titles and descriptions, canonical URLs, Organization and FAQ structured data, and a print stylesheet. Category links pre-select the category on the quote form (e.g. `/request-a-quote/?category=cleaning-hygiene`), and the RFQ form supports up to 20 line items plus attachments. The quote form changes its questions to suit the category: product supply (items and delivery), services (business consultancy, software), projects (special projects, connectivity & ICT, construction) and contract or tender details (institutional supply and projects). The groups are set in `CATEGORY_GROUPS` in `src/pages/forms.js`. Business Consultancy asks follow-up questions for the service chosen (e.g. proposed names for a company registration), and Connectivity & ICT adds a short site survey; sections use `data-show-for` (category) and `data-show-when` (another answer). Security testing has its own scoping form at `/request-a-vapt-quote/`, formal tenders go to `/submit-a-tender/`, and Axisax Foods uses `/foods/register-interest/`; old `?category=cybersecurity-vapt` and `?category=foods` links redirect to them.
 
 ## Where to edit things
 
@@ -54,6 +57,21 @@ Features: responsive layout and mobile menu, keyboard and screen-reader support,
 | Logos and icons | Originals in `brand/` (not published). Web copies in `src/assets/img/` |
 
 Run `npm run check` after editing.
+
+## Search engines (SEO)
+
+Every page has a search-friendly title and description (checked by `npm run check`), a canonical link and, where it shows breadcrumbs, matching breadcrumb data. The home page describes the business (address, phone, area served) and service pages describe their services, so search engines can show richer results. The Netlify address redirects to the main domain, so only one copy is indexed.
+
+Settings are in `seo` in `src/data/site.js`:
+- Google Search Console is verified with the file `src/root/google6fc083dcbe7ce6f5.html`, served at the site root. Keep it, or verification is lost. Files in `src/root/` are copied to the site root unchanged.
+- `googleVerification` / `bingVerification`: paste the code from Google Search Console or Bing Webmaster Tools (HTML-tag method), deploy, then click Verify and submit `sitemap.xml`.
+- `profiles`: the full addresses of official LinkedIn, Facebook or other profiles.
+- `region`: the province of the registered address.
+- `googleReviewUrl` / `googleProfileUrl`: the Google Business Profile review link (shown on the Contact page and in the footer) and its Share link (links the address to Google Maps and tells search engines the profile belongs to this website).
+
+## Guides
+
+Articles live in `src/pages/guides.js` at `/guides/…`. A guide with `published: false` is a draft: it can be read on a preview, but it is hidden from search engines, the sitemap, the guides list and the footer, and it shows a "facts to confirm" box. To publish one, check each item in its `confirm` list, edit the text if needed, update `reviewed` to today's date and set `published: true`. The guides page and footer link appear once at least one guide is published.
 
 ## Forms and enquiry emails
 

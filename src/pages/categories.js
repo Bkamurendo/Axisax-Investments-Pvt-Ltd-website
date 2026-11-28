@@ -4,7 +4,7 @@ import { esc, pageHero, ctaBand, checkList, categoryCards } from '../lib/layout.
 
 const index = {
   path: 'product-categories/',
-  title: 'Product Categories',
+  title: 'Product Categories – Supplies Across Zimbabwe',
   description:
     'Products Axisax supplies in Zimbabwe: medical, office and POS, cleaning, PPE, education, packaging, electrical, hardware, agriculture, catering and more.',
   body: (L) => `

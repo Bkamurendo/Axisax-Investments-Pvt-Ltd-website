@@ -61,6 +61,20 @@ function subjectFor({ kind, name, fields, ref }) {
     const cat = flat(pick(fields, /^Product category or service$/));
     return `Quote request – ${cat ? cat + ' – ' : ''}${name} [${ref}]`;
   }
+  if (kind === 'tender') {
+    const tref = flat(pick(fields, /^Tender or RFQ reference$/));
+    const org = flat(pick(fields, /^Organisation name$/));
+    const closes = flat(prettyDate(pick(fields, /^Closing date$/)));
+    return `Tender / RFQ – ${tref ? tref + ' – ' : ''}${org || name}${closes ? ' – closes ' + closes : ''} [${ref}]`;
+  }
+  if (kind === 'foods') {
+    const buyer = flat(pick(fields, /^Type of buyer$/));
+    return `Axisax Foods interest – ${buyer ? buyer + ' – ' : ''}${name} [${ref}]`;
+  }
+  if (kind === 'vapt') {
+    const org = flat(pick(fields, /^Organisation name$/));
+    return `VAPT scoping request – ${org ? org + ' – ' : ''}${name} [${ref}]`;
+  }
   if (kind === 'supplier') return `Supplier enquiry – ${flat(pick(fields, /^Company name$/)) || name} [${ref}]`;
   const topic = flat(pick(fields, /^Topic$/));
   return `Contact message – ${topic ? topic + ' – ' : ''}${name} [${ref}]`;
@@ -183,7 +197,7 @@ ${filesHtml}
   return { subject, html: shell({ preheader: `${name}${org ? ', ' + org : ''} · ${ref}`, body, site }), text };
 }
 
-const KIND_WORDS = { quote: 'quotation request', supplier: 'supplier details', contact: 'message' };
+const KIND_WORDS = { quote: 'quotation request', vapt: 'VAPT scoping request', tender: 'tender or RFQ', foods: 'registration of interest', supplier: 'supplier details', contact: 'message' };
 
 export function confirmationEmail(ctx) {
   const { kind, ref, name, site } = ctx;
@@ -192,11 +206,13 @@ export function confirmationEmail(ctx) {
   const first = (name.split(/\s+/)[0] || '').replace(/[^\p{L}'-]/gu, '').slice(0, 30) || 'there';
   const what = KIND_WORDS[kind] || 'enquiry';
   const subject = `We've received your ${what} – Axisax [${ref}]`;
+  const vaptNote = kind === 'vapt' ? 'Please do not email passwords, credentials, IP addresses or vulnerability details. We will arrange a secure exchange once the engagement is agreed.' : '';
   const body = `<tr><td style="padding:30px 28px 24px;">
 <p style="margin:0 0 6px;${FONT}font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:${GOLD};">Reference ${esc(ref)}</p>
 <h1 style="margin:0 0 16px;${FONT}font-size:24px;line-height:30px;color:${NAVY};">Thank you, ${esc(first)}</h1>
 <p style="margin:0 0 14px;${FONT}font-size:15px;line-height:24px;color:${INK};">We've received your ${esc(what)} and will respond using the contact details you provided.</p>
-<p style="margin:0 0 14px;${FONT}font-size:15px;line-height:24px;color:${INK};">Need to add something, such as a specification or a document? Just reply to this email and quote your reference <strong>${esc(ref)}</strong>.</p>
+<p style="margin:0 0 14px;${FONT}font-size:15px;line-height:24px;color:${INK};">Need to add something, such as a specification or a document? Just reply to this email and quote your reference <strong>${esc(ref)}</strong>.</p>${vaptNote ? `
+<p style="margin:0 0 14px;${FONT}font-size:15px;line-height:24px;color:${INK};"><strong>${esc(vaptNote)}</strong></p>` : ''}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${TINT};border-radius:8px;margin:18px 0 8px;">
 <tr><td style="padding:14px 16px;${FONT}font-size:14px;line-height:22px;color:${INK};">
 <strong style="color:${NAVY};">Contact us</strong><br>
@@ -210,7 +226,7 @@ Email: <a href="mailto:${esc(site.contact.email)}" style="color:${GREEN};">${esc
 We've received your ${what} (reference ${ref}) and will respond using the contact details you provided.
 
 Need to add something? Reply to this email and quote ${ref}.
-
+${vaptNote ? '\n' + vaptNote + '\n' : ''}
 ${site.company.legalName}
 ${site.contact.phoneDisplay} · ${site.contact.email}
 ${site.url}`;

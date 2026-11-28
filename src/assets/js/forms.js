@@ -85,7 +85,8 @@
 
   function fields(form) {
     return $$('input, select, textarea', form).filter(function (el) {
-      return el.name && el.type !== 'hidden' && el.name.charAt(0) !== '_';
+      // Disabled controls belong to sections hidden for the chosen category.
+      return el.name && el.type !== 'hidden' && el.name.charAt(0) !== '_' && !el.disabled;
     });
   }
 
@@ -134,7 +135,7 @@
       if (!v) return;
       done[el.name + el.value] = true;
       var label = labelText(el);
-      if (el.type === 'checkbox' && el.name === 'request_documents') v = 'Yes';
+      if (el.type === 'checkbox' && KEY_OVERRIDES[el.name]) v = 'Yes';
       lines.push(label + ': ' + v);
     });
     var files = filesOf(form);
@@ -184,7 +185,7 @@
 
   // Fields are sent with readable labels (e.g. "Customer type") and option
   // text instead of codes, so the notification email is easy to read.
-  var KEY_OVERRIDES = { consent: 'Agreed to Privacy Notice', request_documents: 'Include company documents' };
+  var KEY_OVERRIDES = { consent: 'Agreed to Privacy Notice', request_documents: 'Include company documents', nda_requested: 'NDA requested' };
 
   function readableKey(el) {
     if (KEY_OVERRIDES[el.name]) return KEY_OVERRIDES[el.name];
@@ -269,6 +270,9 @@
     var who = fieldValue(form, 'name');
     var kind = form.getAttribute('data-form-name');
     if (kind === 'Request a Quote') return 'Quote request – ' + (get('Product category or service') ? get('Product category or service') + ' – ' : '') + who;
+    if (kind === 'Tender or RFQ') return 'Tender / RFQ – ' + (fieldValue(form, 'tender_reference') ? fieldValue(form, 'tender_reference') + ' – ' : '') + (fieldValue(form, 'organisation') || who);
+    if (kind === 'Foods interest') return 'Axisax Foods interest – ' + (get('Type of buyer') ? get('Type of buyer') + ' – ' : '') + who;
+    if (kind === 'VAPT scoping request') return 'VAPT scoping request – ' + (fieldValue(form, 'organisation') ? fieldValue(form, 'organisation') + ' – ' : '') + who;
     if (kind === 'Supplier enquiry') return 'Supplier enquiry – ' + (fieldValue(form, 'company') || who);
     return 'Contact message – ' + (get('Topic') ? get('Topic') + ' – ' : '') + who;
   }
@@ -358,6 +362,7 @@
         form.reset();
         $$('[data-line-item]', form).slice(1).forEach(function (n) { n.remove(); });
         syncItems(form);
+        applyConditions(form);
         var ref = result && result.reference ? ' Your reference is ' + result.reference + '.' : '';
         showStatus(form, 'success', 'Thank you – your enquiry has been sent', 'We have received your details and will contact you using the information you provided.' + ref, false);
       })
@@ -434,19 +439,70 @@
     syncItems(form);
   }
 
+  // ----- Questions that depend on earlier answers -----
+  // data-show-for="group-or-category-slug ...": shown for matching categories.
+  // data-show-when="field=value|value": shown when that field has one of the
+  // values. Sections inside a hidden section stay hidden. Controls in hidden
+  // sections are disabled, so they are neither validated nor sent. Without
+  // JavaScript every section shows.
+  function applyConditions(form) {
+    var sel = $('select[name="category"][data-groups]', form);
+    var groups = {};
+    if (sel) try { groups = JSON.parse(sel.getAttribute('data-groups')); } catch (e) { /* default to supply */ }
+    var cat = sel ? sel.value : '';
+    var group = groups[cat] || 'supply';
+    $$('[data-show-for], [data-show-when]', form).forEach(function (section) {
+      var show = true;
+      var forAttr = section.getAttribute('data-show-for');
+      if (forAttr) {
+        var tokens = forAttr.split(/\s+/);
+        show = tokens.indexOf(group) !== -1 || (cat !== '' && tokens.indexOf(cat) !== -1);
+      }
+      var when = section.getAttribute('data-show-when');
+      if (show && when) {
+        var eq = when.indexOf('=');
+        var wanted = when.slice(eq + 1).split('|');
+        show = $$('[name="' + when.slice(0, eq) + '"]', form).some(function (el) {
+          if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return false;
+          return wanted.indexOf(el.value) !== -1;
+        });
+      }
+      var parent = section.parentElement.closest('[data-show-for], [data-show-when]');
+      if (parent && parent.hidden) show = false;
+      section.hidden = !show;
+    });
+    $$('input, select, textarea', form).forEach(function (el) {
+      var off = !!el.closest('[data-show-for][hidden], [data-show-when][hidden]');
+      el.disabled = off;
+      if (off) setError(el, '');
+    });
+  }
+
   function prefill(form) {
     var params = new URLSearchParams(window.location.search);
     var cat = params.get('category');
     var sel = $('select[name="category"]', form);
     if (cat && sel && $$('option', sel).some(function (o) { return o.value === cat; })) sel.value = cat;
-    var type = { 'special-projects': 'Discuss a project', 'institutional-contract': 'Set up contract or recurring supply', 'business-consultancy': 'Book a service', 'cybersecurity-vapt': 'Book a service' }[cat];
+    var type = { 'special-projects': 'Discuss a project', 'construction-property': 'Discuss a project', 'institutional-contract': 'Set up contract or recurring supply', 'business-consultancy': 'Book a service', 'technology-software': 'Book a service' }[cat];
     var radio = type && $('input[name="request_type"][value="' + type + '"]', form);
     if (radio) radio.checked = true;
+    var service = params.get('service');
+    var svc = $('select[name="consultancy_service"]', form);
+    if (service && svc && $$('option', svc).some(function (o) { return o.value === service; })) svc.value = service;
+  }
+
+  // Old links to the general quote form for services that now have their own form.
+  var MOVED = { 'cybersecurity-vapt': 'request-a-vapt-quote/', foods: 'foods/register-interest/' };
+  var movedCat = new URLSearchParams(window.location.search).get('category');
+  if (MOVED[movedCat] && $('#quote-form')) {
+    window.location.replace(window.location.pathname.replace(/request-a-quote\/?$/, MOVED[movedCat]));
+    return;
   }
 
   $$('form.enquiry-form').forEach(function (form) {
     initItems(form);
     prefill(form);
+    applyConditions(form);
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -459,6 +515,7 @@
     form.addEventListener('change', function (e) {
       var el = e.target;
       if (!el.name || el.name.charAt(0) === '_') return;
+      applyConditions(form);
       if (el.getAttribute('aria-invalid') === 'true' || el.type === 'file') setError(el, validateField(el, form));
     });
   });

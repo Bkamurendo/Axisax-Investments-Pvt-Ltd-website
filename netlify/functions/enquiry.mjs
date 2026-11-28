@@ -22,6 +22,9 @@ const MAX_FILES = 10;
 const ALLOWED_EXT = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'csv', 'jpg', 'jpeg', 'png'];
 const FORM_TYPES = {
   'Request a Quote': { kind: 'quote', title: 'New quotation request' },
+  'VAPT scoping request': { kind: 'vapt', title: 'New VAPT scoping request' },
+  'Tender or RFQ': { kind: 'tender', title: 'New tender or RFQ' },
+  'Foods interest': { kind: 'foods', title: 'New Axisax Foods registration of interest' },
   'Supplier enquiry': { kind: 'supplier', title: 'New supplier enquiry' },
   Contact: { kind: 'contact', title: 'New contact message' },
 };

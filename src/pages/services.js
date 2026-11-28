@@ -1,7 +1,8 @@
 import { site } from '../data/site.js';
 import { publishedCategories } from '../data/categories.js';
 import { icon } from '../lib/icons.js';
-import { pageHero, ctaBand, checkList, categoryCards, processSteps, faqList, faqJsonLd } from '../lib/layout.js';
+import { registrationServices, corporateServices, consultancyQuotePath } from '../data/consultancy.js';
+import { esc, pageHero, ctaBand, checkList, categoryCards, processSteps, faqList, faqJsonLd } from '../lib/layout.js';
 
 const quoteBtn = (L, cat, label = 'Request a Quote') => `<a class="btn btn-primary btn-lg" href="${L(`request-a-quote/?category=${cat}`)}">${label}</a>`;
 
@@ -35,7 +36,8 @@ function deliverables(receive, engage) {
 
 const supplies = {
   path: 'products-supply/',
-  title: 'Product Supply',
+  title: 'Business, Office & Bulk Product Supply in Zimbabwe',
+  service: { name: 'Product supply', type: 'Business and institutional product supply', offers: publishedCategories().map((c) => c.name) },
   description:
     'Business, office, medical, cleaning, PPE and other products supplied across Zimbabwe for once-off, bulk and repeat orders. Request a supply quote.',
   body: (L) => `
@@ -90,21 +92,23 @@ ${ctaBand(L, { primary: ['request-a-quote/?category=general-supplies', 'Request 
 const consultancyFaqs = [
   ['Do you issue registrations or certificates?', 'No. Registrations, certificates and clearances are issued by the relevant authority. We prepare and submit the required documents and follow up on your behalf where possible.'],
   ['Are government fees included in your fee?', 'We show our service fee separately from official fees and third-party costs, so you know what each part of the price covers.'],
-  ['Do you give legal or tax advice?', 'Our service is administrative and documentation-focused. Where legal, tax or accounting advice is needed, we recommend you consult a qualified professional, and we can help you find one.'],
+  ['What is a shelf company?', 'A shelf company is a company that has already been registered but has not traded. Taking one over can be quicker than registering a new company. We confirm which shelf companies are available when you enquire.'],
+  ['Do you give legal or tax advice?', 'We prepare and submit registrations, returns and amendments from the information and records you provide. Where legal opinions, tax planning or audits are needed, we recommend you consult a qualified professional, and we can help you find one.'],
   ['How long does registration take?', 'Timelines depend on the authority and the completeness of documents. We give an estimate when we quote and keep you updated.'],
 ];
 
 const consultancy = {
   path: 'business-consultancy/',
-  title: 'Business Consultancy',
+  title: 'Company Registration & Compliance in Zimbabwe',
+  service: { name: 'Business registration and compliance services', type: 'Company registration and compliance', offers: [...registrationServices, ...corporateServices].map((s) => s.name) },
   description:
-    'Company registration, shelf companies and PRAZ, ZIMRA and NSSA documentation in Zimbabwe, with clear deliverables and official fees shown separately.',
+    'Company, PBC, cooperative and voluntary organisation registration, ZIMRA, tax clearance, PRAZ, NSSA, annual returns and company changes in Zimbabwe.',
   body: (L) => `
 ${pageHero(
   {
     eyebrow: 'Axisax Consultancy',
-    title: 'Business Consultancy',
-    lead: 'We prepare, organise and submit company registration, compliance and business documentation for SMEs, entrepreneurs and organisations.',
+    title: 'Business registration & compliance services',
+    lead: 'Professional company registration, tax and compliance services for SMEs, entrepreneurs and organisations in Zimbabwe. We prepare, submit and follow up, so you can focus on running your business.',
     crumbs: [['business-consultancy/', 'Business Consultancy']],
     actions: `${quoteBtn(L, 'business-consultancy', 'Book This Service')}<a class="btn btn-outline-light btn-lg" href="${L('contact/')}">Ask a Question</a>`,
   },
@@ -113,15 +117,26 @@ ${pageHero(
 <section class="section">
   <div class="container">
     <div class="division-logo"><img src="${L('assets/img/logo-consultancy.png')}" width="279" height="64" alt="Axisax Consultancy logo"></div>
-    <div class="section-head"><h2>Services we deliver</h2></div>
-    ${serviceBlocks([
-      ['file', 'Company registration', 'Name search, preparation of incorporation documents and lodging of the application for a private limited company.'],
-      ['briefcase', 'Shelf-company enquiries', 'Information on available shelf companies and preparation of the transfer documentation.'],
-      ['clipboard', 'PRAZ-related documentation', 'Preparing and organising documents for supplier registration with the Procurement Regulatory Authority of Zimbabwe.'],
-      ['scale', 'ZIMRA-related documentation', 'Preparing documentation for tax registration and tax clearance applications.'],
-      ['users', 'NSSA-related documentation', 'Preparing employer registration documentation for the National Social Security Authority.'],
-      ['layers', 'Returns, amendments &amp; documents', 'Annual returns, changes of directors or address, and general business paperwork.'],
-    ])}
+    <div class="section-head"><h2>Registration &amp; compliance services</h2><p>Choose a service to request a quotation for it.</p></div>
+    <ul class="card-grid card-grid-3">${registrationServices
+      .map(
+        (s) => `<li class="card card-link"><span class="card-icon">${icon(s.icon)}</span><h3><a href="${L(consultancyQuotePath(s.slug))}">${esc(s.name)}</a></h3><p>${s.desc}</p><span class="card-more" aria-hidden="true">Request this service ${icon('arrow')}</span></li>`,
+      )
+      .join('')}</ul>
+  </div>
+</section>
+<section class="section section-tight" aria-labelledby="corporate-h">
+  <div class="container split split-top">
+    <div class="prose">
+      <h2 id="corporate-h">Additional corporate services</h2>
+      <p>Changes to an existing company, prepared and lodged for you, with the updated records returned to you.</p>
+      ${checkList(corporateServices.map((s) => `<a href="${L(consultancyQuotePath(s.slug))}">${esc(s.name)}</a>`))}
+    </div>
+    <div class="info-card">
+      <h2>${icon('clipboard')} Tendering for public contracts?</h2>
+      <p>Most public tenders ask for a current tax clearance, PRAZ registration and NSSA compliance. We can prepare all three together.</p>
+      <a class="btn btn-primary btn-block" href="${L(consultancyQuotePath('praz'))}">Get Tender-Ready</a>
+    </div>
   </div>
 </section>
 ${deliverables(
@@ -163,7 +178,8 @@ ${ctaBand(L, { title: 'Need business paperwork done?', text: 'Tell us what you n
 
 const ict = {
   path: 'connectivity-ict/',
-  title: 'Connectivity & ICT',
+  title: 'Connectivity, Networking & ICT Equipment in Zimbabwe',
+  service: { name: 'Connectivity and ICT equipment supply and setup', type: 'ICT equipment supply', offers: ['Connectivity equipment', 'Networking equipment', 'ICT equipment and accessories', 'Setup and configuration'] },
   description:
     'Connectivity, networking and ICT equipment supplied in Zimbabwe, with setup where agreed. Request a quote for your office, school, clinic or site.',
   body: (L) => `
@@ -220,7 +236,8 @@ ${ctaBand(L, { title: 'Planning a connectivity or ICT setup?', text: 'Tell us ab
 
 const institutional = {
   path: 'institutional-contract-supply/',
-  title: 'Institutional & Contract Supply',
+  title: 'Institutional, Tender & Bulk Supply in Zimbabwe',
+  service: { name: 'Institutional and contract supply', type: 'Bulk and contract supply', offers: ['Bulk supply and RFQs', 'Recurring supply', 'Multi-category supply', 'Contract supply', 'Specialist sourcing'] },
   description:
     'Bulk, recurring and multi-category supply for government, NGOs, schools, clinics and companies in Zimbabwe. Send your RFQ, BOQ or contract requirement.',
   body: (L) => `
@@ -230,7 +247,7 @@ ${pageHero(
     title: 'Institutional & Contract Supply',
     lead: 'Bulk, recurring and multi-category supply for government departments, NGOs, schools, healthcare facilities and companies.',
     crumbs: [['institutional-contract-supply/', 'Institutional & Contract Supply']],
-    actions: `${quoteBtn(L, 'institutional-contract', 'Discuss a Contract')}<a class="btn btn-outline-light btn-lg" href="${L('about/')}">Company Details</a>`,
+    actions: `<a class="btn btn-primary btn-lg" href="${L('submit-a-tender/')}">Submit a Tender or RFQ</a><a class="btn btn-outline-light btn-lg" href="${L('request-a-quote/?category=institutional-contract')}">Discuss a Contract</a>`,
   },
   L,
 )}
@@ -262,17 +279,18 @@ ${pageHero(
     </div>
     <div class="info-card">
       <h2>${icon('file')} Company information</h2>
-      <p>Our registered details are available on the <a href="${L('about/')}">About page</a>. Tick “include company documents” on the quote form and we will send the documents relevant to your request.</p>
+      <p>Our registered details are available on the <a href="${L('about/')}">About page</a>. Tick “include company documents” on the quote form and we will send the documents relevant to your request. For a formal tender, list the documents bidders must submit on the <a href="${L('submit-a-tender/')}">tender form</a>.</p>
       <p class="small">We only provide documents that are current and applicable. We do not claim approved-supplier status with any organisation unless confirmed in writing.</p>
     </div>
   </div>
 </section>
-${ctaBand(L, { title: 'Have an RFQ or contract requirement?', text: 'Upload your BOQ or specification and we will respond with a consolidated quotation.', primary: ['request-a-quote/?category=institutional-contract', 'Discuss a Contract'] })}`,
+${ctaBand(L, { title: 'Have an RFQ or contract requirement?', text: 'Upload your BOQ or specification and we will respond with a consolidated quotation.', primary: ['submit-a-tender/', 'Submit a Tender or RFQ'], secondary: ['request-a-quote/?category=institutional-contract', 'Discuss a Contract'] })}`,
 };
 
 const projects = {
   path: 'special-projects/',
-  title: 'Special Projects',
+  title: 'Special Projects & Project Supply in Zimbabwe',
+  service: { name: 'Special projects', type: 'Project supply and coordination' },
   description:
     'Project solutions from Axisax: the products, services and delivery coordination your agreed project requires, from one company in Zimbabwe.',
   body: (L) => `
