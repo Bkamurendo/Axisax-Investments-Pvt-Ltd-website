@@ -2,12 +2,12 @@
    Mobile-first. Brand colours from the website blueprint (§4). */
 
 :root {
-  --navy: #102b4e;
-  --navy-900: #0a1d36;
-  --navy-700: #1d3f6b;
+  --navy: #1f2a44;
+  --navy-900: #151d31;
+  --navy-700: #2c3a5c;
   --emerald: #07864b;
   --emerald-dark: #056a3b;
-  --gold: #f0a33a;
+  --gold: #c9a227;
   --white: #ffffff;
   --tint: #f3f6fa;
   --tint-2: #e8eef6;
@@ -22,7 +22,7 @@
 
   --radius: 12px;
   --radius-sm: 8px;
-  --shadow: 0 1px 2px rgba(16, 43, 78, 0.06), 0 6px 20px rgba(16, 43, 78, 0.07);
+  --shadow: 0 1px 2px rgba(31, 42, 68, 0.06), 0 6px 20px rgba(31, 42, 68, 0.07);
   --font: 'Inter', 'Aptos', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
   --container: 1180px;
   --gutter: 16px;
@@ -110,15 +110,10 @@ main:focus { outline: none; }
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--white); border-bottom: 1px solid var(--border); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 70px; gap: 16px; }
 
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); }
-.brand-mark {
-  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 10px;
-  background: var(--navy); color: var(--white); font-weight: 800; letter-spacing: .02em; font-size: 1rem;
-  box-shadow: inset 0 -4px 0 var(--emerald);
-}
-.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-.brand-name { font-weight: 800; font-size: 1.3rem; letter-spacing: .08em; }
-.brand-sub { font-size: 0.7rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.brand { display: inline-flex; align-items: center; text-decoration: none; min-height: 44px; }
+.brand-logo { display: block; height: 40px; width: auto; }
+@media (min-width: 560px) { .brand-logo { height: 48px; } }
+@media (min-width: 1200px) { .brand-logo { height: 56px; } }
 
 .menu-toggle {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 8px 12px;
@@ -401,7 +396,7 @@ input[type='text'], input[type='email'], input[type='tel'], input[type='url'], i
 textarea { min-height: 96px; resize: vertical; }
 select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--navy) 50%), linear-gradient(135deg, var(--navy) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
 input[type='file'] { width: 100%; padding: 12px; border: 1.5px dashed #9aa8ba; border-radius: var(--radius-sm); background: var(--tint); font: inherit; }
-input:focus, select:focus, textarea:focus { outline: 3px solid rgba(240, 163, 58, .7); outline-offset: 1px; border-color: var(--navy); }
+input:focus, select:focus, textarea:focus { outline: 3px solid rgba(201, 162, 39, .7); outline-offset: 1px; border-color: var(--navy); }
 [aria-invalid='true'] { border-color: var(--error) !important; background-color: var(--error-bg); }
 .field-error { color: var(--error); font-weight: 600; font-size: .92rem; margin: 6px 0 0; }
 
@@ -433,7 +428,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(240, 163, 58
 .footer-grid { display: grid; gap: 32px; padding-bottom: 40px; }
 @media (min-width: 700px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1000px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; } }
-.footer-brand { font-weight: 800; font-size: 1.5rem; letter-spacing: .1em; color: var(--white); margin-bottom: 4px; border-bottom: 3px solid var(--gold); display: inline-block; }
+.footer-logo { display: block; height: 48px; width: auto; margin-bottom: 16px; }
 .footer-about p { margin-bottom: .5em; }
 .footer-heading { color: var(--white); font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 14px; }
 .footer-links, .footer-contact, .footer-legal { list-style: none; margin: 0; padding: 0; }

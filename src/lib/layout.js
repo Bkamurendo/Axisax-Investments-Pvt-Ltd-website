@@ -81,8 +81,7 @@ function header(L, current) {
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="${L()}" aria-label="${esc(site.company.legalName)} – home">
-      <span class="brand-mark" aria-hidden="true">AX</span>
-      <span class="brand-text"><span class="brand-name">AXISAX</span><span class="brand-sub">Investments (Private) Limited</span></span>
+      <img class="brand-logo" src="${L('assets/img/logo.png')}" width="242" height="56" alt="${esc(site.company.legalName)}">
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
       <span class="when-closed">${icon('menu')}</span><span class="when-open">${icon('close')}</span><span class="menu-label">Menu</span>
@@ -101,8 +100,7 @@ function footer(L) {
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-about">
-      <p class="footer-brand">AXISAX</p>
-      <p>${esc(c.legalName)}</p>
+      <img class="footer-logo" src="${L('assets/img/logo-white.png')}" width="208" height="48" alt="${esc(c.legalName)}" loading="lazy">
       <p class="muted-light">A Zimbabwean supplier and service provider.</p>
       <p class="muted-light">Company number: ${esc(c.number)}</p>
     </div>
@@ -148,6 +146,7 @@ function orgJsonLd() {
     name: c.legalName,
     alternateName: 'Axisax',
     url: site.url,
+    logo: new URL('assets/img/apple-touch-icon.png', site.url).href,
     description: c.description,
     email: site.contact.email,
     telephone: site.contact.phoneIntl,
@@ -174,13 +173,20 @@ export function renderPage({ path, title, description, body, scripts = [], is404
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 ${is404 || noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
-<meta name="theme-color" content="#102B4E">
+<meta name="theme-color" content="#1F2A44">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.company.legalName)}">
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
 ${is404 ? '' : `<meta property="og:url" content="${canonical}">`}
-<link rel="icon" href="${L('assets/favicon.svg')}" type="image/svg+xml">
+<meta property="og:image" content="${new URL('assets/img/og-image.png', site.url).href}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(site.company.legalName)} logo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${L('assets/img/favicon-32.png')}" sizes="32x32" type="image/png">
+<link rel="icon" href="${L('assets/img/favicon-48.png')}" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="${L('assets/img/apple-touch-icon.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">

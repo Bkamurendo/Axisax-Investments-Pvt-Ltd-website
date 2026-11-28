@@ -47,7 +47,8 @@ Features: responsive layout and mobile menu, keyboard and screen-reader support,
 | Product categories (names, items, hide/show, featured on home) | `src/data/categories.js` |
 | Page wording | `src/pages/*.js` |
 | Header, footer, shared blocks | `src/lib/layout.js` |
-| Colours, fonts, spacing | `src/assets/css/styles.css` (brand colours are at the top) |
+| Colours, fonts, spacing | `src/assets/css/styles.css` (brand colours are at the top: navy `#1F2A44`, gold `#C9A227`) |
+| Logos and icons | Originals in `brand/` (not published). Web copies in `src/assets/img/` |
 
 Run `npm run check` after editing.
 
@@ -104,7 +105,6 @@ The site is written to avoid unverified claims, but these items still need the c
 - [ ] **Business consultancy scope:** confirm which PRAZ, ZIMRA and NSSA tasks Axisax performs directly.
 - [ ] **WhatsApp:** confirm 0785 170 918 uses WhatsApp, or set `contact.whatsapp` to `''`.
 - [ ] **Business hours and response time:** add to `contact.hours` and `contact.responseTime`. They stay hidden until set.
-- [ ] **Logo:** the header uses a text wordmark. Replace it with the approved logo (`brand` markup in `src/lib/layout.js`). Don't invent subsidiary logos.
 - [ ] **Photography:** none is used. Add only genuine, licensed images that don't suggest stock, warehouses or facilities Axisax doesn't have.
 - [ ] **Privacy Notice and Terms:** review the drafts against the company's actual quotation, payment, delivery, returns and warranty rules, and get advice where needed.
 - [ ] **Company email domain:** move from Gmail to a company-domain address with SPF, DKIM and DMARC when practical.
