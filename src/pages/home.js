@@ -45,7 +45,7 @@ const services = [
 const divisions = [
   ['shield', 'Axisax Technologies', 'Cybersecurity and VAPT consultancy and contracts, plus our own software and apps in development.', 'technologies/'],
   ['briefcase', 'Axisax Consultancy', 'Company registration, compliance documentation and business paperwork with clear scope and deliverables.', 'business-consultancy/'],
-  ['catering', 'Axisax Foods', 'The food division of Axisax. Contact us with food product enquiries.', 'foods/'],
+  ['catering', 'Axisax Foods', 'Lake Kariba fish and seafood, processed and packaged under our own brand.', 'foods/'],
 ];
 
 const cardList = (L, items, grid) => `<ul class="card-grid ${grid}">${items

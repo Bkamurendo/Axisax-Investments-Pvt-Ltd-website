@@ -488,3 +488,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(201, 162, 39
 .footer-company { margin-top: 14px; }
 
 #sub-products li:last-child a { font-weight: 650; color: var(--emerald-dark); border-top: 1px solid var(--tint-2); }
+
+.division-logo-aside { justify-self: start; align-self: start; }
+@media (min-width: 900px) { .division-logo-aside { justify-self: end; } }
+.card-grid + p.small { margin-top: 18px; }
