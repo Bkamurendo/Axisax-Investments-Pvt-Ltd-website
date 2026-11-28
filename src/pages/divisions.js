@@ -115,7 +115,7 @@ const phases = [
 
 const vapt = {
   path: 'technologies/cybersecurity-vapt/',
-  title: 'Penetration Testing & VAPT Services in Zimbabwe',
+  title: 'Vulnerability Assessment & Penetration Testing (VAPT)',
   service: { name: 'Vulnerability assessment and penetration testing (VAPT)', type: 'Penetration testing', offers: ['Web application and API testing', 'External and internal network testing', 'Active Directory and cloud security assessment', 'Wireless testing', 'Phishing simulation', 'Source-code review', 'Retesting'] },
   description:
     'Authorised, standards-aligned VAPT in Zimbabwe on the Axisax VAPT Master Toolkit: human-approved exploitation, validated findings, clear reports.',
@@ -123,7 +123,7 @@ const vapt = {
 ${pageHero(
   {
     eyebrow: 'Axisax Technologies · Cybersecurity · VAPT',
-    title: 'Penetration testing & VAPT services',
+    title: 'Vulnerability assessment & penetration testing (VAPT)',
     lead: `<strong>Authorised testing that proves every finding.</strong> Axisax delivers vulnerability assessment and penetration testing on a disciplined, standards-aligned methodology, run on our own governed testing platform. Every target is authorised before it is touched, every exploit is human-approved, and every finding is validated and traceable to evidence.`,
     crumbs: [['technologies/', 'Axisax Technologies'], ['technologies/cybersecurity-vapt/', 'Cybersecurity & VAPT']],
     actions: `${vaptBtn(L)}<a class="btn btn-outline-light btn-lg" href="#tenders">Tenders &amp; Contracts</a>`,

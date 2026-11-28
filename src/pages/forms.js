@@ -228,7 +228,7 @@ ${pageHero({ eyebrow: 'Get a quotation', title: 'Request a Supply or Service Quo
 
 const vaptQuote = {
   path: 'request-a-vapt-quote/',
-  title: 'Request a Penetration Testing (VAPT) Quote',
+  title: 'Request a VAPT Quote',
   description: 'Scope a vulnerability assessment or penetration test with Axisax Technologies. Tell us what to test and we will send a proposal and Rules of Engagement.',
   scripts: ['assets/js/forms.js'],
   body: (L) => `
