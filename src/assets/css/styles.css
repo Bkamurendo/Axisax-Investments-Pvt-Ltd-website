@@ -492,3 +492,4 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(201, 162, 39
 .division-logo-aside { justify-self: start; align-self: start; }
 @media (min-width: 900px) { .division-logo-aside { justify-self: end; } }
 .card-grid + p.small { margin-top: 18px; }
+.status-badge { display: inline-block; margin: -4px 0 14px; padding: 4px 12px; border-radius: 999px; background: var(--gold); color: var(--navy); font-weight: 700; font-size: .85rem; letter-spacing: .02em; }

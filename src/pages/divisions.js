@@ -257,17 +257,17 @@ const foods = {
   path: 'foods/',
   title: 'Axisax Foods – Lake Kariba Fish & Seafood, Binga',
   description:
-    'Axisax Foods is the food division of AXISAX INVESTMENTS (PRIVATE) LIMITED: Lake Kariba fish and seafood from Binga, processed and packaged under our own brand. Fillets, smoked and dried fish, kapenta and more.',
+    'Axisax Foods, the food division of AXISAX INVESTMENTS (PRIVATE) LIMITED, is launching soon: Lake Kariba fish and seafood from Binga, processed and packaged under our own brand. Fillets, smoked and dried fish, kapenta and more.',
   body: (L) => {
-    const wa = whatsappLink('Hello Axisax Foods, I would like to enquire about:');
+    const wa = whatsappLink('Hello Axisax Foods, I would like to register interest in:');
     return `
 ${pageHero(
   {
-    eyebrow: 'Division · Quality Fish. Healthy Living.',
+    eyebrow: 'Division · Launching soon',
     title: 'Axisax Foods',
-    lead: 'The food division of Axisax, starting with Lake Kariba fish and seafood: hygienically processed and packaged under our own brand, from Binga, Zimbabwe.',
+    lead: 'Quality Fish. Healthy Living. The food division of Axisax is launching soon, starting with Lake Kariba fish and seafood, hygienically processed and packaged under our own brand in Binga, Zimbabwe.',
     crumbs: [['foods/', 'Axisax Foods']],
-    actions: `${quoteBtn(L, 'foods', 'Make a Food Enquiry')}${wa ? `<a class="btn btn-outline-light btn-lg" href="${wa}" rel="noopener">WhatsApp Axisax Foods</a>` : ''}`,
+    actions: `${quoteBtn(L, 'foods', 'Register Your Interest')}${wa ? `<a class="btn btn-outline-light btn-lg" href="${wa}" rel="noopener">WhatsApp Axisax Foods</a>` : ''}`,
   },
   L,
 )}
@@ -275,8 +275,10 @@ ${pageHero(
   <div class="container split split-top">
     <div class="prose">
       <h2>From Lake Kariba to your table</h2>
-      <p>Axisax Foods buys fish directly from fishermen along Lake Kariba, processes it into a range of value-added products, packages it under the Axisax Foods brand and supplies it to customers across Zimbabwe.</p>
-      <p>Our focus is simple: safe, well-presented and affordable fish, with a clear Lake Kariba provenance, in place of unbranded fish sold without packaging.</p>
+      <p class="status-badge">Launching soon</p>
+      <p>Axisax Foods is being set up to buy fish directly from fishermen along Lake Kariba, process it into a range of value-added products, package it under the Axisax Foods brand and supply it to customers across Zimbabwe.</p>
+      <p>Our focus will be simple: safe, well-presented and affordable fish, with a clear Lake Kariba provenance, in place of unbranded fish sold without packaging.</p>
+      <p>We are now preparing for launch. Retailers, hotels, institutions, distributors and future customers are welcome to register their interest.</p>
     </div>
     <div class="division-logo division-logo-aside"><img src="${L('assets/img/logo-foods.png')}" width="279" height="64" alt="Axisax Foods logo"></div>
   </div>
@@ -284,11 +286,11 @@ ${pageHero(
 
 <section class="section section-tint" aria-labelledby="range-h">
   <div class="container">
-    <div class="section-head"><p class="eyebrow">Product range</p><h2 id="range-h">Our fish &amp; seafood range</h2></div>
+    <div class="section-head"><p class="eyebrow">Planned product range</p><h2 id="range-h">Our fish &amp; seafood range</h2></div>
     <ul class="card-grid card-grid-3">${foodRange
       .map(([ic, t, d]) => `<li class="card"><span class="card-icon">${icon(ic)}</span><h3>${t}</h3><p>${d}</p></li>`)
       .join('')}</ul>
-    <p class="muted small">Our range is being introduced in phases, with flavoured and premium lines planned. Availability, pack sizes and prices are confirmed when you enquire.</p>
+    <p class="muted small">Products are not yet on sale. The range will be introduced in phases after launch, with flavoured and premium lines to follow. Pack sizes and prices will be confirmed at launch.</p>
   </div>
 </section>
 
@@ -297,22 +299,23 @@ ${pageHero(
     <div>
       <p class="eyebrow">Our approach</p>
       <h2 id="approach-h">Proudly Zimbabwean, Lake Kariba sourced</h2>
+      <p>How Axisax Foods will work:</p>
       <ul class="feature-list">
-        <li>${icon('pin')}<div><h3>Lake Kariba sourced</h3><p>Fish bought directly from fishermen in the Binga area, with a clear, local provenance.</p></div></li>
-        <li>${icon('users')}<div><h3>Fair to fishing communities</h3><p>A dependable buyer for local fishermen, supporting livelihoods along the lake.</p></div></li>
-        <li>${icon('layers')}<div><h3>Whole-fish use</h3><p>Fillets, heads, frames and trimmings all become products, so as little as possible is wasted.</p></div></li>
+        <li>${icon('pin')}<div><h3>Lake Kariba sourced</h3><p>Fish bought directly from fishermen in the Binga area, giving a clear, local provenance.</p></div></li>
+        <li>${icon('users')}<div><h3>Fair to fishing communities</h3><p>Aiming to be a dependable buyer for local fishermen, supporting livelihoods along the lake.</p></div></li>
+        <li>${icon('layers')}<div><h3>Whole-fish use</h3><p>Fillets, heads, frames and trimmings all used in products, so as little as possible is wasted.</p></div></li>
         <li>${icon('checkCircle')}<div><h3>Hygiene &amp; food safety</h3><p>A focus on hygienic handling, careful packaging and clear labelling.</p></div></li>
       </ul>
     </div>
     <aside class="info-card">
-      <h2>${icon('boxes')} Who we supply</h2>
+      <h2>${icon('boxes')} Who we will supply</h2>
       ${checkList(foodCustomers)}
-      <p class="small">Buying in bulk or for a business? Tell us the products, quantities and delivery location and we will come back with availability and pricing.</p>
-      ${quoteBtn(L, 'foods', 'Make a Food Enquiry', 'btn-primary btn-block')}
+      <p class="small">Interested in stocking or buying Axisax Foods products? Register your interest and we will contact you at launch.</p>
+      ${quoteBtn(L, 'foods', 'Register Your Interest', 'btn-primary btn-block')}
     </aside>
   </div>
 </section>
-${ctaBand(L, { title: 'Order or enquire about Axisax Foods', text: 'Tell us what you need, how much and where. We will confirm availability, pack sizes and prices.', primary: ['request-a-quote/?category=foods', 'Make a Food Enquiry'], secondary: ['contact/', 'Contact Axisax'] })}`;
+${ctaBand(L, { title: 'Be first to hear when Axisax Foods launches', text: 'Tell us which products interest you, roughly how much and where. We will contact you at launch.', primary: ['request-a-quote/?category=foods', 'Register Your Interest'], secondary: ['contact/', 'Contact Axisax'] })}`;
   },
 };
 

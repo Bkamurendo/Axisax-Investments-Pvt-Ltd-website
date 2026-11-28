@@ -17,7 +17,7 @@ function requestOptions() {
   const divisions = [
     { value: 'cybersecurity-vapt', label: 'Cybersecurity & VAPT (Axisax Technologies)' },
     { value: 'technology-software', label: 'Software & apps (Axisax Technologies)' },
-    { value: 'foods', label: 'Axisax Foods' },
+    { value: 'foods', label: 'Axisax Foods (register interest)' },
   ];
   if (site.features.constructionProperty) services.push({ value: 'construction-property', label: 'Construction & Property Services' });
   return [
