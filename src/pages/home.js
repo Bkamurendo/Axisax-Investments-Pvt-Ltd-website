@@ -38,6 +38,7 @@ export const homeFaqs = [
 const services = [
   ['boxes', 'Product Categories & Supply', 'Business, office, medical, cleaning, PPE and other supplies for once-off, bulk and repeat orders.', 'products-supply/'],
   ['briefcase', 'Business Consultancy', 'Company registration, compliance documentation and business paperwork with clear scope and deliverables.', 'business-consultancy/'],
+  ['shield', 'Axisax Technologies', 'Cybersecurity and VAPT consultancy and contracts, plus our own software and apps in development.', 'technologies/'],
   ['wifi', 'Connectivity & ICT', 'Connectivity, networking and ICT equipment supplied to specification, with setup where agreed.', 'connectivity-ict/'],
   ['building', 'Institutional & Contract Supply', 'Bulk, recurring and multi-category supply for institutions, organisations and contracts.', 'institutional-contract-supply/'],
   ['layers', 'Special Projects', 'Agreed project requirements supplied and delivered, with delivery coordination.', 'special-projects/'],
@@ -95,7 +96,7 @@ export default {
       <h2 id="services-h">Products and services from one company</h2>
       <p>${esc(site.company.supportingLine)} Choose the area that matches what you need.</p>
     </div>
-    <ul class="card-grid card-grid-5">
+    <ul class="card-grid card-grid-3">
       ${services
         .map(
           ([ic, t, d, href]) => `<li class="card card-link card-service">

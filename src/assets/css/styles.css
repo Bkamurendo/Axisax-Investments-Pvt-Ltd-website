@@ -152,7 +152,7 @@ main:focus { outline: none; }
   .main-nav, .nav-open .main-nav { display: block; position: static; box-shadow: none; border: 0; max-height: none; overflow: visible; background: none; }
   .nav-list { display: flex; align-items: center; gap: 2px; padding: 0; }
   .nav-item { border: 0; position: relative; }
-  .nav-link { min-height: 44px; padding: 8px 12px; border-radius: 6px; width: auto; }
+  .nav-link { min-height: 44px; padding: 8px 10px; border-radius: 6px; width: auto; }
   .nav-link:hover { background: var(--tint); }
   .subnav {
     position: absolute; top: calc(100% + 8px); left: 0; min-width: 300px; padding: 10px;
@@ -452,8 +452,6 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(201, 162, 39
 .hero-links { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 18px 0 0; }
 .hero-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--white); font-weight: 600; text-decoration-color: rgba(255, 255, 255, .45); }
 .hero-links a:hover { color: var(--gold); }
-@media (min-width: 620px) { .card-grid-5 { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 960px) { .card-grid-5 { grid-template-columns: repeat(6, 1fr); } .card-grid-5 > li { grid-column: span 2; } .card-grid-5 > li:nth-child(4) { grid-column: 2 / span 2; } }
 @media (min-width: 900px) { .split-even { grid-template-columns: 1fr 1fr; } }
 .engage-steps { padding-left: 1.4em; }
 .engage-steps li { margin-bottom: .6em; padding-left: .3em; }
@@ -465,3 +463,9 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(201, 162, 39
 @media (min-width: 960px) { .hero .hero-title { font-size: clamp(3.5rem, 5.4vw, 4.75rem); } }
 
 .card-grid + .center { margin-top: 28px; }
+
+/* Division logos are shown as supplied, on a white panel. */
+.division-logo { display: inline-block; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 28px; margin-bottom: 28px; }
+.division-logo img { display: block; height: 52px; width: auto; max-width: 100%; }
+@media (min-width: 640px) { .division-logo img { height: 64px; } }
+.lead-dark { font-size: 1.15rem; color: var(--muted); max-width: 40em; margin: 0 auto 8px; }

@@ -33,6 +33,15 @@ function serviceLinks() {
   return links;
 }
 
+function divisionLinks() {
+  return [
+    ['technologies/', 'Axisax Technologies'],
+    ['technologies/cybersecurity-vapt/', 'Cybersecurity & VAPT'],
+    ['foods/', 'Axisax Foods'],
+    ['business-consultancy/', 'Axisax Consultancy'],
+  ];
+}
+
 function nav(L, current) {
   const isCurrent = (p) => (current === p ? ' aria-current="page"' : '');
   const inSection = (prefixes) => prefixes.some((p) => current.startsWith(p));
@@ -50,7 +59,6 @@ function nav(L, current) {
   return `
   <nav class="main-nav" id="main-nav" aria-label="Main">
     <ul class="nav-list">
-      <li class="nav-item"><a class="nav-link" href="${L()}"${isCurrent('')}>Home</a></li>
       <li class="nav-item"><a class="nav-link" href="${L('about/')}"${isCurrent('about/')}>About</a></li>
       ${sub(
         'sub-products',
@@ -58,7 +66,8 @@ function nav(L, current) {
         inSection(['product-categories', 'products-supply']),
         [['products-supply/', 'Product Supply overview'], ['product-categories/', 'All product categories'], ...cats.map((c) => [`product-categories/${c.slug}/`, c.name])],
       )}
-      ${sub('sub-services', 'Services', inSection(['business-consultancy', 'connectivity', 'institutional', 'special-projects', 'construction']), serviceLinks().slice(1))}
+      ${sub('sub-services', 'Services', inSection(['connectivity', 'institutional', 'special-projects', 'construction']), serviceLinks().filter(([h]) => !['products-supply/', 'business-consultancy/'].includes(h)))}
+      ${sub('sub-divisions', 'Divisions', inSection(['technologies', 'foods', 'business-consultancy']), divisionLinks())}
       <li class="nav-item"><a class="nav-link" href="${L('suppliers-partnerships/')}"${isCurrent('suppliers-partnerships/')}>Suppliers</a></li>
       <li class="nav-item"><a class="nav-link" href="${L('contact/')}"${isCurrent('contact/')}>Contact</a></li>
       <li class="nav-item nav-cta"><a class="btn btn-primary" href="${L('request-a-quote/')}">Request a Quote</a></li>
@@ -107,6 +116,8 @@ function footer(L) {
     <div>
       <h2 class="footer-heading">Services</h2>
       <ul class="footer-links">${serviceLinks().map(([h, t]) => `<li><a href="${L(h)}">${esc(t)}</a></li>`).join('')}
+        <li><a href="${L('technologies/')}">Axisax Technologies</a></li>
+        <li><a href="${L('foods/')}">Axisax Foods</a></li>
         <li><a href="${L('suppliers-partnerships/')}">Suppliers &amp; Partnerships</a></li>
       </ul>
     </div>

@@ -102,7 +102,7 @@ const consultancy = {
   body: (L) => `
 ${pageHero(
   {
-    eyebrow: 'Service delivery',
+    eyebrow: 'Axisax Consultancy',
     title: 'Business Consultancy',
     lead: 'We prepare, organise and submit company registration, compliance and business documentation for SMEs, entrepreneurs and organisations.',
     crumbs: [['business-consultancy/', 'Business Consultancy']],
@@ -112,6 +112,7 @@ ${pageHero(
 )}
 <section class="section">
   <div class="container">
+    <div class="division-logo"><img src="${L('assets/img/logo-consultancy.png')}" width="279" height="64" alt="Axisax Consultancy logo"></div>
     <div class="section-head"><h2>Services we deliver</h2></div>
     ${serviceBlocks([
       ['file', 'Company registration', 'Name search, preparation of incorporation documents and lodging of the application for a private limited company.'],

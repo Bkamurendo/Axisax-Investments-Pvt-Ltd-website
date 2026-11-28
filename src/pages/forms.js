@@ -14,10 +14,16 @@ function requestOptions() {
     { value: 'institutional-contract', label: 'Institutional & contract supply' },
     { value: 'special-projects', label: 'Special project' },
   ];
+  const divisions = [
+    { value: 'cybersecurity-vapt', label: 'Cybersecurity & VAPT (Axisax Technologies)' },
+    { value: 'technology-software', label: 'Software & apps (Axisax Technologies)' },
+    { value: 'foods', label: 'Axisax Foods' },
+  ];
   if (site.features.constructionProperty) services.push({ value: 'construction-property', label: 'Construction & Property Services' });
   return [
     { group: 'Product categories', options: publishedCategories().map((c) => ({ value: c.slug, label: c.name })) },
     { group: 'Services', options: services },
+    { group: 'Divisions', options: divisions },
     { group: 'Other', options: [{ value: 'other', label: 'Something else' }] },
   ];
 }
@@ -96,7 +102,7 @@ ${pageHero({ eyebrow: 'Get a quotation', title: 'Request a Supply or Service Quo
 
         <h2 class="form-section">4. Attachments and notes</h2>
         ${fileInput({ name: 'attachments', label: 'Attachments', hint: 'BOQ, specification sheet, product photo or RFQ document. PDF, Word, Excel, CSV, JPG or PNG; up to 5 MB in total.' })}
-        ${textarea({ name: 'notes', label: 'Anything else we should know?', rows: 4, hint: 'For example: submission deadline, budget, reference number or preferred brands.' })}
+        ${textarea({ name: 'notes', label: 'Anything else we should know?', rows: 4, hint: 'For example: submission deadline, budget, reference number or preferred brands. For security work, do not include passwords, credentials or vulnerability details.' })}
         <div class="field">
           <label class="choice" for="f-request_documents"><input type="checkbox" id="f-request_documents" name="request_documents" value="yes"><span>Please include company registration documents with the quotation.</span></label>
         </div>
