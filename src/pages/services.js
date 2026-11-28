@@ -1,7 +1,8 @@
 import { site } from '../data/site.js';
 import { publishedCategories } from '../data/categories.js';
 import { icon } from '../lib/icons.js';
-import { pageHero, ctaBand, checkList, categoryCards, processSteps, faqList, faqJsonLd } from '../lib/layout.js';
+import { registrationServices, corporateServices, consultancyQuotePath } from '../data/consultancy.js';
+import { esc, pageHero, ctaBand, checkList, categoryCards, processSteps, faqList, faqJsonLd } from '../lib/layout.js';
 
 const quoteBtn = (L, cat, label = 'Request a Quote') => `<a class="btn btn-primary btn-lg" href="${L(`request-a-quote/?category=${cat}`)}">${label}</a>`;
 
@@ -90,21 +91,22 @@ ${ctaBand(L, { primary: ['request-a-quote/?category=general-supplies', 'Request 
 const consultancyFaqs = [
   ['Do you issue registrations or certificates?', 'No. Registrations, certificates and clearances are issued by the relevant authority. We prepare and submit the required documents and follow up on your behalf where possible.'],
   ['Are government fees included in your fee?', 'We show our service fee separately from official fees and third-party costs, so you know what each part of the price covers.'],
-  ['Do you give legal or tax advice?', 'Our service is administrative and documentation-focused. Where legal, tax or accounting advice is needed, we recommend you consult a qualified professional, and we can help you find one.'],
+  ['What is a shelf company?', 'A shelf company is a company that has already been registered but has not traded. Taking one over can be quicker than registering a new company. We confirm which shelf companies are available when you enquire.'],
+  ['Do you give legal or tax advice?', 'We prepare and submit registrations, returns and amendments from the information and records you provide. Where legal opinions, tax planning or audits are needed, we recommend you consult a qualified professional, and we can help you find one.'],
   ['How long does registration take?', 'Timelines depend on the authority and the completeness of documents. We give an estimate when we quote and keep you updated.'],
 ];
 
 const consultancy = {
   path: 'business-consultancy/',
-  title: 'Business Consultancy',
+  title: 'Company Registration & Compliance in Zimbabwe',
   description:
-    'Company registration, shelf companies and PRAZ, ZIMRA and NSSA documentation in Zimbabwe, with clear deliverables and official fees shown separately.',
+    'Company, PBC, cooperative and voluntary organisation registration, ZIMRA, tax clearance, PRAZ, NSSA, annual returns and company changes in Zimbabwe.',
   body: (L) => `
 ${pageHero(
   {
     eyebrow: 'Axisax Consultancy',
-    title: 'Business Consultancy',
-    lead: 'We prepare, organise and submit company registration, compliance and business documentation for SMEs, entrepreneurs and organisations.',
+    title: 'Business registration & compliance services',
+    lead: 'Professional company registration, tax and compliance services for SMEs, entrepreneurs and organisations in Zimbabwe. We prepare, submit and follow up, so you can focus on running your business.',
     crumbs: [['business-consultancy/', 'Business Consultancy']],
     actions: `${quoteBtn(L, 'business-consultancy', 'Book This Service')}<a class="btn btn-outline-light btn-lg" href="${L('contact/')}">Ask a Question</a>`,
   },
@@ -113,15 +115,26 @@ ${pageHero(
 <section class="section">
   <div class="container">
     <div class="division-logo"><img src="${L('assets/img/logo-consultancy.png')}" width="279" height="64" alt="Axisax Consultancy logo"></div>
-    <div class="section-head"><h2>Services we deliver</h2></div>
-    ${serviceBlocks([
-      ['file', 'Company registration', 'Name search, preparation of incorporation documents and lodging of the application for a private limited company.'],
-      ['briefcase', 'Shelf-company enquiries', 'Information on available shelf companies and preparation of the transfer documentation.'],
-      ['clipboard', 'PRAZ-related documentation', 'Preparing and organising documents for supplier registration with the Procurement Regulatory Authority of Zimbabwe.'],
-      ['scale', 'ZIMRA-related documentation', 'Preparing documentation for tax registration and tax clearance applications.'],
-      ['users', 'NSSA-related documentation', 'Preparing employer registration documentation for the National Social Security Authority.'],
-      ['layers', 'Returns, amendments &amp; documents', 'Annual returns, changes of directors or address, and general business paperwork.'],
-    ])}
+    <div class="section-head"><h2>Registration &amp; compliance services</h2><p>Choose a service to request a quotation for it.</p></div>
+    <ul class="card-grid card-grid-3">${registrationServices
+      .map(
+        (s) => `<li class="card card-link"><span class="card-icon">${icon(s.icon)}</span><h3><a href="${L(consultancyQuotePath(s.slug))}">${esc(s.name)}</a></h3><p>${s.desc}</p><span class="card-more" aria-hidden="true">Request this service ${icon('arrow')}</span></li>`,
+      )
+      .join('')}</ul>
+  </div>
+</section>
+<section class="section section-tight" aria-labelledby="corporate-h">
+  <div class="container split split-top">
+    <div class="prose">
+      <h2 id="corporate-h">Additional corporate services</h2>
+      <p>Changes to an existing company, prepared and lodged for you, with the updated records returned to you.</p>
+      ${checkList(corporateServices.map((s) => `<a href="${L(consultancyQuotePath(s.slug))}">${esc(s.name)}</a>`))}
+    </div>
+    <div class="info-card">
+      <h2>${icon('clipboard')} Tendering for public contracts?</h2>
+      <p>Most public tenders ask for a current tax clearance, PRAZ registration and NSSA compliance. We can prepare all three together.</p>
+      <a class="btn btn-primary btn-block" href="${L(consultancyQuotePath('praz'))}">Get Tender-Ready</a>
+    </div>
   </div>
 </section>
 ${deliverables(

@@ -44,7 +44,7 @@ const services = [
 // Named divisions of the company (shown separately from services).
 const divisions = [
   ['shield', 'Axisax Technologies', 'Cybersecurity and VAPT consultancy and contracts, plus our own software and apps in development.', 'technologies/'],
-  ['briefcase', 'Axisax Consultancy', 'Company registration, compliance documentation and business paperwork with clear scope and deliverables.', 'business-consultancy/'],
+  ['briefcase', 'Axisax Consultancy', 'Company, PBC, cooperative and voluntary organisation registration, ZIMRA, tax clearance, PRAZ and NSSA, annual returns and company changes.', 'business-consultancy/'],
   ['catering', 'Axisax Foods', 'Launching soon: Lake Kariba fish and seafood, processed and packaged under our own brand.', 'foods/'],
 ];
 

@@ -1,12 +1,16 @@
 import { site } from '../data/site.js';
 import { foodRange } from './divisions.js';
+import { registrationServices, corporateServices } from '../data/consultancy.js';
 import { publishedCategories } from '../data/categories.js';
 import { icon } from '../lib/icons.js';
 import { esc, pageHero, checkList, whatsappLink } from '../lib/layout.js';
 import { input, textarea, select, radios, checkboxes, fileInput, consent, formShell } from '../lib/forms.js';
 
 const foodProducts = foodRange.map(([, name]) => name.replace(/&amp;/g, '&'));
-const consultancyServices = ['Company registration', 'Shelf company', 'PRAZ supplier registration documents', 'ZIMRA tax registration or tax clearance', 'NSSA employer registration', 'Annual returns', 'Change of directors, address or other details', 'Other business paperwork'];
+// Consultancy services that relate to a business or organisation that already exists.
+const existingEntityServices = [...registrationServices, ...corporateServices]
+  .map((x) => x.slug)
+  .filter((slug) => !['company-registration', 'shelf-company', 'voluntary-organisation', 'cooperative'].includes(slug));
 const whenConsultancy = (list) => `consultancy_service=${list.join('|')}`;
 
 const units = ['Each', 'Box', 'Pack', 'Carton', 'Ream', 'Roll', 'Pair', 'Set', 'Litre', 'Kilogram', 'Metre', 'Other'];
@@ -109,23 +113,33 @@ ${pageHero({ eyebrow: 'Get a quotation', title: 'Request a Supply or Service Quo
         </div>
 
         <div data-show-for="business-consultancy">
-          ${select({ name: 'consultancy_service', label: 'Consultancy service', required: true, options: consultancyServices, placeholder: 'Choose a service' })}
-          <div data-show-when="${esc(whenConsultancy(['Company registration']))}">
-            ${textarea({ name: 'proposed_names', label: 'Proposed company names', rows: 3, hint: 'Up to three, in order of preference.' })}
-            <div class="grid-2">
-              ${select({ name: 'entity_type', label: 'Type of entity', options: ['Private limited company', 'Private business corporation (PBC)', 'Not sure – please advise'] })}
-              ${input({ name: 'directors_count', label: 'Number of directors or members', attrs: 'inputmode="numeric"' })}
+          ${select({ name: 'consultancy_service', label: 'Consultancy service', required: true, placeholder: 'Choose a service', options: [
+            { group: 'Registration & compliance', options: registrationServices.map((x) => ({ value: x.slug, label: x.name })) },
+            { group: 'Corporate changes', options: corporateServices.map((x) => ({ value: x.slug, label: x.name })) },
+          ] })}
+          <div data-show-when="${whenConsultancy(['company-registration', 'voluntary-organisation', 'cooperative', 'name-change'])}">
+            ${textarea({ name: 'proposed_names', label: 'Proposed names', rows: 3, hint: 'Up to three, in order of preference.' })}
+          </div>
+          <div class="grid-2">
+            <div data-show-when="${whenConsultancy(['company-registration'])}">
+              ${select({ name: 'entity_type', label: 'Type of company', options: ['Private limited company', 'Private business corporation (PBC)', 'Not sure – please advise'] })}
+            </div>
+            <div data-show-when="${whenConsultancy(['company-registration', 'voluntary-organisation', 'cooperative'])}">
+              ${input({ name: 'directors_count', label: 'Number of directors, members or trustees', attrs: 'inputmode="numeric"' })}
             </div>
           </div>
-          <div data-show-when="${esc(whenConsultancy(consultancyServices.slice(1)))}">
+          <div data-show-when="${whenConsultancy(existingEntityServices)}">
             <div class="grid-2">
-              ${select({ name: 'business_status', label: 'Business or organisation status', options: ['Private limited company', 'Private business corporation (PBC)', 'Sole trader or partnership', 'NGO, trust or association', 'Not yet registered', 'Other / not applicable'] })}
-              ${input({ name: 'company_number', label: 'Company registration number', hint: 'If already registered.' })}
+              ${select({ name: 'business_status', label: 'Type of business or organisation', options: ['Private limited company', 'Private business corporation (PBC)', 'Cooperative', 'Voluntary organisation, NGO or trust', 'Sole trader or partnership', 'Other'] })}
+              ${input({ name: 'company_number', label: 'Registration number', hint: 'If you have it.' })}
               ${input({ name: 'documents_held', label: 'Documents you already have', cls: 'span-2', hint: 'For example: certificate of incorporation, CR6, CR14, tax clearance.' })}
             </div>
           </div>
-          <div data-show-when="${esc(whenConsultancy(['Change of directors, address or other details', 'Other business paperwork']))}">
-            ${textarea({ name: 'change_details', label: 'What needs to be done?', rows: 3 })}
+          <div data-show-when="${whenConsultancy(['tax-returns'])}">
+            ${input({ name: 'tax_period', label: 'Tax year or period', hint: 'For example: 2025, or January to June 2026.' })}
+          </div>
+          <div data-show-when="${whenConsultancy(corporateServices.map((x) => x.slug))}">
+            ${textarea({ name: 'change_details', label: 'Details of what needs to be done', rows: 3, hint: 'For example: who is joining or leaving, the new address or name, or the number of shares.' })}
           </div>
           <p class="hint">Please do not send ID numbers or copies of IDs through this form. Once you confirm, we collect them securely.</p>
         </div>

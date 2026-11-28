@@ -486,6 +486,9 @@
     var type = { 'special-projects': 'Discuss a project', 'construction-property': 'Discuss a project', 'institutional-contract': 'Set up contract or recurring supply', 'business-consultancy': 'Book a service', 'technology-software': 'Book a service' }[cat];
     var radio = type && $('input[name="request_type"][value="' + type + '"]', form);
     if (radio) radio.checked = true;
+    var service = params.get('service');
+    var svc = $('select[name="consultancy_service"]', form);
+    if (service && svc && $$('option', svc).some(function (o) { return o.value === service; })) svc.value = service;
   }
 
   // Old links to the general quote form for services that now have their own form.
