@@ -23,7 +23,7 @@ function cards(items) {
 
 const technologies = {
   path: 'technologies/',
-  title: 'Axisax Technologies',
+  title: 'Axisax Technologies – Cybersecurity, Software & ICT',
   description:
     'Axisax Technologies, the technology division of Axisax: cybersecurity and VAPT, our own software and apps, and connectivity & ICT in Zimbabwe.',
   body: (L) => `
@@ -115,15 +115,16 @@ const phases = [
 
 const vapt = {
   path: 'technologies/cybersecurity-vapt/',
-  title: 'Cybersecurity & VAPT',
+  title: 'Penetration Testing & VAPT Services in Zimbabwe',
+  service: { name: 'Vulnerability assessment and penetration testing (VAPT)', type: 'Penetration testing', offers: ['Web application and API testing', 'External and internal network testing', 'Active Directory and cloud security assessment', 'Wireless testing', 'Phishing simulation', 'Source-code review', 'Retesting'] },
   description:
     'Authorised, standards-aligned VAPT in Zimbabwe on the Axisax VAPT Master Toolkit: human-approved exploitation, validated findings, clear reports.',
   body: (L) => `
 ${pageHero(
   {
     eyebrow: 'Axisax Technologies · Cybersecurity · VAPT',
-    title: 'Authorised testing that proves every finding.',
-    lead: `Axisax delivers vulnerability assessment and penetration testing on a disciplined, standards-aligned methodology, run on our own governed testing platform. Every target is authorised before it is touched, every exploit is human-approved, and every finding is validated and traceable to evidence.`,
+    title: 'Penetration testing & VAPT services',
+    lead: `<strong>Authorised testing that proves every finding.</strong> Axisax delivers vulnerability assessment and penetration testing on a disciplined, standards-aligned methodology, run on our own governed testing platform. Every target is authorised before it is touched, every exploit is human-approved, and every finding is validated and traceable to evidence.`,
     crumbs: [['technologies/', 'Axisax Technologies'], ['technologies/cybersecurity-vapt/', 'Cybersecurity & VAPT']],
     actions: `${vaptBtn(L)}<a class="btn btn-outline-light btn-lg" href="#tenders">Tenders &amp; Contracts</a>`,
   },

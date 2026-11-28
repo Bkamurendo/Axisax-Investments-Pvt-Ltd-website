@@ -55,6 +55,20 @@ export const site = {
     contact: 'https://formsubmit.co/ajax/bkamurendo.work1@gmail.com',
   },
 
+  // Search and social. Leave a value empty to leave it out.
+  seo: {
+    // Region of the registered address, used in search-engine business data.
+    region: 'Matabeleland North',
+    // Verification codes from Google Search Console and Bing Webmaster Tools
+    // (the content="..." value of the HTML-tag method), e.g. 'abc123...'.
+    googleVerification: '',
+    bingVerification: '',
+    // Full addresses of the company's official profiles, e.g.
+    // 'https://www.linkedin.com/company/axisax', 'https://www.facebook.com/axisax'.
+    // Search engines use these to link the profiles to the website.
+    profiles: [],
+  },
+
   // Optional service lines. Blueprint §5 and §16: publish only once confirmed.
   features: {
     constructionProperty: false,

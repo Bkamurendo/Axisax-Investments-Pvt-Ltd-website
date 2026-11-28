@@ -58,6 +58,15 @@ Features: responsive layout and mobile menu, keyboard and screen-reader support,
 
 Run `npm run check` after editing.
 
+## Search engines (SEO)
+
+Every page has a search-friendly title and description (checked by `npm run check`), a canonical link and, where it shows breadcrumbs, matching breadcrumb data. The home page describes the business (address, phone, area served) and service pages describe their services, so search engines can show richer results. The Netlify address redirects to the main domain, so only one copy is indexed.
+
+Settings are in `seo` in `src/data/site.js`:
+- `googleVerification` / `bingVerification`: paste the code from Google Search Console or Bing Webmaster Tools (HTML-tag method), deploy, then click Verify and submit `sitemap.xml`.
+- `profiles`: the full addresses of official LinkedIn, Facebook or other profiles.
+- `region`: the province of the registered address.
+
 ## Forms and enquiry emails
 
 Enquiries are handled by the site's own function, `netlify/functions/enquiry.mjs` (served at `/api/enquiry`). It sends **branded Axisax emails** through [Resend](https://resend.com):

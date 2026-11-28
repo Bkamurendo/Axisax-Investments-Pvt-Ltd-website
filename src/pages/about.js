@@ -12,7 +12,7 @@ const values = [
 
 export default {
   path: 'about/',
-  title: 'About Axisax',
+  title: 'About Axisax Investments – Binga, Zimbabwe',
   description:
     'About AXISAX INVESTMENTS (PRIVATE) LIMITED: a Zimbabwean supplier and service provider registered in Binga, Zimbabwe.',
   body: (L) => {

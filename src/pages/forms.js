@@ -72,7 +72,7 @@ const sideContact = (title = 'Prefer to talk?', message = 'Hello Axisax, I would
 
 const quote = {
   path: 'request-a-quote/',
-  title: 'Request a Quote',
+  title: 'Request a Quote – Supplies & Services',
   description: 'Request a quotation from Axisax. Share your product or service requirement, specification, quantity, delivery location and required date. Attach a BOQ or RFQ.',
   scripts: ['assets/js/forms.js'],
   body: (L) => `
@@ -228,7 +228,7 @@ ${pageHero({ eyebrow: 'Get a quotation', title: 'Request a Supply or Service Quo
 
 const vaptQuote = {
   path: 'request-a-vapt-quote/',
-  title: 'Request a VAPT Quote',
+  title: 'Request a Penetration Testing (VAPT) Quote',
   description: 'Scope a vulnerability assessment or penetration test with Axisax Technologies. Tell us what to test and we will send a proposal and Rules of Engagement.',
   scripts: ['assets/js/forms.js'],
   body: (L) => `
@@ -536,7 +536,7 @@ ${pageHero(
 
 const contact = {
   path: 'contact/',
-  title: 'Contact Axisax',
+  title: 'Contact Axisax – Phone, WhatsApp & Email',
   description: `Contact AXISAX INVESTMENTS (PRIVATE) LIMITED in Binga, Zimbabwe. Phone ${site.contact.phoneDisplay}, email ${site.contact.email}, WhatsApp or our enquiry form.`,
   scripts: ['assets/js/forms.js'],
   body: (L) => {

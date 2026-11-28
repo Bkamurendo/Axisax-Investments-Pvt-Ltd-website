@@ -36,7 +36,8 @@ function deliverables(receive, engage) {
 
 const supplies = {
   path: 'products-supply/',
-  title: 'Product Supply',
+  title: 'Business, Office & Bulk Product Supply in Zimbabwe',
+  service: { name: 'Product supply', type: 'Business and institutional product supply', offers: publishedCategories().map((c) => c.name) },
   description:
     'Business, office, medical, cleaning, PPE and other products supplied across Zimbabwe for once-off, bulk and repeat orders. Request a supply quote.',
   body: (L) => `
@@ -99,6 +100,7 @@ const consultancyFaqs = [
 const consultancy = {
   path: 'business-consultancy/',
   title: 'Company Registration & Compliance in Zimbabwe',
+  service: { name: 'Business registration and compliance services', type: 'Company registration and compliance', offers: [...registrationServices, ...corporateServices].map((s) => s.name) },
   description:
     'Company, PBC, cooperative and voluntary organisation registration, ZIMRA, tax clearance, PRAZ, NSSA, annual returns and company changes in Zimbabwe.',
   body: (L) => `
@@ -176,7 +178,8 @@ ${ctaBand(L, { title: 'Need business paperwork done?', text: 'Tell us what you n
 
 const ict = {
   path: 'connectivity-ict/',
-  title: 'Connectivity & ICT',
+  title: 'Connectivity, Networking & ICT Equipment in Zimbabwe',
+  service: { name: 'Connectivity and ICT equipment supply and setup', type: 'ICT equipment supply', offers: ['Connectivity equipment', 'Networking equipment', 'ICT equipment and accessories', 'Setup and configuration'] },
   description:
     'Connectivity, networking and ICT equipment supplied in Zimbabwe, with setup where agreed. Request a quote for your office, school, clinic or site.',
   body: (L) => `
@@ -233,7 +236,8 @@ ${ctaBand(L, { title: 'Planning a connectivity or ICT setup?', text: 'Tell us ab
 
 const institutional = {
   path: 'institutional-contract-supply/',
-  title: 'Institutional & Contract Supply',
+  title: 'Institutional, Tender & Bulk Supply in Zimbabwe',
+  service: { name: 'Institutional and contract supply', type: 'Bulk and contract supply', offers: ['Bulk supply and RFQs', 'Recurring supply', 'Multi-category supply', 'Contract supply', 'Specialist sourcing'] },
   description:
     'Bulk, recurring and multi-category supply for government, NGOs, schools, clinics and companies in Zimbabwe. Send your RFQ, BOQ or contract requirement.',
   body: (L) => `
@@ -285,7 +289,8 @@ ${ctaBand(L, { title: 'Have an RFQ or contract requirement?', text: 'Upload your
 
 const projects = {
   path: 'special-projects/',
-  title: 'Special Projects',
+  title: 'Special Projects & Project Supply in Zimbabwe',
+  service: { name: 'Special projects', type: 'Project supply and coordination' },
   description:
     'Project solutions from Axisax: the products, services and delivery coordination your agreed project requires, from one company in Zimbabwe.',
   body: (L) => `

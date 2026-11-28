@@ -169,33 +169,94 @@ function quickBar(L, path) {
 </nav>`;
 }
 
-function orgJsonLd() {
+const ORG_ID = () => new URL('#organization', site.url).href;
+const ldScript = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+const decodeEntities = (t) => t.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+
+// Home page: the business (for local and map results) and the website.
+function homeJsonLd() {
   const c = site.company;
-  const data = {
+  const k = site.contact;
+  const business = {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': 'LocalBusiness',
+    '@id': ORG_ID(),
     name: c.legalName,
-    alternateName: 'Axisax',
+    legalName: c.legalName,
+    alternateName: ['Axisax', 'Axisax Investments'],
     url: site.url,
     logo: new URL('assets/img/apple-touch-icon.png', site.url).href,
+    image: new URL('assets/img/og-image.png', site.url).href,
     description: c.description,
-    email: site.contact.email,
-    telephone: site.contact.phoneIntl,
     slogan: c.tagline,
+    email: k.email,
+    telephone: k.phoneIntl,
+    foundingDate: '2025-07-09',
     address: {
       '@type': 'PostalAddress',
       streetAddress: `${c.address[0]}, ${c.address[1]}`,
       addressLocality: c.address[2],
+      ...(site.seo.region ? { addressRegion: site.seo.region } : {}),
       addressCountry: 'ZW',
     },
+    areaServed: { '@type': 'Country', name: 'Zimbabwe' },
+    ...(site.seo.profiles.length ? { sameAs: site.seo.profiles } : {}),
   };
-  return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+  const website = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: c.legalName,
+    alternateName: 'Axisax',
+    url: site.url,
+    inLanguage: 'en-ZW',
+    publisher: { '@id': ORG_ID() },
+  };
+  return ldScript(business) + '\n' + ldScript(website);
 }
 
-export function renderPage({ path, title, description, body, scripts = [], is404 = false, noindex = false }) {
+// Every page with visible breadcrumbs gets the matching BreadcrumbList.
+function breadcrumbJsonLd(html, canonical) {
+  const nav = html.match(/<nav class="breadcrumbs"[\s\S]*?<\/nav>/);
+  if (!nav) return '';
+  const items = [...nav[0].matchAll(/<li>(?:<a href="([^"]+)">([^<]*)<\/a>|<span aria-current="page">([^<]*)<\/span>)<\/li>/g)].map((m, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: decodeEntities(m[2] ?? m[3]),
+    item: m[1] ? new URL(m[1], canonical).href : canonical,
+  }));
+  if (items.length < 2) return '';
+  return ldScript({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items });
+}
+
+// Service pages: what the service is, who provides it and where.
+function serviceJsonLd(service, description, canonical) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    serviceType: service.type || service.name,
+    description,
+    url: canonical,
+    provider: { '@type': 'LocalBusiness', '@id': ORG_ID(), name: site.company.legalName, url: site.url },
+    areaServed: { '@type': 'Country', name: 'Zimbabwe' },
+  };
+  if (service.offers && service.offers.length) {
+    data.hasOfferCatalog = {
+      '@type': 'OfferCatalog',
+      name: service.name,
+      itemListElement: service.offers.map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+    };
+  }
+  return ldScript(data);
+}
+
+export function renderPage({ path, title, description, body, scripts = [], is404 = false, noindex = false, service = null }) {
   const L = linker(path, is404);
-  const fullTitle = path === '' ? `${site.company.shortName} | ${title}` : `${title} | ${site.company.shortName}`;
+  const fullTitle = path === '' ? `Axisax Investments | ${title}` : `${title} | ${site.company.shortName}`;
   const canonical = new URL(path, site.url).href;
+  const html = body(L);
+  const indexable = !is404 && !noindex;
+  const v = site.seo;
   return `<!doctype html>
 <html lang="en-ZW">
 <head>
@@ -204,8 +265,9 @@ export function renderPage({ path, title, description, body, scripts = [], is404
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 ${is404 || noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
-<meta name="theme-color" content="#1F2A44">
+${indexable && v.googleVerification ? `<meta name="google-site-verification" content="${esc(v.googleVerification)}">\n` : ''}${indexable && v.bingVerification ? `<meta name="msvalidate.01" content="${esc(v.bingVerification)}">\n` : ''}<meta name="theme-color" content="#1F2A44">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_ZW">
 <meta property="og:site_name" content="${esc(site.company.legalName)}">
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
@@ -220,12 +282,14 @@ ${is404 ? '' : `<meta property="og:url" content="${canonical}">`}
 <link rel="apple-touch-icon" href="${L('assets/img/apple-touch-icon.png')}">
 <link rel="preload" href="${L('assets/fonts/inter-latin-wght.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${L('assets/css/styles.css')}">
-${path === '' ? orgJsonLd() : ''}
+${path === '' ? homeJsonLd() : ''}
+${indexable ? breadcrumbJsonLd(html, canonical) : ''}
+${indexable && service ? serviceJsonLd(service, description, canonical) : ''}
 </head>
 <body>
 ${header(L, path)}
 <main id="main" tabindex="-1">
-${body(L)}
+${html}
 </main>
 ${footer(L)}
 ${quickBar(L, path)}

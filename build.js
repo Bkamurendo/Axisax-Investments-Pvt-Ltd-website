@@ -31,20 +31,25 @@ for (const page of pages) {
 
 await cp(join(root, 'src/assets'), join(out, 'assets'), { recursive: true });
 
-const today = new Date().toISOString().slice(0, 10);
+// No <lastmod>: every page would get the build date, which search engines
+// learn to ignore. They re-crawl on their own schedule instead.
 const urls = pages
   .filter((p) => !p.is404 && !p.noindex)
-  .map((p) => `  <url><loc>${new URL(p.path, site.url).href}</loc><lastmod>${today}</lastmod></url>`)
+  .map((p) => `  <url><loc>${new URL(p.path, site.url).href}</loc></url>`)
   .join('\n');
 await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${new URL('sitemap.xml', site.url).href}\n`);
 // Tell GitHub Pages to serve files as-is.
 await writeFile(join(out, '.nojekyll'), '');
 const base = new URL(site.url).pathname;
+// Send the Netlify address to the real domain so search engines index only
+// one copy. Branch and deploy previews use other addresses and are unaffected.
+const NETLIFY_HOST = 'axisaxinvestments.netlify.app';
+const hostRedirect = new URL(site.url).host === NETLIFY_HOST ? '' : `https://${NETLIFY_HOST}/* ${new URL(site.url).origin}${base}:splat 301!\n`;
 // Netlify: send old page addresses (renamed in the revised blueprint) to their replacements.
 await writeFile(
   join(out, '_redirects'),
-  `${base}general-supplies-procurement/* ${base}products-supply/ 301\n${base}institutional-project-procurement/* ${base}institutional-contract-supply/ 301\n${base}request-a-quote/ category=cybersecurity-vapt ${base}request-a-vapt-quote/ 301!\n${base}request-a-quote/ category=foods ${base}foods/register-interest/ 301!\n`,
+  `${hostRedirect}${base}general-supplies-procurement/* ${base}products-supply/ 301\n${base}institutional-project-procurement/* ${base}institutional-contract-supply/ 301\n${base}request-a-quote/ category=cybersecurity-vapt ${base}request-a-vapt-quote/ 301!\n${base}request-a-quote/ category=foods ${base}foods/register-interest/ 301!\n`,
 );
 // Apache/cPanel hosting: serve the custom 404 page and force HTTPS.
 await writeFile(
