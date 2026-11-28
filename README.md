@@ -66,6 +66,7 @@ Settings are in `seo` in `src/data/site.js`:
 - `googleVerification` / `bingVerification`: paste the code from Google Search Console or Bing Webmaster Tools (HTML-tag method), deploy, then click Verify and submit `sitemap.xml`.
 - `profiles`: the full addresses of official LinkedIn, Facebook or other profiles.
 - `region`: the province of the registered address.
+- `googleReviewUrl` / `googleProfileUrl`: the Google Business Profile review link (shown on the Contact page and in the footer) and its Share link (links the address to Google Maps and tells search engines the profile belongs to this website).
 
 ## Guides
 

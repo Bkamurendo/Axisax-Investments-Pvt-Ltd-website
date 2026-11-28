@@ -553,12 +553,17 @@ ${pageHero({ eyebrow: 'Get in touch', title: 'Contact Axisax', lead: 'Questions,
           <li>${icon('phone')}<span><strong>Phone</strong><a href="tel:${k.phoneIntl}">${esc(k.phoneDisplay)}</a></span></li>
           ${wa ? `<li>${icon('chat')}<span><strong>WhatsApp</strong><a href="${wa}" rel="noopener">${esc(k.phoneDisplay)}</a></span></li>` : ''}
           <li>${icon('mail')}<span><strong>Email</strong><a href="mailto:${k.email}">${esc(k.email)}</a></span></li>
-          <li>${icon('pin')}<span><strong>Registered address</strong>${site.company.address.map(esc).join(', ')}</span></li>
+          <li>${icon('pin')}<span><strong>Registered address</strong>${site.company.address.map(esc).join(', ')}${site.seo.googleProfileUrl ? `<br><a href="${esc(site.seo.googleProfileUrl)}" rel="noopener">View on Google Maps</a>` : ''}</span></li>
           <li>${icon('building')}<span><strong>Service area</strong>${esc(k.serviceArea)}</span></li>
           ${k.hours ? `<li>${icon('clock')}<span><strong>Business hours</strong>${esc(k.hours)}</span></li>` : ''}
         </ul>
         ${k.responseTime ? `<p class="small">We aim to respond ${esc(k.responseTime)}.</p>` : ''}
       </div>
+      ${site.seo.googleReviewUrl ? `<div class="info-card">
+        <h2>Worked with us?</h2>
+        <p>We would value your feedback. A short Google review helps other customers find and trust Axisax.</p>
+        <a class="btn btn-secondary btn-block" href="${esc(site.seo.googleReviewUrl)}" rel="noopener">Review Us on Google</a>
+      </div>` : ''}
       <div class="info-card">
         <h2>Looking for a quotation?</h2>
         <p>The quote form lets you add items, quantities and attachments.</p>

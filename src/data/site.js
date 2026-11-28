@@ -67,6 +67,11 @@ export const site = {
     // 'https://www.linkedin.com/company/axisax', 'https://www.facebook.com/axisax'.
     // Search engines use these to link the profiles to the website.
     profiles: [],
+    // Google Business Profile. The review link is shown on the Contact page
+    // and in the footer. Add the profile's "Share" link (https://maps.app.goo.gl/...)
+    // to link the address to Google Maps and the profile to this website.
+    googleReviewUrl: 'https://g.page/r/CTScRkk6iECTEBI/review',
+    googleProfileUrl: '',
   },
 
   // Optional service lines. Blueprint §5 and §16: publish only once confirmed.

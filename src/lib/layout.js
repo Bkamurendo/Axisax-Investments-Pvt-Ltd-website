@@ -143,8 +143,9 @@ function footer(L) {
         <li>${icon('phone')}<a href="tel:${k.phoneIntl}">${esc(k.phoneDisplay)}</a></li>
         ${wa ? `<li>${icon('chat')}<a href="${wa}" rel="noopener">WhatsApp</a></li>` : ''}
         <li>${icon('mail')}<a href="mailto:${k.email}">${esc(k.email)}</a></li>
-        <li>${icon('pin')}<span>${c.address.map(esc).join(', ')}</span></li>
+        <li>${icon('pin')}${site.seo.googleProfileUrl ? `<a href="${esc(site.seo.googleProfileUrl)}" rel="noopener">${c.address.map(esc).join(', ')}</a>` : `<span>${c.address.map(esc).join(', ')}</span>`}</li>
         ${k.hours ? `<li>${icon('clock')}<span>${esc(k.hours)}</span></li>` : ''}
+        ${site.seo.googleReviewUrl ? `<li>${icon('checkCircle')}<a href="${esc(site.seo.googleReviewUrl)}" rel="noopener">Review us on Google</a></li>` : ''}
       </ul>
     </div>
   </div>
@@ -202,7 +203,8 @@ function homeJsonLd() {
       addressCountry: 'ZW',
     },
     areaServed: { '@type': 'Country', name: 'Zimbabwe' },
-    ...(site.seo.profiles.length ? { sameAs: site.seo.profiles } : {}),
+    ...(site.seo.profiles.length || site.seo.googleProfileUrl ? { sameAs: [...site.seo.profiles, site.seo.googleProfileUrl].filter(Boolean) } : {}),
+    ...(site.seo.googleProfileUrl ? { hasMap: site.seo.googleProfileUrl } : {}),
   };
   const website = {
     '@context': 'https://schema.org',
