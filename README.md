@@ -71,7 +71,7 @@ How it works:
 
 ## Deployment (no GitHub Actions needed)
 
-**Live site:** https://axisaxinvestments.netlify.app/ (Netlify, Option B below). Netlify rebuilds and republishes automatically whenever this repository's deployed branch changes.
+**Live site:** https://www.axisaxinvestments.co.zw/ (Netlify, Option B below; DNS on Cloudflare, also reachable at https://axisaxinvestments.netlify.app/). Netlify rebuilds and republishes automatically whenever this repository's deployed branch changes.
 
 A domain is only the address. The site also needs a host. Pick one of these:
 

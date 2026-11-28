@@ -10,7 +10,7 @@ export const site = {
   // links, the sitemap and the 404 page. Set it to the company domain once
   // registered, or override per build with the SITE_URL environment variable
   // (e.g. in the Cloudflare Pages or Netlify settings).
-  url: withSlash(process.env.SITE_URL || 'https://axisaxinvestments.netlify.app/'),
+  url: withSlash(process.env.SITE_URL || 'https://www.axisaxinvestments.co.zw/'),
 
   company: {
     legalName: 'AXISAX INVESTMENTS (PRIVATE) LIMITED',
