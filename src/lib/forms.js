@@ -119,7 +119,7 @@ export function formShell({ id, name, endpoint, submitLabel, subject, fields, L 
     <ul></ul>
   </div>
   <input type="hidden" name="_subject" value="${esc(subject)}">
-  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_template" value="box">
   <input type="hidden" name="_next" value="${new URL('thank-you/', site.url).href}">
   <div class="hp" aria-hidden="true">
     <label for="${id}-website-url">Leave this field empty</label>

@@ -228,13 +228,57 @@
     return { method: 'POST', body: body, headers: { Accept: 'application/json' } };
   }
 
-  // Fallback route: FormSubmit's AJAX endpoint takes JSON.
+  // Fallback route: FormSubmit's AJAX endpoint takes JSON. FormSubmit's email
+  // design is fixed, so the content is condensed to read well: one row per
+  // item, no consent row, and a descriptive subject line.
+  function condensedPairs(form) {
+    var items = {};
+    var out = [];
+    readablePairs(form).forEach(function (p) {
+      var m = p[0].match(/^Item (\d+): (.+)$/);
+      if (!m) {
+        if (p[0] !== KEY_OVERRIDES.consent) out.push(p);
+        return;
+      }
+      if (!items[m[1]]) {
+        items[m[1]] = {};
+        out.push(['Item ' + m[1], items[m[1]]]);
+      }
+      var row = items[m[1]];
+      if (/needed/i.test(m[2])) row.item = p[1];
+      else if (/quantity/i.test(m[2])) row.qty = p[1];
+      else if (/unit/i.test(m[2])) row.unit = p[1];
+      else row.spec = p[1];
+    });
+    return out.map(function (p) {
+      if (typeof p[1] === 'string') return p;
+      var r = p[1];
+      var text = (r.item || 'Item') + (r.qty ? ': ' + r.qty + (r.unit ? ' ' + r.unit : '') : '') + (r.spec ? ' (' + r.spec + ')' : '');
+      return [p[0], text];
+    });
+  }
+
+  function subjectFor(form, pairs) {
+    var get = function (k) {
+      var f = pairs.filter(function (p) { return p[0] === k; })[0];
+      return f ? f[1] : '';
+    };
+    var who = fieldValue(form, 'name');
+    var kind = form.getAttribute('data-form-name');
+    if (kind === 'Request a Quote') return 'Quote request – ' + (get('Product category or service') ? get('Product category or service') + ' – ' : '') + who;
+    if (kind === 'Supplier enquiry') return 'Supplier enquiry – ' + (fieldValue(form, 'company') || who);
+    return 'Contact message – ' + (get('Topic') ? get('Topic') + ' – ' : '') + who;
+  }
+
   function formSubmitRequest(form) {
+    var pairs = condensedPairs(form);
     var json = {};
     new FormData(form).forEach(function (v, k) {
       if (typeof v === 'string' && k.charAt(0) === '_') json[k] = v;
     });
-    readablePairs(form).forEach(function (p) { json[p[0]] = p[1]; });
+    json._template = 'box';
+    json._subject = subjectFor(form, pairs);
+    pairs.forEach(function (p) { json[p[0]] = p[1]; });
     var email = fieldValue(form, 'email');
     if (email) json._replyto = email;
     return { method: 'POST', body: JSON.stringify(json), headers: { 'Content-Type': 'application/json', Accept: 'application/json' } };
