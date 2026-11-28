@@ -71,7 +71,7 @@ export const site = {
     // and in the footer. Add the profile's "Share" link (https://maps.app.goo.gl/...)
     // to link the address to Google Maps and the profile to this website.
     googleReviewUrl: 'https://g.page/r/CTScRkk6iECTEBI/review',
-    googleProfileUrl: '',
+    googleProfileUrl: 'https://maps.app.goo.gl/UjxCZKC5QfzDRE5NA',
   },
 
   // Optional service lines. Blueprint §5 and §16: publish only once confirmed.
