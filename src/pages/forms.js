@@ -1,8 +1,13 @@
 import { site } from '../data/site.js';
+import { foodRange } from './divisions.js';
 import { publishedCategories } from '../data/categories.js';
 import { icon } from '../lib/icons.js';
 import { esc, pageHero, checkList, whatsappLink } from '../lib/layout.js';
 import { input, textarea, select, radios, checkboxes, fileInput, consent, formShell } from '../lib/forms.js';
+
+const foodProducts = foodRange.map(([, name]) => name.replace(/&amp;/g, '&'));
+const consultancyServices = ['Company registration', 'Shelf company', 'PRAZ supplier registration documents', 'ZIMRA tax registration or tax clearance', 'NSSA employer registration', 'Annual returns', 'Change of directors, address or other details', 'Other business paperwork'];
+const whenConsultancy = (list) => `consultancy_service=${list.join('|')}`;
 
 const units = ['Each', 'Box', 'Pack', 'Carton', 'Ream', 'Roll', 'Pair', 'Set', 'Litre', 'Kilogram', 'Metre', 'Other'];
 
@@ -16,7 +21,6 @@ function requestOptions() {
   ];
   const divisions = [
     { value: 'technology-software', label: 'Software & apps (Axisax Technologies)' },
-    { value: 'foods', label: 'Axisax Foods (register interest)' },
   ];
   if (site.features.constructionProperty) services.push({ value: 'construction-property', label: 'Construction & Property Services' });
   return [
@@ -97,19 +101,37 @@ ${pageHero({ eyebrow: 'Get a quotation', title: 'Request a Supply or Service Quo
 
         <h2 class="form-section">2. What you need</h2>
         ${radios({ name: 'request_type', legend: 'What would you like to do?', required: true, options: ['Order products', 'Book a service', 'Set up contract or recurring supply', 'Discuss a project'] })}
-        ${select({ name: 'category', label: 'Product category or service', required: true, options: requestOptions(), placeholder: 'Choose a category or service', hint: `Need security testing? Use our <a href="${L('request-a-vapt-quote/')}">VAPT scoping form</a> instead.`, attrs: `data-groups="${esc(JSON.stringify(CATEGORY_GROUPS))}"` })}
+        ${select({ name: 'category', label: 'Product category or service', required: true, options: requestOptions(), placeholder: 'Choose a category or service', hint: `Responding to a formal tender? Use the <a href="${L('submit-a-tender/')}">tender form</a>. Security testing? Use the <a href="${L('request-a-vapt-quote/')}">VAPT scoping form</a>.`, attrs: `data-groups="${esc(JSON.stringify(CATEGORY_GROUPS))}"` })}
 
         <div data-show-for="supply">
           <div data-line-items>${lineItem(1)}</div>
           <button class="btn btn-secondary add-item" type="button" data-add-item hidden>+ Add another item</button>
         </div>
 
-        <div data-show-for="service">
-          ${textarea({ name: 'service_needed', label: 'Service needed', required: true, rows: 4, hint: 'For example: company registration, annual returns, tax clearance, a website or an app.' })}
-          <div class="grid-2">
-            ${select({ name: 'business_status', label: 'Business or organisation status', options: ['Not yet registered', 'Private limited company', 'Private business corporation (PBC)', 'Sole trader or partnership', 'NGO, trust or association', 'Other / not applicable'] })}
-            ${input({ name: 'documents_held', label: 'Documents you already have', hint: 'For example: IDs, certificate of incorporation, CR6/CR14.' })}
+        <div data-show-for="business-consultancy">
+          ${select({ name: 'consultancy_service', label: 'Consultancy service', required: true, options: consultancyServices, placeholder: 'Choose a service' })}
+          <div data-show-when="${esc(whenConsultancy(['Company registration']))}">
+            ${textarea({ name: 'proposed_names', label: 'Proposed company names', rows: 3, hint: 'Up to three, in order of preference.' })}
+            <div class="grid-2">
+              ${select({ name: 'entity_type', label: 'Type of entity', options: ['Private limited company', 'Private business corporation (PBC)', 'Not sure – please advise'] })}
+              ${input({ name: 'directors_count', label: 'Number of directors or members', attrs: 'inputmode="numeric"' })}
+            </div>
           </div>
+          <div data-show-when="${esc(whenConsultancy(consultancyServices.slice(1)))}">
+            <div class="grid-2">
+              ${select({ name: 'business_status', label: 'Business or organisation status', options: ['Private limited company', 'Private business corporation (PBC)', 'Sole trader or partnership', 'NGO, trust or association', 'Not yet registered', 'Other / not applicable'] })}
+              ${input({ name: 'company_number', label: 'Company registration number', hint: 'If already registered.' })}
+              ${input({ name: 'documents_held', label: 'Documents you already have', cls: 'span-2', hint: 'For example: certificate of incorporation, CR6, CR14, tax clearance.' })}
+            </div>
+          </div>
+          <div data-show-when="${esc(whenConsultancy(['Change of directors, address or other details', 'Other business paperwork']))}">
+            ${textarea({ name: 'change_details', label: 'What needs to be done?', rows: 3 })}
+          </div>
+          <p class="hint">Please do not send ID numbers or copies of IDs through this form. Once you confirm, we collect them securely.</p>
+        </div>
+
+        <div data-show-for="technology-software">
+          ${textarea({ name: 'service_needed', label: 'Service needed', required: true, rows: 4, hint: 'For example: early access to an app, a custom web app or a partnership.' })}
         </div>
 
         <div data-show-for="project">
@@ -119,15 +141,24 @@ ${pageHero({ eyebrow: 'Get a quotation', title: 'Request a Supply or Service Quo
             ${input({ name: 'project_users', label: 'Number of users, rooms or points', hint: 'If relevant, e.g. for networks or ICT.' })}
           </div>
           ${radios({ name: 'site_visit', legend: 'Is a site visit needed before we quote?', options: ['Yes', 'No', 'Not sure'] })}
+          <div data-show-for="connectivity-ict">
+            <h3 class="form-subsection">About your site</h3>
+            ${checkboxes({ name: 'ict_needs', legend: 'What do you need?', options: ['Internet connection (through a third-party provider)', 'Wi-Fi and wireless coverage', 'Network cabling', 'Routers, switches and access points', 'Computers, printers and accessories', 'UPS and power backup', 'Setup and configuration'] })}
+            <div class="grid-2">
+              ${select({ name: 'site_type', label: 'Type of site', options: ['Office', 'School', 'Clinic or hospital', 'Shop or warehouse', 'Home', 'Farm or remote site', 'Other'] })}
+              ${input({ name: 'current_connection', label: 'Current internet connection', hint: 'Provider and type, e.g. fibre, satellite or none.' })}
+              ${input({ name: 'device_count', label: 'Number of devices to connect', attrs: 'inputmode="numeric"' })}
+              ${input({ name: 'coverage_area', label: 'Area needing Wi-Fi coverage', hint: 'For example: 3 offices on one floor.' })}
+            </div>
+          </div>
         </div>
 
         <div data-show-for="project institutional-contract">
-          <h3 class="form-subsection">Contract or tender details</h3>
-          ${radios({ name: 'contract_type', legend: 'Type of requirement', options: ['Once-off', 'Recurring supply or service', 'Framework or term contract', 'Tender or RFQ response'] })}
+          <h3 class="form-subsection">Contract details</h3>
+          <p class="hint">Is this a formal tender, RFQ or RFP with a closing date? Please use the <a href="${L('submit-a-tender/')}">tender form</a>.</p>
+          ${radios({ name: 'contract_type', legend: 'Type of requirement', options: ['Once-off', 'Recurring supply or service', 'Framework or term contract'] })}
           <div class="grid-2">
             ${input({ name: 'contract_period', label: 'Contract period or delivery frequency', hint: 'For example: 12 months, monthly deliveries.' })}
-            ${input({ name: 'tender_reference', label: 'Tender or RFQ reference' })}
-            ${input({ name: 'submission_deadline', label: 'Submission deadline', type: 'date' })}
             ${input({ name: 'budget', label: 'Budget or estimate', hint: 'If you can share it.' })}
           </div>
         </div>
@@ -281,6 +312,142 @@ ${pageHero(
 </section>`,
 };
 
+const tender = {
+  path: 'submit-a-tender/',
+  title: 'Submit a Tender or RFQ',
+  description: 'Invite Axisax to bid. Send your tender, RFQ or RFP with the closing date and requirements, and we will respond with a compliant quotation.',
+  scripts: ['assets/js/forms.js'],
+  body: (L) => `
+${pageHero(
+  {
+    eyebrow: 'Tenders & contracts',
+    title: 'Submit a Tender or RFQ',
+    lead: 'Procurement officers and buyers: send us your tender, RFQ or RFP. We will confirm whether we can bid and respond before the closing date.',
+    crumbs: [['institutional-contract-supply/', 'Institutional & Contract Supply'], ['submit-a-tender/', 'Submit a Tender or RFQ']],
+  },
+  L,
+)}
+<section class="section">
+  <div class="container form-layout">
+    <div>
+      <p class="muted">For security testing (VAPT) tenders, please use the <a href="${L('request-a-vapt-quote/')}">VAPT scoping form</a>.</p>
+      ${formShell({
+        id: 'tender-form',
+        name: 'Tender or RFQ',
+        endpoint: site.forms.quote,
+        subject: 'New tender or RFQ – Axisax website',
+        submitLabel: 'Submit Tender Details',
+        L,
+        fields: `
+        <h2 class="form-section">1. Issuing organisation</h2>
+        <div class="grid-2">
+          ${input({ name: 'organisation', label: 'Organisation name', required: true, autocomplete: 'organization', hint: 'The organisation issuing the tender.' })}
+          ${select({ name: 'customer_type', label: 'Type of organisation', required: true, options: ['Government ministry or department', 'Local authority', 'Parastatal or state enterprise', 'NGO / development organisation', 'School or education institution', 'Healthcare facility', 'Private company', 'Other'] })}
+          ${input({ name: 'name', label: 'Contact person', required: true, autocomplete: 'name' })}
+          ${input({ name: 'job_title', label: 'Your role or job title', autocomplete: 'organization-title' })}
+          ${input({ name: 'email', label: 'Email', type: 'email', required: true, autocomplete: 'email' })}
+          ${input({ name: 'phone', label: 'Phone / WhatsApp', type: 'tel', required: true, autocomplete: 'tel', hint: 'For example: 0785 170 918' })}
+        </div>
+
+        <h2 class="form-section">2. Tender details</h2>
+        ${radios({ name: 'tender_type', legend: 'Type of invitation', required: true, options: ['Tender', 'Request for quotation (RFQ)', 'Request for proposal (RFP)', 'Expression of interest', 'Supplier prequalification'] })}
+        <div class="grid-2">
+          ${input({ name: 'tender_reference', label: 'Tender or RFQ reference', required: true })}
+          ${input({ name: 'closing_date', label: 'Closing date', type: 'date', required: true })}
+          ${input({ name: 'tender_title', label: 'Tender title or description', required: true, cls: 'span-2', hint: 'For example: supply and delivery of cleaning materials for 12 months.' })}
+          ${input({ name: 'closing_time', label: 'Closing time', type: 'time' })}
+          ${input({ name: 'delivery_location', label: 'Delivery or project location', required: true, autocomplete: 'address-level2' })}
+          ${input({ name: 'contract_period', label: 'Contract period', hint: 'For example: once-off, 12 months, 3 years.' })}
+          ${input({ name: 'budget', label: 'Budget or estimate', hint: 'If published.' })}
+        </div>
+        ${checkboxes({ name: 'tender_scope', legend: 'What does it cover?', hint: 'Tick all that apply.', options: ['Office and business supplies', 'Cleaning, hygiene and PPE', 'Medical and healthcare supplies', 'School and education supplies', 'Food and catering supplies', 'Connectivity and ICT equipment', 'Business consultancy or documentation', 'Works or special project', 'Other'] })}
+        ${radios({ name: 'submission_method', legend: 'How must bids be submitted?', options: ['Sealed hard copy', 'Email', 'Online e-procurement portal', 'Other'] })}
+        ${radios({ name: 'briefing', legend: 'Is there a compulsory briefing or site visit?', options: ['Yes', 'No', 'Not stated'] })}
+        <div data-show-when="briefing=Yes">
+          ${input({ name: 'briefing_date', label: 'Briefing or site visit date', type: 'date' })}
+        </div>
+
+        <h2 class="form-section">3. Requirements</h2>
+        ${radios({ name: 'bid_bond', legend: 'Is a bid bond or bid security required?', options: ['Yes', 'No', 'Not stated'] })}
+        ${checkboxes({ name: 'required_documents', legend: 'Documents bidders must submit', options: ['Company registration documents', 'Tax clearance (ITF263)', 'PRAZ supplier registration', 'NSSA compliance', 'Bank reference letter', 'Reference letters or past contracts', 'Product samples', 'Other'] })}
+
+        <h2 class="form-section">4. Documents and notes</h2>
+        ${fileInput({ name: 'attachments', label: 'Tender document, BOQ or specification', hint: 'PDF, Word, Excel, CSV, JPG or PNG; up to 4 MB in total. Larger files can be emailed after you submit.' })}
+        ${textarea({ name: 'notes', label: 'Anything else we should know?', rows: 4, hint: 'For example: clarification deadline, preferred brands or evaluation criteria.' })}
+        ${consent(L, 'I agree that Axisax may use these details to respond to this tender.')}`,
+      })}
+    </div>
+    <div class="form-side">
+      <div class="info-card">
+        <h2>What happens next</h2>
+        ${checkList(['We review the tender and confirm whether we will bid.', 'We ask for any clarifications we need.', 'We prepare a compliant quotation or bid with the required documents.', 'We submit it by the stated method before the closing date.'])}
+        <p class="small">Please send tenders as early as possible before the closing date. We do not claim approved-supplier status with any organisation unless confirmed in writing.</p>
+      </div>
+      ${sideContact('Questions about a tender?', 'Hello Axisax, I would like to discuss a tender:')}
+    </div>
+  </div>
+</section>`,
+};
+
+const foodsInterest = {
+  path: 'foods/register-interest/',
+  title: 'Register Interest – Axisax Foods',
+  description: 'Register your interest in Axisax Foods Lake Kariba fish and seafood. Tell us what you would buy, roughly how much and where, and we will contact you at launch.',
+  scripts: ['assets/js/forms.js'],
+  body: (L) => `
+${pageHero(
+  {
+    eyebrow: 'Axisax Foods · Launching soon',
+    title: 'Register your interest',
+    lead: 'Tell us which products interest you, roughly how much and where. We will contact you when Axisax Foods launches. Registering does not commit you to buy.',
+    crumbs: [['foods/', 'Axisax Foods'], ['foods/register-interest/', 'Register Interest']],
+  },
+  L,
+)}
+<section class="section">
+  <div class="container form-layout">
+    <div>
+      ${formShell({
+        id: 'foods-form',
+        name: 'Foods interest',
+        endpoint: site.forms.quote,
+        subject: 'New Axisax Foods registration of interest – Axisax website',
+        submitLabel: 'Register My Interest',
+        L,
+        fields: `
+        <h2 class="form-section">1. About you</h2>
+        ${radios({ name: 'buyer_type', legend: 'Type of buyer', required: true, options: ['Household', 'Supermarket or retailer', 'Hotel or lodge', 'Restaurant or food service', 'School or institution', 'Trader or wholesale buyer', 'Other'] })}
+        <div class="grid-2">
+          ${input({ name: 'name', label: 'Your name', required: true, autocomplete: 'name' })}
+          ${input({ name: 'organisation', label: 'Business or organisation name', autocomplete: 'organization' })}
+          ${input({ name: 'email', label: 'Email', type: 'email', required: true, autocomplete: 'email' })}
+          ${input({ name: 'phone', label: 'Phone / WhatsApp', type: 'tel', required: true, autocomplete: 'tel', hint: 'For example: 0785 170 918' })}
+        </div>
+        ${radios({ name: 'preferred_contact', legend: 'How should we tell you about the launch?', options: ['Email', 'WhatsApp', 'Phone call'] })}
+
+        <h2 class="form-section">2. What you are interested in</h2>
+        ${checkboxes({ name: 'products', legend: 'Products', options: [...foodProducts, 'Not sure yet'] })}
+        <div class="grid-2">
+          ${input({ name: 'monthly_quantity', label: 'Rough quantity per month', hint: 'For example: 20 kg, 50 packs, 2 cartons.' })}
+          ${input({ name: 'town', label: 'Your town or city', required: true, autocomplete: 'address-level2' })}
+        </div>
+        ${radios({ name: 'collection', legend: 'Delivery or collection', options: ['Delivery', 'Collection in Binga', 'Either'] })}
+        ${textarea({ name: 'notes', label: 'Anything else?', rows: 3, hint: 'For example: preferred pack sizes, storage (frozen or chilled), or questions.' })}
+        ${consent(L, 'I agree that Axisax may contact me about Axisax Foods.')}`,
+      })}
+    </div>
+    <div class="form-side">
+      <div class="info-card">
+        <h2>What happens next</h2>
+        ${checkList(['We add you to our launch list.', 'We contact you when products, pack sizes and prices are confirmed.', 'Retailers and bulk buyers get a separate trade price list.'])}
+        <p class="small">Products are not yet on sale. <a href="${L('foods/')}">About Axisax Foods</a></p>
+      </div>
+      ${sideContact('Prefer WhatsApp?', 'Hello Axisax Foods, I would like to register interest in:')}
+    </div>
+  </div>
+</section>`,
+};
+
 const supplier = {
   path: 'suppliers-partnerships/',
   title: 'Suppliers & Partnerships',
@@ -427,4 +594,4 @@ ${pageHero({ eyebrow: 'Enquiry sent', title: 'Thank you – your enquiry has bee
 </section>`,
 };
 
-export default [quote, vaptQuote, supplier, contact, thanks];
+export default [quote, vaptQuote, tender, foodsInterest, supplier, contact, thanks];

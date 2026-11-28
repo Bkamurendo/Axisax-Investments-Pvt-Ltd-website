@@ -248,7 +248,7 @@ ${pageHero(
 ${ctaBand(L, { title: 'Need a security assessment?', text: 'Tell us what you want tested. We will agree the scope and Rules of Engagement with you and send a proposal.', primary: ['request-a-vapt-quote/', 'Request a VAPT Quote'], secondary: ['technologies/', 'Axisax Technologies'] })}`,
 };
 
-const foodRange = [
+export const foodRange = [
   ['catering', 'Fresh &amp; frozen whole fish', 'Gutted and cleaned whole bream and tiger fish, in consumer packs and bulk trays.'],
   ['layers', 'Fish fillets', 'Boneless bream and tiger fish fillets, vacuum-packed and ready to cook.'],
   ['packaging', 'Smoked fish', 'Traditionally smoked whole fish and fillets, in single-fish and family packs.'],
@@ -273,7 +273,7 @@ ${pageHero(
     title: 'Axisax Foods',
     lead: 'Quality Fish. Healthy Living. The food division of Axisax is launching soon, starting with Lake Kariba fish and seafood, hygienically processed and packaged under our own brand in Binga, Zimbabwe.',
     crumbs: [['foods/', 'Axisax Foods']],
-    actions: `${quoteBtn(L, 'foods', 'Register Your Interest')}${wa ? `<a class="btn btn-outline-light btn-lg" href="${wa}" rel="noopener">WhatsApp Axisax Foods</a>` : ''}`,
+    actions: `<a class="btn btn-primary btn-lg" href="${L('foods/register-interest/')}">Register Your Interest</a>${wa ? `<a class="btn btn-outline-light btn-lg" href="${wa}" rel="noopener">WhatsApp Axisax Foods</a>` : ''}`,
   },
   L,
 )}
@@ -317,11 +317,11 @@ ${pageHero(
       <h2>${icon('boxes')} Who we will supply</h2>
       ${checkList(foodCustomers)}
       <p class="small">Interested in stocking or buying Axisax Foods products? Register your interest and we will contact you at launch.</p>
-      ${quoteBtn(L, 'foods', 'Register Your Interest', 'btn-primary btn-block')}
+      <a class="btn btn-primary btn-block" href="${L('foods/register-interest/')}">Register Your Interest</a>
     </div>
   </div>
 </section>
-${ctaBand(L, { title: 'Be first to hear when Axisax Foods launches', text: 'Tell us which products interest you, roughly how much and where. We will contact you at launch.', primary: ['request-a-quote/?category=foods', 'Register Your Interest'], secondary: ['contact/', 'Contact Axisax'] })}`;
+${ctaBand(L, { title: 'Be first to hear when Axisax Foods launches', text: 'Tell us which products interest you, roughly how much and where. We will contact you at launch.', primary: ['foods/register-interest/', 'Register Your Interest'], secondary: ['contact/', 'Contact Axisax'] })}`;
   },
 };
 

@@ -230,7 +230,7 @@ ${pageHero(
     title: 'Institutional & Contract Supply',
     lead: 'Bulk, recurring and multi-category supply for government departments, NGOs, schools, healthcare facilities and companies.',
     crumbs: [['institutional-contract-supply/', 'Institutional & Contract Supply']],
-    actions: `${quoteBtn(L, 'institutional-contract', 'Discuss a Contract')}<a class="btn btn-outline-light btn-lg" href="${L('about/')}">Company Details</a>`,
+    actions: `<a class="btn btn-primary btn-lg" href="${L('submit-a-tender/')}">Submit a Tender or RFQ</a><a class="btn btn-outline-light btn-lg" href="${L('request-a-quote/?category=institutional-contract')}">Discuss a Contract</a>`,
   },
   L,
 )}
@@ -262,12 +262,12 @@ ${pageHero(
     </div>
     <div class="info-card">
       <h2>${icon('file')} Company information</h2>
-      <p>Our registered details are available on the <a href="${L('about/')}">About page</a>. Tick “include company documents” on the quote form and we will send the documents relevant to your request.</p>
+      <p>Our registered details are available on the <a href="${L('about/')}">About page</a>. Tick “include company documents” on the quote form and we will send the documents relevant to your request. For a formal tender, list the documents bidders must submit on the <a href="${L('submit-a-tender/')}">tender form</a>.</p>
       <p class="small">We only provide documents that are current and applicable. We do not claim approved-supplier status with any organisation unless confirmed in writing.</p>
     </div>
   </div>
 </section>
-${ctaBand(L, { title: 'Have an RFQ or contract requirement?', text: 'Upload your BOQ or specification and we will respond with a consolidated quotation.', primary: ['request-a-quote/?category=institutional-contract', 'Discuss a Contract'] })}`,
+${ctaBand(L, { title: 'Have an RFQ or contract requirement?', text: 'Upload your BOQ or specification and we will respond with a consolidated quotation.', primary: ['submit-a-tender/', 'Submit a Tender or RFQ'], secondary: ['request-a-quote/?category=institutional-contract', 'Discuss a Contract'] })}`,
 };
 
 const projects = {

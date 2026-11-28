@@ -35,13 +35,15 @@ Upload the contents of `dist/` to any web host, or let the included GitHub Actio
 | Suppliers & Partnerships (supplier form) | `/suppliers-partnerships/` |
 | Request a Quote (RFQ form) | `/request-a-quote/` |
 | Request a VAPT Quote (security scoping form) | `/request-a-vapt-quote/` |
+| Submit a Tender or RFQ (tender form) | `/submit-a-tender/` |
+| Axisax Foods register-interest form | `/foods/register-interest/` |
 | Contact (contact form) | `/contact/` |
 | Privacy Notice, Terms & Conditions | `/privacy-notice/`, `/terms-and-conditions/` |
 | Thank-you page, 404 page, `sitemap.xml`, `robots.txt` | |
 
 Old addresses (`/general-supplies-procurement/`, `/institutional-project-procurement/`) redirect to their replacements on Netlify.
 
-Features: responsive layout and mobile menu, keyboard and screen-reader support, skip link, accessible form errors, SEO titles and descriptions, canonical URLs, Organization and FAQ structured data, and a print stylesheet. Category links pre-select the category on the quote form (e.g. `/request-a-quote/?category=cleaning-hygiene`), and the RFQ form supports up to 20 line items plus attachments. The quote form changes its questions to suit the category: product supply (items and delivery), services (business consultancy, software), projects (special projects, connectivity & ICT, construction) and contract or tender details (institutional supply and projects). The groups are set in `CATEGORY_GROUPS` in `src/pages/forms.js`. Security testing has its own scoping form at `/request-a-vapt-quote/`; old `?category=cybersecurity-vapt` links redirect there.
+Features: responsive layout and mobile menu, keyboard and screen-reader support, skip link, accessible form errors, SEO titles and descriptions, canonical URLs, Organization and FAQ structured data, and a print stylesheet. Category links pre-select the category on the quote form (e.g. `/request-a-quote/?category=cleaning-hygiene`), and the RFQ form supports up to 20 line items plus attachments. The quote form changes its questions to suit the category: product supply (items and delivery), services (business consultancy, software), projects (special projects, connectivity & ICT, construction) and contract or tender details (institutional supply and projects). The groups are set in `CATEGORY_GROUPS` in `src/pages/forms.js`. Business Consultancy asks follow-up questions for the service chosen (e.g. proposed names for a company registration), and Connectivity & ICT adds a short site survey; sections use `data-show-for` (category) and `data-show-when` (another answer). Security testing has its own scoping form at `/request-a-vapt-quote/`, formal tenders go to `/submit-a-tender/`, and Axisax Foods uses `/foods/register-interest/`; old `?category=cybersecurity-vapt` and `?category=foods` links redirect to them.
 
 ## Where to edit things
 

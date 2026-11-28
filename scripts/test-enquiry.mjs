@@ -174,4 +174,14 @@ await test('VAPT scoping requests get their own subject and a safety note', asyn
   assert.doesNotMatch(sent[1].html, /Example Bank/);
 });
 
+await test('tender and Foods forms get their own subjects', async () => {
+  await post(quoteForm({ _form: 'Tender or RFQ', _payload: JSON.stringify([['Organisation name', 'Binga RDC'], ['Tender or RFQ reference', 'BRDC/01/2026'], ['Closing date', '2026-12-15']]) }));
+  assert.match(sent[0].subject, /^Tender \/ RFQ – BRDC\/01\/2026 – Binga RDC – closes 15 Dec 2026 \[AXS-/);
+  assert.match(sent[1].subject, /We've received your tender or RFQ/);
+  sent.length = 0;
+  await post(quoteForm({ _form: 'Foods interest', _payload: JSON.stringify([['Type of buyer', 'Hotel or lodge'], ['Products', 'Smoked fish | Kapenta / matemba']]) }));
+  assert.match(sent[0].subject, /^Axisax Foods interest – Hotel or lodge – Bright Kamurendo \[AXS-/);
+  assert.match(sent[1].subject, /We've received your registration of interest/);
+});
+
 console.log(`\n${passed} tests passed.`);

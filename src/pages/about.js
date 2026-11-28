@@ -55,7 +55,7 @@ ${pageHero({ eyebrow: 'About us', title: 'About Axisax', lead: esc(c.description
         <div><dt>Phone</dt><dd><a href="tel:${k.phoneIntl}">${esc(k.phoneDisplay)}</a></dd></div>
         <div><dt>Email</dt><dd><a href="mailto:${k.email}">${esc(k.email)}</a></dd></div>
       </dl>
-      <p class="small">Procurement officers and buyers can request company documents with a quotation via the <a href="${L('request-a-quote/')}">Request a Quote</a> form.</p>
+      <p class="small">Procurement officers and buyers can request company documents with a quotation via the <a href="${L('request-a-quote/')}">Request a Quote</a> form, or send a formal tender through the <a href="${L('submit-a-tender/')}">tender form</a>.</p>
     </div>
   </div>
 </section>

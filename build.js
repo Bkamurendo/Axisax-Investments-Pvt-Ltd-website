@@ -44,7 +44,7 @@ const base = new URL(site.url).pathname;
 // Netlify: send old page addresses (renamed in the revised blueprint) to their replacements.
 await writeFile(
   join(out, '_redirects'),
-  `${base}general-supplies-procurement/* ${base}products-supply/ 301\n${base}institutional-project-procurement/* ${base}institutional-contract-supply/ 301\n${base}request-a-quote/ category=cybersecurity-vapt ${base}request-a-vapt-quote/ 301!\n`,
+  `${base}general-supplies-procurement/* ${base}products-supply/ 301\n${base}institutional-project-procurement/* ${base}institutional-contract-supply/ 301\n${base}request-a-quote/ category=cybersecurity-vapt ${base}request-a-vapt-quote/ 301!\n${base}request-a-quote/ category=foods ${base}foods/register-interest/ 301!\n`,
 );
 // Apache/cPanel hosting: serve the custom 404 page and force HTTPS.
 await writeFile(

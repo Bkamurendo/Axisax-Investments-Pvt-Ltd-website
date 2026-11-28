@@ -61,6 +61,16 @@ function subjectFor({ kind, name, fields, ref }) {
     const cat = flat(pick(fields, /^Product category or service$/));
     return `Quote request – ${cat ? cat + ' – ' : ''}${name} [${ref}]`;
   }
+  if (kind === 'tender') {
+    const tref = flat(pick(fields, /^Tender or RFQ reference$/));
+    const org = flat(pick(fields, /^Organisation name$/));
+    const closes = flat(prettyDate(pick(fields, /^Closing date$/)));
+    return `Tender / RFQ – ${tref ? tref + ' – ' : ''}${org || name}${closes ? ' – closes ' + closes : ''} [${ref}]`;
+  }
+  if (kind === 'foods') {
+    const buyer = flat(pick(fields, /^Type of buyer$/));
+    return `Axisax Foods interest – ${buyer ? buyer + ' – ' : ''}${name} [${ref}]`;
+  }
   if (kind === 'vapt') {
     const org = flat(pick(fields, /^Organisation name$/));
     return `VAPT scoping request – ${org ? org + ' – ' : ''}${name} [${ref}]`;
@@ -187,7 +197,7 @@ ${filesHtml}
   return { subject, html: shell({ preheader: `${name}${org ? ', ' + org : ''} · ${ref}`, body, site }), text };
 }
 
-const KIND_WORDS = { quote: 'quotation request', vapt: 'VAPT scoping request', supplier: 'supplier details', contact: 'message' };
+const KIND_WORDS = { quote: 'quotation request', vapt: 'VAPT scoping request', tender: 'tender or RFQ', foods: 'registration of interest', supplier: 'supplier details', contact: 'message' };
 
 export function confirmationEmail(ctx) {
   const { kind, ref, name, site } = ctx;
