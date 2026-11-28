@@ -28,6 +28,14 @@
   --gutter: 16px;
 }
 
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/inter-latin-wght.woff2') format('woff2');
+}
+
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -134,7 +142,7 @@ main:focus { outline: none; }
 .nav-open .main-nav {
   display: block; position: absolute; left: 0; right: 0; top: 100%;
   background: var(--white); border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
-  max-height: calc(100vh - 110px); overflow-y: auto;
+  max-height: calc(100vh - 140px); overflow-y: auto;
 }
 .nav-list { list-style: none; margin: 0; padding: 8px var(--gutter) 20px; }
 .nav-item { border-bottom: 1px solid var(--tint-2); }
@@ -509,3 +517,74 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--focus); out
   .card-grid-compact h3 { font-size: 1rem; margin-top: 10px; margin-bottom: 0; }
   .card-grid-compact p, .card-grid-compact .card-more { display: none; }
 }
+
+/* ---------- Phones ---------- */
+/* Anchored sections land below the sticky header. */
+[id] { scroll-margin-top: 88px; }
+.breadcrumbs a { display: inline-block; padding: 3px 0; }
+
+/* Quick contact bar (phones only). */
+.quick-bar { display: none; }
+@media (max-width: 759px) {
+  .quick-bar {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    background: var(--white); border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgba(31, 42, 68, .1);
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); gap: 8px;
+  }
+  .quick-bar a {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 52px; border-radius: var(--radius-sm); text-decoration: none;
+    color: var(--navy); font-weight: 650; font-size: .82rem; background: var(--tint);
+  }
+  .quick-bar a .icon { width: 22px; height: 22px; }
+  .quick-bar .quick-primary { background: var(--emerald); color: var(--white); }
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  body.typing .quick-bar { display: none; }
+  body.typing { padding-bottom: 0; }
+
+  /* The top bar's phone and email move into the quick bar. */
+  .topbar { display: none; }
+  .nav-open .main-nav { max-height: calc(100vh - 70px - 68px); }
+
+  /* The hero's contact panel duplicates the quick bar. */
+  .hero-panel { display: none; }
+
+  /* Tighter spacing. */
+  .hero { padding: 36px 0 40px; }
+  .page-hero { padding: 24px 0 32px; }
+  .breadcrumbs ol { margin-bottom: 14px; }
+  .section { padding: 40px 0; }
+  .section-tight { padding: 24px 0; }
+  .section-head { margin-bottom: 22px; }
+  .cta-band { padding: 36px 0; }
+
+  /* Footer: link columns side by side. */
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  .footer-about, .footer-grid > div:last-child { grid-column: 1 / -1; }
+  .site-footer { padding-top: 40px; }
+}
+
+/* Long sections that collapse on phones (open on larger screens). */
+details.m-collapse > summary { list-style: none; }
+details.m-collapse > summary::-webkit-details-marker { display: none; }
+@media (min-width: 760px) {
+  details.m-collapse > summary { pointer-events: none; }
+}
+@media (max-width: 759px) {
+  details.m-collapse > summary {
+    cursor: pointer; position: relative; padding: 14px 48px 14px 16px; margin-bottom: 0;
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+  }
+  .section-tint details.m-collapse > summary { background: var(--white); }
+  details.m-collapse > summary h2 { font-size: 1.25rem; margin: 0; }
+  details.m-collapse > summary .eyebrow { margin-bottom: 4px; }
+  details.m-collapse > summary p:not(.eyebrow) { display: none; }
+  details.m-collapse > summary::after {
+    content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+    font-size: 1.6rem; font-weight: 500; color: var(--emerald-dark);
+  }
+  details.m-collapse[open] > summary::after { content: '−'; }
+  details.m-collapse[open] > summary { margin-bottom: 18px; }
+}
+
+@media print { .quick-bar { display: none !important; } body { padding-bottom: 0; } }

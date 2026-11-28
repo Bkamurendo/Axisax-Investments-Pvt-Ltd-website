@@ -152,20 +152,22 @@ ${pageHero(
 
 <section class="section" aria-labelledby="coverage-h">
   <div class="container">
-    <div class="section-head"><p class="eyebrow">What we test</p><h2 id="coverage-h">Coverage across your estate</h2></div>
+    <details class="m-collapse" open><summary class="section-head"><p class="eyebrow">What we test</p><h2 id="coverage-h">Coverage across your estate</h2></summary>
     <ul class="card-grid card-grid-3">${coverage
       .map(([ic, t, items]) => `<li class="card"><span class="card-icon">${icon(ic)}</span><h3>${t}</h3>${checkList(items)}</li>`)
       .join('')}</ul>
     <p class="muted small">Coverage depth varies by area; each engagement is scoped to what your environment and the agreed Rules of Engagement require.</p>
+  </details>
   </div>
 </section>
 
 <section class="section section-tint" aria-labelledby="pipeline-h">
   <div class="container">
-    <div class="section-head"><p class="eyebrow">What it does</p><h2 id="pipeline-h">From scan to validated report</h2></div>
+    <details class="m-collapse" open><summary class="section-head"><p class="eyebrow">What it does</p><h2 id="pipeline-h">From scan to validated report</h2></summary>
     <ol class="steps steps-6">${pipeline
       .map(([ic, t, d], i) => `<li class="step"><span class="step-num" aria-hidden="true">${i + 1}</span>${icon(ic, 'icon step-icon')}<h3>${t}</h3><p>${d}</p></li>`)
       .join('')}</ol>
+  </details>
   </div>
 </section>
 
@@ -187,24 +189,27 @@ ${pageHero(
 
 <section class="section section-tint" aria-labelledby="standards-h">
   <div class="container">
-    <div class="section-head"><p class="eyebrow">Methodology &amp; standards</p><h2 id="standards-h">Aligned to the standards that matter</h2><p>We align our methodology to recognised standards. These are the ones the platform actually uses.</p></div>
+    <details class="m-collapse" open><summary class="section-head"><p class="eyebrow">Methodology &amp; standards</p><h2 id="standards-h">Aligned to the standards that matter</h2><p>We align our methodology to recognised standards. These are the ones the platform actually uses.</p></summary>
     <ul class="chips chips-light">${standards.map((c) => `<li>${c}</li>`).join('')}</ul>
+  </details>
   </div>
 </section>
 
 <section class="section" aria-labelledby="gov-h">
   <div class="container narrow">
-    <div class="section-head"><p class="eyebrow">Governance &amp; safety</p><h2 id="gov-h">What sets a governed engagement apart</h2></div>
+    <details class="m-collapse" open><summary class="section-head"><p class="eyebrow">Governance &amp; safety</p><h2 id="gov-h">What sets a governed engagement apart</h2></summary>
     <ol class="numbered-list">${governance.map(([t, d]) => `<li><strong>${t}</strong> ${d}</li>`).join('')}</ol>
+  </details>
   </div>
 </section>
 
 <section class="section section-tint" aria-labelledby="deliv-h">
   <div class="container">
-    <div class="section-head"><p class="eyebrow">Deliverables</p><h2 id="deliv-h">What clients receive</h2></div>
+    <details class="m-collapse" open><summary class="section-head"><p class="eyebrow">Deliverables</p><h2 id="deliv-h">What clients receive</h2></summary>
     <ul class="card-grid card-grid-4">${deliverables
       .map(([ic, t, d]) => `<li class="card"><span class="card-icon">${icon(ic)}</span><h3>${t}</h3><p>${d}</p></li>`)
       .join('')}</ul>
+  </details>
   </div>
 </section>
 

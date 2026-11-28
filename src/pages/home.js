@@ -72,7 +72,7 @@ export default {
     <div class="hero-copy">
       <p class="eyebrow eyebrow-light">Zimbabwean supplier &amp; service provider</p>
       <h1 class="hero-title"><span>Supplies.</span> <span>Services.</span> <span class="accent">Solutions.</span></h1>
-      <p class="lead">${esc(site.company.legalName)} supplies products and delivers services for businesses, institutions and organisations across Zimbabwe. From everyday business consumables and specialist supplies to consultancy and project services, we help customers get the goods and support they need from one company.</p>
+      <p class="lead">${esc(site.company.legalName)} supplies products and delivers services for businesses, institutions and organisations across Zimbabwe, all from one company.</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="${L('product-categories/')}">Browse Products &amp; Supplies</a>
         <a class="btn btn-outline-light btn-lg" href="#services">Explore Our Services</a>

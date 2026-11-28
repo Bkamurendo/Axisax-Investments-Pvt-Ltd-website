@@ -157,6 +157,18 @@ function footer(L) {
 </footer>`;
 }
 
+// Phones only: a fixed bar with the three things mobile visitors want most.
+function quickBar(L, path) {
+  const wa = whatsappLink('Hello Axisax, I would like to enquire about:');
+  const onQuote = path === 'request-a-quote/';
+  return `
+<nav class="quick-bar" aria-label="Quick contact">
+  <a href="tel:${site.contact.phoneIntl}">${icon('phone')}<span>Call</span></a>
+  ${wa ? `<a href="${wa}" rel="noopener">${icon('chat')}<span>WhatsApp</span></a>` : ''}
+  ${onQuote ? `<a href="mailto:${site.contact.email}">${icon('mail')}<span>Email</span></a>` : `<a class="quick-primary" href="${L('request-a-quote/')}">${icon('clipboard')}<span>Get a Quote</span></a>`}
+</nav>`;
+}
+
 function orgJsonLd() {
   const c = site.company;
   const data = {
@@ -206,9 +218,7 @@ ${is404 ? '' : `<meta property="og:url" content="${canonical}">`}
 <link rel="icon" href="${L('assets/img/favicon-32.png')}" sizes="32x32" type="image/png">
 <link rel="icon" href="${L('assets/img/favicon-48.png')}" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="${L('assets/img/apple-touch-icon.png')}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="preload" href="${L('assets/fonts/inter-latin-wght.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${L('assets/css/styles.css')}">
 ${path === '' ? orgJsonLd() : ''}
 </head>
@@ -218,6 +228,7 @@ ${header(L, path)}
 ${body(L)}
 </main>
 ${footer(L)}
+${quickBar(L, path)}
 <script src="${L('assets/js/main.js')}" defer></script>
 ${scripts.map((s) => `<script src="${L(s)}" defer></script>`).join('\n')}
 </body>

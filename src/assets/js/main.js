@@ -50,6 +50,21 @@
   });
   desktop.addEventListener('change', function () { setMenu(false); });
 
+  // Phones: long sections start collapsed (they stay open on larger screens).
+  if (window.matchMedia('(max-width: 759px)').matches) {
+    Array.prototype.forEach.call(document.querySelectorAll('details.m-collapse[open]'), function (d) { d.removeAttribute('open'); });
+  }
+
+  // Hide the phone quick bar while a form field is being typed into, so it
+  // never covers the field above the on-screen keyboard.
+  var typing = function (on) {
+    return function (e) {
+      if (e.target.matches && e.target.matches('input, select, textarea')) document.body.classList.toggle('typing', on);
+    };
+  };
+  document.addEventListener('focusin', typing(true));
+  document.addEventListener('focusout', typing(false));
+
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
 })();
