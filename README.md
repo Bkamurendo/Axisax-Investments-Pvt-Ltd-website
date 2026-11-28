@@ -82,6 +82,11 @@ Spam protection: a hidden honeypot field, an origin check (only the Axisax site 
 
 ## Deployment (no GitHub Actions needed)
 
+**Branches and publishing**
+- `main` is the live site. Set Netlify's **production branch** to `main` under *Site configuration → Build & deploy → Branches and deploy contexts*.
+- Work happens on a separate branch (currently `claude/new-session-wktxl9`). With **branch deploys** turned on, Netlify publishes it to a preview address such as `https://claude-new-session-wktxl9--axisaxinvestments.netlify.app`, so changes can be checked before going live. Merging into `main` publishes them.
+- Netlify runs `npm run verify` (build, checks and tests) on every deploy. If anything fails, the previous version stays live.
+
 **Live site:** https://www.axisaxinvestments.co.zw/ (Netlify, Option B below; DNS on Cloudflare, also reachable at https://axisaxinvestments.netlify.app/). Netlify rebuilds and republishes automatically whenever this repository's deployed branch changes.
 
 A domain is only the address. The site also needs a host. Pick one of these:
