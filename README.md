@@ -109,7 +109,9 @@ Spam protection: a hidden honeypot field, an origin check (only the Axisax site 
 
 A domain is only the address. The site also needs a host. Pick one of these:
 
-**Option A: Cloudflare Pages (recommended, free).** It builds on Cloudflare's servers, so it doesn't use GitHub Actions.
+**Option A: Cloudflare (recommended, free).** The repository includes `wrangler.jsonc`, so Cloudflare's Workers setup works as-is: connect this repository, set the build command to `npm run verify`, keep the deploy command `npx wrangler deploy`, and set the production branch to `main` (under Advanced settings). Then attach `www.axisaxinvestments.co.zw` under the project's **Settings → Domains & Routes**. Branded enquiry emails need the Netlify function, so on Cloudflare the forms use FormSubmit until the handler is ported.
+
+The older Cloudflare Pages flow also works: It builds on Cloudflare's servers, so it doesn't use GitHub Actions.
 1. Create a free Cloudflare account and go to *Workers & Pages → Create → Pages → Connect to Git*. Choose this repository.
 2. Set the build command to `npm run build` and the output directory to `dist`. Add the environment variable `SITE_URL` = `https://www.yourdomain.co.zw/`.
 3. Under *Custom domains*, add your domain and follow the DNS instructions.
