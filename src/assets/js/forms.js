@@ -202,6 +202,9 @@
       if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
       var v = el.tagName === 'SELECT' ? (el.value ? el.options[el.selectedIndex].text : '') : (el.value || '').trim();
       if (el.type === 'checkbox' && KEY_OVERRIDES[el.name]) v = 'Yes';
+      if (el.type === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
+        v = new Date(v + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+      }
       if (!v) return;
       var key = readableKey(el);
       if (key in index) pairs[index[key]][1] += ' | ' + v;
