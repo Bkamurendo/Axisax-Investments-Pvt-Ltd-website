@@ -15,7 +15,6 @@ function requestOptions() {
     { value: 'special-projects', label: 'Special project' },
   ];
   const divisions = [
-    { value: 'cybersecurity-vapt', label: 'Cybersecurity & VAPT (Axisax Technologies)' },
     { value: 'technology-software', label: 'Software & apps (Axisax Technologies)' },
     { value: 'foods', label: 'Axisax Foods (register interest)' },
   ];
@@ -27,6 +26,16 @@ function requestOptions() {
     { group: 'Other', options: [{ value: 'other', label: 'Something else' }] },
   ];
 }
+
+// Which follow-up questions the quote form shows for each category
+// (assets/js/forms.js reads this). Anything not listed is a product supply.
+const CATEGORY_GROUPS = {
+  'business-consultancy': 'service',
+  'technology-software': 'service',
+  'connectivity-ict': 'project',
+  'special-projects': 'project',
+  'construction-property': 'project',
+};
 
 function lineItem(n) {
   return `<fieldset class="line-item" data-line-item>
@@ -41,8 +50,8 @@ function lineItem(n) {
   </fieldset>`;
 }
 
-const sideContact = (title = 'Prefer to talk?') => {
-  const wa = whatsappLink('Hello Axisax, I would like a quotation for:');
+const sideContact = (title = 'Prefer to talk?', message = 'Hello Axisax, I would like a quotation for:') => {
+  const wa = whatsappLink(message);
   return `<div class="info-card form-aside">
     <h2>${title}</h2>
     <ul class="contact-list">
@@ -88,21 +97,73 @@ ${pageHero({ eyebrow: 'Get a quotation', title: 'Request a Supply or Service Quo
 
         <h2 class="form-section">2. What you need</h2>
         ${radios({ name: 'request_type', legend: 'What would you like to do?', required: true, options: ['Order products', 'Book a service', 'Set up contract or recurring supply', 'Discuss a project'] })}
-        ${select({ name: 'category', label: 'Product category or service', required: true, options: requestOptions(), placeholder: 'Choose a category or service' })}
-        <div data-line-items>${lineItem(1)}</div>
-        <button class="btn btn-secondary add-item" type="button" data-add-item hidden>+ Add another item</button>
+        ${select({ name: 'category', label: 'Product category or service', required: true, options: requestOptions(), placeholder: 'Choose a category or service', hint: `Need security testing? Use our <a href="${L('request-a-vapt-quote/')}">VAPT scoping form</a> instead.`, attrs: `data-groups="${esc(JSON.stringify(CATEGORY_GROUPS))}"` })}
 
-        <h2 class="form-section">3. Delivery</h2>
-        <div class="grid-2">
-          ${input({ name: 'delivery_town', label: 'Delivery town or city', required: true, autocomplete: 'address-level2' })}
-          ${input({ name: 'required_by', label: 'Required-by date', type: 'date' })}
-          ${textarea({ name: 'delivery_address', label: 'Delivery address', rows: 2, cls: 'span-2', attrs: 'autocomplete="street-address"' })}
+        <div data-show-for="supply">
+          <div data-line-items>${lineItem(1)}</div>
+          <button class="btn btn-secondary add-item" type="button" data-add-item hidden>+ Add another item</button>
         </div>
-        ${radios({ name: 'fulfilment', legend: 'Delivery, collection or installation', options: ['Delivery', 'Collection', 'Installation or setup needed', 'Not sure yet'] })}
+
+        <div data-show-for="service">
+          ${textarea({ name: 'service_needed', label: 'Service needed', required: true, rows: 4, hint: 'For example: company registration, annual returns, tax clearance, a website or an app.' })}
+          <div class="grid-2">
+            ${select({ name: 'business_status', label: 'Business or organisation status', options: ['Not yet registered', 'Private limited company', 'Private business corporation (PBC)', 'Sole trader or partnership', 'NGO, trust or association', 'Other / not applicable'] })}
+            ${input({ name: 'documents_held', label: 'Documents you already have', hint: 'For example: IDs, certificate of incorporation, CR6/CR14.' })}
+          </div>
+        </div>
+
+        <div data-show-for="project">
+          ${textarea({ name: 'project_description', label: 'Project or requirement', required: true, rows: 5, hint: 'Scope, what is already in place and what you want delivered. Attach a BOQ, drawings or specification below.' })}
+          <div class="grid-2">
+            ${input({ name: 'project_sites', label: 'Number of sites or locations', attrs: 'inputmode="numeric"' })}
+            ${input({ name: 'project_users', label: 'Number of users, rooms or points', hint: 'If relevant, e.g. for networks or ICT.' })}
+          </div>
+          ${radios({ name: 'site_visit', legend: 'Is a site visit needed before we quote?', options: ['Yes', 'No', 'Not sure'] })}
+        </div>
+
+        <div data-show-for="project institutional-contract">
+          <h3 class="form-subsection">Contract or tender details</h3>
+          ${radios({ name: 'contract_type', legend: 'Type of requirement', options: ['Once-off', 'Recurring supply or service', 'Framework or term contract', 'Tender or RFQ response'] })}
+          <div class="grid-2">
+            ${input({ name: 'contract_period', label: 'Contract period or delivery frequency', hint: 'For example: 12 months, monthly deliveries.' })}
+            ${input({ name: 'tender_reference', label: 'Tender or RFQ reference' })}
+            ${input({ name: 'submission_deadline', label: 'Submission deadline', type: 'date' })}
+            ${input({ name: 'budget', label: 'Budget or estimate', hint: 'If you can share it.' })}
+          </div>
+        </div>
+
+        <div data-show-for="supply">
+          <h2 class="form-section">3. Delivery</h2>
+          <div class="grid-2">
+            ${input({ name: 'delivery_town', label: 'Delivery town or city', required: true, autocomplete: 'address-level2' })}
+            ${input({ name: 'required_by', label: 'Required-by date', type: 'date' })}
+            ${textarea({ name: 'delivery_address', label: 'Delivery address', rows: 2, cls: 'span-2', attrs: 'autocomplete="street-address"' })}
+          </div>
+          ${radios({ name: 'fulfilment', legend: 'Delivery, collection or installation', options: ['Delivery', 'Collection', 'Installation or setup needed', 'Not sure yet'] })}
+        </div>
+
+        <div data-show-for="service">
+          <h2 class="form-section">3. Location and timing</h2>
+          <div class="grid-2">
+            ${input({ name: 'service_town', label: 'Your town or city', required: true, autocomplete: 'address-level2' })}
+            ${input({ name: 'service_needed_by', label: 'Needed by', type: 'date' })}
+          </div>
+          ${radios({ name: 'service_mode', legend: 'How would you like to work with us?', options: ['In person', 'Remotely (phone, email or WhatsApp)', 'Either'] })}
+        </div>
+
+        <div data-show-for="project">
+          <h2 class="form-section">3. Site and timing</h2>
+          <div class="grid-2">
+            ${input({ name: 'site_town', label: 'Site town or city', required: true, autocomplete: 'address-level2' })}
+            ${input({ name: 'project_start', label: 'Preferred start date', type: 'date' })}
+            ${input({ name: 'project_completion', label: 'Required completion date', type: 'date' })}
+            ${textarea({ name: 'site_address', label: 'Site address', rows: 2, cls: 'span-2', attrs: 'autocomplete="street-address"' })}
+          </div>
+        </div>
 
         <h2 class="form-section">4. Attachments and notes</h2>
         ${fileInput({ name: 'attachments', label: 'Attachments', hint: 'BOQ, specification sheet, product photo or RFQ document. PDF, Word, Excel, CSV, JPG or PNG; up to 4 MB in total.' })}
-        ${textarea({ name: 'notes', label: 'Anything else we should know?', rows: 4, hint: 'For example: submission deadline, budget, reference number or preferred brands. For security work, do not include passwords, credentials or vulnerability details.' })}
+        ${textarea({ name: 'notes', label: 'Anything else we should know?', rows: 4, hint: 'For example: budget, reference number or preferred brands.' })}
         <div class="field">
           <label class="choice" for="f-request_documents"><input type="checkbox" id="f-request_documents" name="request_documents" value="yes"><span>Please include company registration documents with the quotation.</span></label>
         </div>
@@ -115,6 +176,106 @@ ${pageHero({ eyebrow: 'Get a quotation', title: 'Request a Supply or Service Quo
         ${checkList(['We review your request and contact you if anything needs clarifying.', 'We prepare a written quotation or service proposal.', 'The quotation states price, currency, validity, availability and delivery.', 'We proceed only after you confirm.'])}
       </div>
       ${sideContact()}
+    </div>
+  </div>
+</section>`,
+};
+
+const vaptQuote = {
+  path: 'request-a-vapt-quote/',
+  title: 'Request a VAPT Quote',
+  description: 'Scope a vulnerability assessment or penetration test with Axisax Technologies. Tell us what to test and we will send a proposal and Rules of Engagement.',
+  scripts: ['assets/js/forms.js'],
+  body: (L) => `
+${pageHero(
+  {
+    eyebrow: 'Axisax Technologies · Cybersecurity & VAPT',
+    title: 'Request a VAPT Quote',
+    lead: 'Tell us what you want tested. These questions give us what we need to scope the work, so we can send an accurate proposal, fee and Rules of Engagement.',
+    crumbs: [['technologies/', 'Axisax Technologies'], ['technologies/cybersecurity-vapt/', 'Cybersecurity & VAPT'], ['request-a-vapt-quote/', 'Request a VAPT Quote']],
+  },
+  L,
+)}
+<section class="section">
+  <div class="container form-layout">
+    <div>
+      <div class="notice notice-info form-intro">
+        <h2 class="notice-title">Keep it high level</h2>
+        <p><strong>Do not send passwords, credentials, IP addresses, URLs or details of vulnerabilities through this form.</strong> Rough numbers are enough to scope the work. Once an engagement is agreed, we arrange a secure way to exchange technical details.</p>
+      </div>
+      ${formShell({
+        id: 'vapt-form',
+        name: 'VAPT scoping request',
+        endpoint: site.forms.quote,
+        subject: 'New VAPT scoping request – Axisax website',
+        submitLabel: 'Request a VAPT Proposal',
+        L,
+        fields: `
+        <h2 class="form-section">1. About your organisation</h2>
+        <div class="grid-2">
+          ${input({ name: 'organisation', label: 'Organisation name', required: true, autocomplete: 'organization' })}
+          ${select({ name: 'sector', label: 'Sector', required: true, options: ['Banking and financial services', 'Insurance and pensions', 'Government or public institution', 'Telecoms or internet provider', 'Healthcare', 'Education', 'NGO / development organisation', 'Retail and e-commerce', 'Mining, energy or utilities', 'Technology or software company', 'Other'] })}
+          ${input({ name: 'name', label: 'Contact person', required: true, autocomplete: 'name' })}
+          ${input({ name: 'job_title', label: 'Your role or job title', autocomplete: 'organization-title' })}
+          ${input({ name: 'email', label: 'Email', type: 'email', required: true, autocomplete: 'email', hint: 'A work address helps us verify the request.' })}
+          ${input({ name: 'phone', label: 'Phone / WhatsApp', type: 'tel', required: true, autocomplete: 'tel', hint: 'For example: 0785 170 918' })}
+        </div>
+        ${radios({ name: 'preferred_contact', legend: 'Preferred way to contact you', options: ['Email', 'Phone call', 'WhatsApp', 'Video call'] })}
+
+        <h2 class="form-section">2. What you need</h2>
+        ${radios({ name: 'assessment_type', legend: 'Type of assessment', required: true, options: ['Vulnerability assessment', 'Penetration test (includes vulnerability assessment)', 'Retest of an earlier assessment', 'Not sure – please advise'] })}
+        ${checkboxes({ name: 'scope_areas', legend: 'Areas in scope', hint: 'Tick all that apply.', options: ['Websites and web applications', 'APIs', 'Mobile apps', 'External (internet-facing) network', 'Internal network', 'Wireless networks', 'Active Directory', 'Cloud (Microsoft 365, Azure, AWS, GCP)', 'Firewalls and network devices', 'Source-code review', 'Phishing simulation', 'Email security (SPF, DKIM, DMARC)', 'Other'] })}
+        ${checkboxes({ name: 'drivers', legend: 'Why are you testing?', options: ['Regulatory or compliance requirement', 'Audit finding', 'Tender or contract requirement', 'Before a system goes live', 'After a security incident', 'Routine or annual testing', 'Customer or partner request'] })}
+        ${input({ name: 'standards', label: 'Standards or regulations to align with', hint: 'For example: ISO 27001, PCI DSS, the Cyber and Data Protection Act, or a regulator’s requirements.' })}
+
+        <h2 class="form-section">3. Size of the environment</h2>
+        <p class="hint">Approximate numbers are fine. Leave blank anything that is not in scope.</p>
+        <div class="grid-2">
+          ${input({ name: 'count_web_apps', label: 'Number of web applications', attrs: 'inputmode="numeric"' })}
+          ${input({ name: 'count_apis', label: 'Number of APIs', attrs: 'inputmode="numeric"' })}
+          ${input({ name: 'count_mobile_apps', label: 'Number of mobile apps', attrs: 'inputmode="numeric"' })}
+          ${input({ name: 'count_user_roles', label: 'User roles per application', hint: 'For example: customer, staff, admin = 3.', attrs: 'inputmode="numeric"' })}
+          ${input({ name: 'count_external_ips', label: 'Number of internet-facing IP addresses', attrs: 'inputmode="numeric"' })}
+          ${input({ name: 'count_internal_hosts', label: 'Number of internal servers and hosts', attrs: 'inputmode="numeric"' })}
+          ${input({ name: 'count_sites', label: 'Number of offices or sites', attrs: 'inputmode="numeric"' })}
+        </div>
+        ${radios({ name: 'testing_approach', legend: 'Testing approach', hint: 'Black box: no prior information. Grey box: we get test user accounts. White box: full information, such as architecture or source code.', options: ['Black box', 'Grey box', 'White box', 'Not sure'] })}
+        ${radios({ name: 'environment', legend: 'Which environment should we test?', options: ['Production (live)', 'Staging or test', 'Both', 'Not sure'] })}
+        ${textarea({ name: 'scope_summary', label: 'What you want tested', required: true, rows: 4, hint: 'High level only, for example: “our customer portal, its mobile API and the head-office network”.' })}
+
+        <h2 class="form-section">4. Timing and logistics</h2>
+        <div class="grid-2">
+          ${input({ name: 'start_date', label: 'Preferred start date', type: 'date' })}
+          ${input({ name: 'report_deadline', label: 'Report needed by', type: 'date' })}
+        </div>
+        ${radios({ name: 'testing_window', legend: 'When can active testing take place?', options: ['Business hours', 'After hours or weekends', 'Any time', 'To be agreed'] })}
+        ${radios({ name: 'location', legend: 'Remote or onsite?', hint: 'Internal network and wireless testing usually need someone onsite.', options: ['Remote', 'Onsite', 'Either / not sure'] })}
+        ${radios({ name: 'frequency', legend: 'Once-off or recurring?', options: ['Once-off', 'Quarterly', 'Twice a year', 'Annually', 'Not sure'] })}
+
+        <h2 class="form-section">5. Authorisation and documents</h2>
+        ${radios({ name: 'authority', legend: 'Authority to test', required: true, hint: 'Can your organisation authorise testing of these systems? We need written authorisation from the system owner before any testing. Systems hosted by a third party may also need the provider’s approval.', options: ['Yes – we own and run them', 'Partly – some are hosted or run by a third party', 'Not yet – we need to get approval', 'Not sure'] })}
+        <div class="grid-2">
+          ${input({ name: 'tender_reference', label: 'Tender or RFQ reference' })}
+          ${input({ name: 'submission_deadline', label: 'Tender submission deadline', type: 'date' })}
+        </div>
+        ${fileInput({ name: 'attachments', label: 'Tender, RFQ or scope document', hint: 'PDF, Word, Excel, CSV, JPG or PNG; up to 4 MB in total. No credentials, IP lists or vulnerability details.' })}
+        ${textarea({ name: 'notes', label: 'Anything else we should know?', rows: 3, hint: 'For example: budget, fragile or critical systems, or previous test results at a high level.' })}
+        <div class="field">
+          <label class="choice" for="f-nda_requested"><input type="checkbox" id="f-nda_requested" name="nda_requested" value="yes"><span>Please send us a non-disclosure agreement (NDA) before we share technical details.</span></label>
+        </div>
+        <div class="field">
+          <label class="choice" for="f-request_documents"><input type="checkbox" id="f-request_documents" name="request_documents" value="yes"><span>Please include company registration documents with the proposal.</span></label>
+        </div>
+        ${consent(L, 'I agree that Axisax may use these details to respond to my request.')}`,
+      })}
+    </div>
+    <div class="form-side">
+      <div class="info-card">
+        <h2>What happens next</h2>
+        ${checkList(['We review your request and may arrange a short call to confirm the scope.', 'If you asked for one, we send an NDA first.', 'We send a written proposal: scope, approach, timeline, deliverables and fee.', 'We agree the Rules of Engagement and get written authorisation.', 'Testing starts only after you sign off.'])}
+        <p class="small"><a href="${L('technologies/cybersecurity-vapt/')}">How we run VAPT engagements</a></p>
+      </div>
+      ${sideContact('Prefer to talk?', 'Hello Axisax, I would like to discuss a VAPT engagement.')}
     </div>
   </div>
 </section>`,
@@ -266,4 +427,4 @@ ${pageHero({ eyebrow: 'Enquiry sent', title: 'Thank you – your enquiry has bee
 </section>`,
 };
 
-export default [quote, supplier, contact, thanks];
+export default [quote, vaptQuote, supplier, contact, thanks];

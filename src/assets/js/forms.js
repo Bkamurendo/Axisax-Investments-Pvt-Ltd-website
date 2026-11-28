@@ -85,7 +85,8 @@
 
   function fields(form) {
     return $$('input, select, textarea', form).filter(function (el) {
-      return el.name && el.type !== 'hidden' && el.name.charAt(0) !== '_';
+      // Disabled controls belong to sections hidden for the chosen category.
+      return el.name && el.type !== 'hidden' && el.name.charAt(0) !== '_' && !el.disabled;
     });
   }
 
@@ -134,7 +135,7 @@
       if (!v) return;
       done[el.name + el.value] = true;
       var label = labelText(el);
-      if (el.type === 'checkbox' && el.name === 'request_documents') v = 'Yes';
+      if (el.type === 'checkbox' && KEY_OVERRIDES[el.name]) v = 'Yes';
       lines.push(label + ': ' + v);
     });
     var files = filesOf(form);
@@ -184,7 +185,7 @@
 
   // Fields are sent with readable labels (e.g. "Customer type") and option
   // text instead of codes, so the notification email is easy to read.
-  var KEY_OVERRIDES = { consent: 'Agreed to Privacy Notice', request_documents: 'Include company documents' };
+  var KEY_OVERRIDES = { consent: 'Agreed to Privacy Notice', request_documents: 'Include company documents', nda_requested: 'NDA requested' };
 
   function readableKey(el) {
     if (KEY_OVERRIDES[el.name]) return KEY_OVERRIDES[el.name];
@@ -269,6 +270,7 @@
     var who = fieldValue(form, 'name');
     var kind = form.getAttribute('data-form-name');
     if (kind === 'Request a Quote') return 'Quote request – ' + (get('Product category or service') ? get('Product category or service') + ' – ' : '') + who;
+    if (kind === 'VAPT scoping request') return 'VAPT scoping request – ' + (fieldValue(form, 'organisation') ? fieldValue(form, 'organisation') + ' – ' : '') + who;
     if (kind === 'Supplier enquiry') return 'Supplier enquiry – ' + (fieldValue(form, 'company') || who);
     return 'Contact message – ' + (get('Topic') ? get('Topic') + ' – ' : '') + who;
   }
@@ -358,6 +360,7 @@
         form.reset();
         $$('[data-line-item]', form).slice(1).forEach(function (n) { n.remove(); });
         syncItems(form);
+        applyCategory(form);
         var ref = result && result.reference ? ' Your reference is ' + result.reference + '.' : '';
         showStatus(form, 'success', 'Thank you – your enquiry has been sent', 'We have received your details and will contact you using the information you provided.' + ref, false);
       })
@@ -434,19 +437,50 @@
     syncItems(form);
   }
 
+  // ----- Questions that depend on the chosen category -----
+  // Sections marked data-show-for="group-or-category-slug ..." show only for
+  // matching categories. Hidden sections' controls are disabled, so they are
+  // neither validated nor sent. Without JavaScript every section shows.
+  function applyCategory(form) {
+    var sel = $('select[name="category"][data-groups]', form);
+    if (!sel) return;
+    var groups = {};
+    try { groups = JSON.parse(sel.getAttribute('data-groups')); } catch (e) { /* default to supply */ }
+    var cat = sel.value;
+    var group = groups[cat] || 'supply';
+    $$('[data-show-for]', form).forEach(function (section) {
+      var tokens = section.getAttribute('data-show-for').split(/\s+/);
+      var show = tokens.indexOf(group) !== -1 || (cat && tokens.indexOf(cat) !== -1);
+      section.hidden = !show;
+      $$('input, select, textarea', section).forEach(function (el) {
+        el.disabled = !show;
+        if (!show) setError(el, '');
+      });
+    });
+  }
+
   function prefill(form) {
     var params = new URLSearchParams(window.location.search);
     var cat = params.get('category');
     var sel = $('select[name="category"]', form);
     if (cat && sel && $$('option', sel).some(function (o) { return o.value === cat; })) sel.value = cat;
-    var type = { 'special-projects': 'Discuss a project', 'institutional-contract': 'Set up contract or recurring supply', 'business-consultancy': 'Book a service', 'cybersecurity-vapt': 'Book a service' }[cat];
+    var type = { 'special-projects': 'Discuss a project', 'construction-property': 'Discuss a project', 'institutional-contract': 'Set up contract or recurring supply', 'business-consultancy': 'Book a service', 'technology-software': 'Book a service' }[cat];
     var radio = type && $('input[name="request_type"][value="' + type + '"]', form);
     if (radio) radio.checked = true;
+  }
+
+  // Old VAPT links to the general quote form go to the VAPT scoping form.
+  if (/[?&]category=cybersecurity-vapt(&|$)/.test(window.location.search) && $('#quote-form')) {
+    window.location.replace(window.location.pathname.replace(/request-a-quote\/?$/, 'request-a-vapt-quote/'));
+    return;
   }
 
   $$('form.enquiry-form').forEach(function (form) {
     initItems(form);
     prefill(form);
+    applyCategory(form);
+    var catSel = $('select[name="category"][data-groups]', form);
+    if (catSel) catSel.addEventListener('change', function () { applyCategory(form); });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();

@@ -5,6 +5,7 @@ import { esc, pageHero, ctaBand, checkList, whatsappLink } from '../lib/layout.j
 // Divisions of AXISAX INVESTMENTS (PRIVATE) LIMITED. These are business
 // divisions of one company, not separate legal entities (Blueprint §1, §17).
 
+const vaptBtn = (L, label = 'Request a VAPT Quote', cls = 'btn-primary btn-lg') => `<a class="btn ${cls}" href="${L('request-a-vapt-quote/')}">${label}</a>`;
 const quoteBtn = (L, cat, label, cls = 'btn-primary btn-lg') => `<a class="btn ${cls}" href="${L(`request-a-quote/?category=${cat}`)}">${label}</a>`;
 
 function cards(items) {
@@ -61,7 +62,7 @@ ${pageHero(
     </div>
   </div>
 </section>
-${ctaBand(L, { title: 'Talk to Axisax Technologies', text: 'Security testing, software or ICT: tell us what you need and we will respond with next steps.', primary: ['request-a-quote/?category=cybersecurity-vapt', 'Request a VAPT Quote'], secondary: ['contact/', 'Contact Axisax'] })}`,
+${ctaBand(L, { title: 'Talk to Axisax Technologies', text: 'Security testing, software or ICT: tell us what you need and we will respond with next steps.', primary: ['request-a-vapt-quote/', 'Request a VAPT Quote'], secondary: ['contact/', 'Contact Axisax'] })}`,
 };
 
 const TOOL = 'Axisax VAPT Master Toolkit';
@@ -124,7 +125,7 @@ ${pageHero(
     title: 'Authorised testing that proves every finding.',
     lead: `Axisax delivers vulnerability assessment and penetration testing on a disciplined, standards-aligned methodology, run on our own governed testing platform. Every target is authorised before it is touched, every exploit is human-approved, and every finding is validated and traceable to evidence.`,
     crumbs: [['technologies/', 'Axisax Technologies'], ['technologies/cybersecurity-vapt/', 'Cybersecurity & VAPT']],
-    actions: `${quoteBtn(L, 'cybersecurity-vapt', 'Request a VAPT Quote')}<a class="btn btn-outline-light btn-lg" href="#tenders">Tenders &amp; Contracts</a>`,
+    actions: `${vaptBtn(L)}<a class="btn btn-outline-light btn-lg" href="#tenders">Tenders &amp; Contracts</a>`,
   },
   L,
 )}
@@ -235,16 +236,16 @@ ${pageHero(
     <div class="prose">
       <h2 id="tenders-h">Tenders &amp; contracts</h2>
       <p>We respond to VAPT tenders, RFQs and contract requirements from government departments, institutions and companies, including once-off assessments and recurring testing.</p>
-      ${checkList(['Send the tender or RFQ document and the submission deadline', 'Describe the systems in scope at a high level (no credentials or sensitive details)', 'Tick “include company documents” on the form if your process requires them'])}
+      ${checkList(['Send the tender or RFQ document and the submission deadline', 'Describe the systems in scope at a high level (no credentials or sensitive details)', 'Tick “include company documents” on the VAPT form if your process requires them'])}
     </div>
     <div class="info-card">
       <h2>${icon('file')} Submit a tender or RFQ</h2>
       <p>Upload the tender document with your request and we will respond with a proposal or quotation.</p>
-      ${quoteBtn(L, 'cybersecurity-vapt', 'Submit a Tender or RFQ', 'btn-primary btn-block')}
+      ${vaptBtn(L, 'Submit a Tender or RFQ', 'btn-primary btn-block')}
     </div>
   </div>
 </section>
-${ctaBand(L, { title: 'Need a security assessment?', text: 'Tell us what you want tested. We will agree the scope and Rules of Engagement with you and send a proposal.', primary: ['request-a-quote/?category=cybersecurity-vapt', 'Request a VAPT Quote'], secondary: ['technologies/', 'Axisax Technologies'] })}`,
+${ctaBand(L, { title: 'Need a security assessment?', text: 'Tell us what you want tested. We will agree the scope and Rules of Engagement with you and send a proposal.', primary: ['request-a-vapt-quote/', 'Request a VAPT Quote'], secondary: ['technologies/', 'Axisax Technologies'] })}`,
 };
 
 const foodRange = [

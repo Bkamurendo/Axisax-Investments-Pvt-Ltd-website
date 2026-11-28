@@ -164,4 +164,14 @@ await test('supplier and contact forms get their own subjects', async () => {
   assert.match(sent[0].subject, /^Contact message – General question – Bright Kamurendo \[AXS-/);
 });
 
+await test('VAPT scoping requests get their own subject and a safety note', async () => {
+  const res = await post(quoteForm({ _form: 'VAPT scoping request', _payload: JSON.stringify([['Organisation name', 'Example Bank'], ['Type of assessment', 'Penetration test (includes vulnerability assessment)'], ['Areas in scope', 'APIs | Internal network'], ['NDA requested', 'Yes']]) }));
+  assert.equal(res.status, 200);
+  assert.match(sent[0].subject, /^VAPT scoping request – Example Bank – Bright Kamurendo \[AXS-/);
+  assert.match(sent[0].html, /APIs \| Internal network/);
+  assert.match(sent[1].subject, /We've received your VAPT scoping request/);
+  assert.match(sent[1].text, /do not email passwords/);
+  assert.doesNotMatch(sent[1].html, /Example Bank/);
+});
+
 console.log(`\n${passed} tests passed.`);

@@ -34,13 +34,14 @@ Upload the contents of `dist/` to any web host, or let the included GitHub Actio
 | Construction & Property Services (**off by default**) | `/construction-property-services/` |
 | Suppliers & Partnerships (supplier form) | `/suppliers-partnerships/` |
 | Request a Quote (RFQ form) | `/request-a-quote/` |
+| Request a VAPT Quote (security scoping form) | `/request-a-vapt-quote/` |
 | Contact (contact form) | `/contact/` |
 | Privacy Notice, Terms & Conditions | `/privacy-notice/`, `/terms-and-conditions/` |
 | Thank-you page, 404 page, `sitemap.xml`, `robots.txt` | |
 
 Old addresses (`/general-supplies-procurement/`, `/institutional-project-procurement/`) redirect to their replacements on Netlify.
 
-Features: responsive layout and mobile menu, keyboard and screen-reader support, skip link, accessible form errors, SEO titles and descriptions, canonical URLs, Organization and FAQ structured data, and a print stylesheet. Category links pre-select the category on the quote form (e.g. `/request-a-quote/?category=cleaning-hygiene`), and the RFQ form supports up to 20 line items plus attachments.
+Features: responsive layout and mobile menu, keyboard and screen-reader support, skip link, accessible form errors, SEO titles and descriptions, canonical URLs, Organization and FAQ structured data, and a print stylesheet. Category links pre-select the category on the quote form (e.g. `/request-a-quote/?category=cleaning-hygiene`), and the RFQ form supports up to 20 line items plus attachments. The quote form changes its questions to suit the category: product supply (items and delivery), services (business consultancy, software), projects (special projects, connectivity & ICT, construction) and contract or tender details (institutional supply and projects). The groups are set in `CATEGORY_GROUPS` in `src/pages/forms.js`. Security testing has its own scoping form at `/request-a-vapt-quote/`; old `?category=cybersecurity-vapt` links redirect there.
 
 ## Where to edit things
 
