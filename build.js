@@ -13,11 +13,12 @@ import categories from './src/pages/categories.js';
 import forms from './src/pages/forms.js';
 import legal from './src/pages/legal.js';
 import divisions from './src/pages/divisions.js';
+import guides from './src/pages/guides.js';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'dist');
 
-const pages = [home, about, ...services, ...categories, ...divisions, ...forms, ...legal].filter((p) => !p.enabled || p.enabled());
+const pages = [home, about, ...services, ...categories, ...divisions, ...guides, ...forms, ...legal].filter((p) => !p.enabled || p.enabled());
 
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });

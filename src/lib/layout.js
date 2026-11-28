@@ -1,6 +1,7 @@
 import { site } from '../data/site.js';
 import { publishedCategories, featuredCategories } from '../data/categories.js';
 import { icon } from './icons.js';
+import { publishedGuides } from '../pages/guides.js';
 
 export const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -113,6 +114,7 @@ function footer(L) {
       <ul class="footer-links footer-company">
         <li><a href="${L('about/')}">About Axisax</a></li>
         <li><a href="${L('suppliers-partnerships/')}">Suppliers &amp; Partnerships</a></li>
+        ${publishedGuides().length ? `<li><a href="${L('guides/')}">Guides</a></li>` : ''}
       </ul>
     </div>
     <div>

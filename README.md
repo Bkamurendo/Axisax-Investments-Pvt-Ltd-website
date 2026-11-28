@@ -67,6 +67,10 @@ Settings are in `seo` in `src/data/site.js`:
 - `profiles`: the full addresses of official LinkedIn, Facebook or other profiles.
 - `region`: the province of the registered address.
 
+## Guides
+
+Articles live in `src/pages/guides.js` at `/guides/…`. A guide with `published: false` is a draft: it can be read on a preview, but it is hidden from search engines, the sitemap, the guides list and the footer, and it shows a "facts to confirm" box. To publish one, check each item in its `confirm` list, edit the text if needed, update `reviewed` to today's date and set `published: true`. The guides page and footer link appear once at least one guide is published.
+
 ## Forms and enquiry emails
 
 Enquiries are handled by the site's own function, `netlify/functions/enquiry.mjs` (served at `/api/enquiry`). It sends **branded Axisax emails** through [Resend](https://resend.com):
