@@ -45,7 +45,7 @@ ${pageHero({ eyebrow: 'About us', title: 'About Axisax', lead: esc(c.description
       <ul class="value-list">${values.map(([t, d]) => `<li><strong>${t}.</strong> ${d}</li>`).join('')}</ul>
     </div>
 
-    <aside class="info-card" aria-labelledby="reg-h">
+    <div class="info-card">
       <h2 id="reg-h">${icon('file')} Registration details</h2>
       <dl class="details">
         <div><dt>Registered name</dt><dd>${esc(c.legalName)}</dd></div>
@@ -56,7 +56,7 @@ ${pageHero({ eyebrow: 'About us', title: 'About Axisax', lead: esc(c.description
         <div><dt>Email</dt><dd><a href="mailto:${k.email}">${esc(k.email)}</a></dd></div>
       </dl>
       <p class="small">Procurement officers and buyers can request company documents with a quotation via the <a href="${L('request-a-quote/')}">Request a Quote</a> form.</p>
-    </aside>
+    </div>
   </div>
 </section>
 ${ctaBand(L)}`;

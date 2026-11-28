@@ -15,7 +15,7 @@ export const categories = [
     icon: 'medical',
     featured: true,
     published: true,
-    seoTitle: 'Medical Consumables Supplier Enquiries in Zimbabwe',
+    seoTitle: 'Medical & Healthcare Supplies in Zimbabwe',
     intro:
       'We supply medical and healthcare consumables to clinics, pharmacies, institutions and organisations. Orders are specification-led: tell us the item, size, brand preference, quantity and delivery point, and we will confirm availability and price.',
     items: [
@@ -45,7 +45,7 @@ export const categories = [
     icon: 'office',
     featured: true,
     published: true,
-    seoTitle: 'Thermal Till Rolls, Office Paper & Stationery in Zimbabwe',
+    seoTitle: 'Till Rolls, Paper & Stationery in Zimbabwe',
     intro:
       'Retailers, offices and businesses rely on a steady supply of everyday consumables. We supply POS and thermal rolls, paper, labels, printer consumables, stationery and related items for once-off and recurring orders.',
     items: [
@@ -97,7 +97,7 @@ export const categories = [
     icon: 'shield',
     featured: true,
     published: true,
-    seoTitle: 'PPE, Safety Boots & Workwear Supplies in Zimbabwe',
+    seoTitle: 'PPE, Safety Boots & Workwear in Zimbabwe',
     intro:
       'We supply personal protective equipment and workwear for construction, mining, agriculture, manufacturing, security and service teams.',
     items: [
@@ -195,7 +195,7 @@ export const categories = [
     icon: 'tools',
     featured: false,
     published: true,
-    seoTitle: 'Hardware, Tools & Maintenance Supplies in Zimbabwe',
+    seoTitle: 'Hardware, Tools & Maintenance in Zimbabwe',
     intro:
       'From hand tools to plumbing fittings, we supply hardware and maintenance supplies for facilities, workshops and projects.',
     items: [
@@ -293,7 +293,7 @@ export const categories = [
     icon: 'home',
     featured: false,
     published: true,
-    seoTitle: 'Household & General Consumer Products in Zimbabwe',
+    seoTitle: 'Household & Consumer Products in Zimbabwe',
     intro:
       'We supply household goods and general consumer products for organisations, programmes and individual customers.',
     items: [
@@ -316,7 +316,7 @@ export const categories = [
     icon: 'gift',
     featured: false,
     published: true,
-    seoTitle: 'Promotional & Corporate Branded Supplies in Zimbabwe',
+    seoTitle: 'Promotional & Corporate Branded Items in Zimbabwe',
     intro:
       'We supply branded and corporate items for marketing, events, staff and client programmes. Artwork is provided by the customer or a designer appointed by the customer.',
     items: [

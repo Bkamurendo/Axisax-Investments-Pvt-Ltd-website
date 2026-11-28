@@ -31,6 +31,15 @@ for (const file of await walk(dist)) {
   const html = await readFile(file, 'utf8');
   if (/\bundefined\b|\[object Object\]/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) problems.push(`${rel}: contains "undefined" or [object Object]`);
 
+  // Search snippets: Google shows about 60 characters of a title and 160 of a description.
+  const decode = (t) => t.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] || '');
+  const desc = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] || '');
+  if (!title) problems.push(`${rel}: missing <title>`);
+  else if (title.length > 65) problems.push(`${rel}: title is ${title.length} characters (max 65): ${title}`);
+  if (!desc) problems.push(`${rel}: missing meta description`);
+  else if (desc.length > 160) problems.push(`${rel}: meta description is ${desc.length} characters (max 160)`);
+
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
   if (dupes.length) problems.push(`${rel}: duplicate ids ${[...new Set(dupes)].join(', ')}`);

@@ -77,9 +77,9 @@ function nav(L, current) {
 function header(L, current) {
   return `
 <a class="skip-link" href="#main">Skip to main content</a>
-<div class="topbar">
+<div class="topbar" role="region" aria-label="Contact details">
   <div class="container topbar-inner">
-    <span class="topbar-tag">${esc(site.company.tagline)}</span>
+    <span class="topbar-tag">${esc(site.company.supportingLine)}</span>
     <span class="topbar-contact">
       <a href="tel:${site.contact.phoneIntl}">${icon('phone')}<span>${esc(site.contact.phoneDisplay)}</span></a>
       <a href="mailto:${site.contact.email}">${icon('mail')}<span>${esc(site.contact.email)}</span></a>
@@ -182,7 +182,7 @@ function orgJsonLd() {
 
 export function renderPage({ path, title, description, body, scripts = [], is404 = false, noindex = false }) {
   const L = linker(path, is404);
-  const fullTitle = path === '' ? `${site.company.shortName} | ${title}` : `${title} | ${site.company.shortName} Investments`;
+  const fullTitle = path === '' ? `${site.company.shortName} | ${title}` : `${title} | ${site.company.shortName}`;
   const canonical = new URL(path, site.url).href;
   return `<!doctype html>
 <html lang="en-ZW">
@@ -280,8 +280,8 @@ export function processSteps() {
   <p class="steps-note">Need something we don't usually carry? When an item needs special sourcing, we find suitable supply options and manage it through to delivery.</p>`;
 }
 
-export function categoryCards(L, cats) {
-  return `<ul class="card-grid card-grid-3">${cats
+export function categoryCards(L, cats, extraClass = '') {
+  return `<ul class="card-grid card-grid-3${extraClass ? ' ' + extraClass : ''}">${cats
     .map(
       (c) => `<li class="card card-link">
         <span class="card-icon">${icon(c.icon)}</span>

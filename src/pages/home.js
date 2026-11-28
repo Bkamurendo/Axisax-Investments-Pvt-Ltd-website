@@ -1,7 +1,7 @@
 import { site } from '../data/site.js';
 import { featuredCategories } from '../data/categories.js';
 import { icon } from '../lib/icons.js';
-import { esc, categoryCards, processSteps, faqList, faqJsonLd, checkList, whatsappLink } from '../lib/layout.js';
+import { esc, categoryCards, processSteps, faqList, faqJsonLd, ctaBand, whatsappLink } from '../lib/layout.js';
 
 export const homeFaqs = [
   [
@@ -59,27 +59,18 @@ const cardList = (L, items, grid) => `<ul class="card-grid ${grid}">${items
   )
   .join('')}</ul>`;
 
-// Core capability statements (revised blueprint).
-const capabilities = [
-  ['boxes', 'Product Supply', 'We supply a broad range of goods for business, institutional and individual requirements.'],
-  ['briefcase', 'Service Delivery', 'We provide defined business and specialist services with clear scope and deliverables.'],
-  ['building', 'Institutional & Contract Supply', 'We respond to bulk, recurring and multi-category supply requirements.'],
-  ['layers', 'Project Solutions', 'We support agreed projects with the required products, services and delivery coordination.'],
-  ['search', 'Procurement & Sourcing', 'When a requirement calls for special sourcing, we identify suitable supply options and manage the process through fulfilment.'],
-];
-
 export default {
   path: '',
-  title: 'Supplies. Services. Solutions. – Supplier & Service Provider in Zimbabwe',
+  title: 'Supplies, Services & Solutions in Zimbabwe',
   description:
-    'AXISAX INVESTMENTS (PRIVATE) LIMITED supplies products and delivers services for businesses, institutions and organisations across Zimbabwe. Business consumables, medical, cleaning, PPE, consultancy and project services.',
+    'Axisax supplies business, medical, cleaning and PPE products and delivers consultancy, ICT and cybersecurity services across Zimbabwe. Request a quote today.',
   body: (L) => {
     const wa = whatsappLink('Hello Axisax, I would like a quotation for:');
     return `
 <section class="hero">
   <div class="container hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow eyebrow-light">${esc(site.company.supportingLine)}</p>
+      <p class="eyebrow eyebrow-light">Zimbabwean supplier &amp; service provider</p>
       <h1 class="hero-title"><span>Supplies.</span> <span>Services.</span> <span class="accent">Solutions.</span></h1>
       <p class="lead">${esc(site.company.legalName)} supplies products and delivers services for businesses, institutions and organisations across Zimbabwe. From everyday business consumables and specialist supplies to consultancy and project services, we help customers get the goods and support they need from one company.</p>
       <div class="hero-actions">
@@ -114,7 +105,7 @@ export default {
       </div>
       <a class="btn btn-secondary" href="${L('product-categories/')}">All categories</a>
     </div>
-    ${categoryCards(L, featuredCategories())}
+    ${categoryCards(L, featuredCategories(), 'card-grid-compact')}
   </div>
 </section>
 
@@ -135,7 +126,7 @@ export default {
 </section>
 
 
-<section class="section" aria-labelledby="how-h">
+<section class="section section-tint" aria-labelledby="how-h">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">How it works</p>
@@ -145,42 +136,7 @@ export default {
   </div>
 </section>
 
-<section class="section section-tint" aria-labelledby="why-h">
-  <div class="container split split-top">
-    <div>
-      <p class="eyebrow">Why Axisax</p>
-      <h2 id="why-h">One dependable company for supplies and services</h2>
-      <p>Buy goods, book services and arrange contract or project supply through one point of contact. We confirm specifications, give clear written quotations and state the fulfilment status of every item honestly.</p>
-      <a class="btn btn-secondary" href="${L('about/')}">About Axisax</a>
-    </div>
-    <ul class="feature-list">
-      ${capabilities.map(([ic, t, d]) => `<li>${icon(ic)}<div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}
-    </ul>
-  </div>
-</section>
-
-<section class="section" aria-label="Contracts, projects and suppliers">
-  <div class="container panel-pair">
-    <div class="panel panel-navy">
-      ${icon('building', 'icon panel-icon')}
-      <h2>Institutional, contract &amp; project supply</h2>
-      <p>Government departments, NGOs, schools, clinics and companies can send bulk, recurring and project requirements, BOQs and RFQs for a consolidated quotation.</p>
-      <div class="panel-actions">
-        <a class="btn btn-primary" href="${L('institutional-contract-supply/')}">Discuss a Contract or Project</a>
-      </div>
-    </div>
-    <div class="panel panel-light">
-      ${icon('users', 'icon panel-icon')}
-      <h2>Suppliers &amp; partnerships</h2>
-      <p>Manufacturers, wholesalers and distributors are welcome to share catalogues, price lists, MOQs, lead times and terms.</p>
-      <div class="panel-actions">
-        <a class="btn btn-secondary" href="${L('suppliers-partnerships/')}">Become a Supplier</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-tint" aria-labelledby="faq-h">
+<section class="section" aria-labelledby="faq-h">
   <div class="container narrow">
     <div class="section-head">
       <p class="eyebrow">FAQs</p>
@@ -190,22 +146,7 @@ export default {
   </div>
 </section>
 
-<section class="section" aria-labelledby="contact-h">
-  <div class="container split">
-    <div>
-      <p class="eyebrow">Contact</p>
-      <h2 id="contact-h">Talk to Axisax</h2>
-      <p>Place an order, request a quotation or ask about a service, and we will respond with next steps.</p>
-      ${checkList([`Phone: <a href="tel:${site.contact.phoneIntl}">${esc(site.contact.phoneDisplay)}</a>`, `Email: <a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a>`, `Address: ${site.company.address.map(esc).join(', ')}`])}
-    </div>
-    <div class="cta-card">
-      <h3>Ready to order?</h3>
-      <p>Send your product list or service requirement and we will confirm price, availability and timelines.</p>
-      <a class="btn btn-primary btn-lg btn-block" href="${L('request-a-quote/')}">Request a Supply Quote</a>
-      <a class="btn btn-secondary btn-block" href="${L('contact/')}">Contact Axisax</a>
-    </div>
-  </div>
-</section>
+${ctaBand(L, { title: 'Ready to order or engage Axisax?', text: 'Send your product list, specification or service requirement and we will confirm price, availability and timelines in writing.', primary: ['request-a-quote/', 'Request a Supply Quote'], secondary: ['contact/', 'Contact Axisax'] })}
 ${faqJsonLd(homeFaqs)}`;
   },
 };

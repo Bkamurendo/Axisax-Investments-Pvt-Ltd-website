@@ -43,14 +43,14 @@ function lineItem(n) {
 
 const sideContact = (title = 'Prefer to talk?') => {
   const wa = whatsappLink('Hello Axisax, I would like a quotation for:');
-  return `<aside class="info-card form-aside">
+  return `<div class="info-card form-aside">
     <h2>${title}</h2>
     <ul class="contact-list">
       <li>${icon('phone')}<a href="tel:${site.contact.phoneIntl}">${esc(site.contact.phoneDisplay)}</a></li>
       ${wa ? `<li>${icon('chat')}<a href="${wa}" rel="noopener">WhatsApp us</a></li>` : ''}
       <li>${icon('mail')}<a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a></li>
     </ul>
-  </aside>`;
+  </div>`;
 };
 
 const quote = {
@@ -110,10 +110,10 @@ ${pageHero({ eyebrow: 'Get a quotation', title: 'Request a Supply or Service Quo
       })}
     </div>
     <div class="form-side">
-      <aside class="info-card">
+      <div class="info-card">
         <h2>What happens next</h2>
         ${checkList(['We review your request and contact you if anything needs clarifying.', 'We prepare a written quotation or service proposal.', 'The quotation states price, currency, validity, availability and delivery.', 'We proceed only after you confirm.'])}
-      </aside>
+      </div>
       ${sideContact()}
     </div>
   </div>
@@ -181,11 +181,11 @@ ${pageHero(
       })}
     </div>
     <div class="form-side">
-      <aside class="info-card">
+      <div class="info-card">
         <h2>What we look for</h2>
         ${checkList(['Clear product specifications and pack sizes', 'Current, dated price lists', 'Reliable lead times and delivery areas', 'Relevant quality and regulatory documents', 'Permission before we use your product images or logos'])}
         <p class="small">Submitting your details does not create a supply agreement. We contact suppliers as customer requirements arise.</p>
-      </aside>
+      </div>
       ${sideContact('Questions?')}
     </div>
   </div>
@@ -205,7 +205,7 @@ ${pageHero({ eyebrow: 'Get in touch', title: 'Contact Axisax', lead: 'Questions,
 <section class="section">
   <div class="container form-layout">
     <div class="form-side form-side-first">
-      <aside class="info-card">
+      <div class="info-card">
         <h2>Contact details</h2>
         <ul class="contact-list">
           <li>${icon('phone')}<span><strong>Phone</strong><a href="tel:${k.phoneIntl}">${esc(k.phoneDisplay)}</a></span></li>
@@ -216,12 +216,12 @@ ${pageHero({ eyebrow: 'Get in touch', title: 'Contact Axisax', lead: 'Questions,
           ${k.hours ? `<li>${icon('clock')}<span><strong>Business hours</strong>${esc(k.hours)}</span></li>` : ''}
         </ul>
         ${k.responseTime ? `<p class="small">We aim to respond ${esc(k.responseTime)}.</p>` : ''}
-      </aside>
-      <aside class="info-card">
+      </div>
+      <div class="info-card">
         <h2>Looking for a quotation?</h2>
         <p>The quote form lets you add items, quantities and attachments.</p>
         <a class="btn btn-primary btn-block" href="${L('request-a-quote/')}">Request a Quote</a>
-      </aside>
+      </div>
     </div>
     <div>
       <h2>Send us a message</h2>

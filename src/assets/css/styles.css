@@ -59,7 +59,11 @@ h3, .h3 { font-size: 1.15rem; font-weight: 700; }
 p { margin: 0 0 1em; }
 a { color: var(--emerald-dark); text-underline-offset: 2px; }
 a:hover { color: var(--navy); }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+/* Focus ring: navy on light backgrounds; gold or white on dark ones (3:1+ contrast). */
+:root { --focus: var(--navy); }
+.topbar, .hero, .page-hero, .panel-navy, .site-footer, .chips li { --focus: var(--gold); }
+.cta-band { --focus: var(--white); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 main:focus { outline: none; }
 
 .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
@@ -103,8 +107,10 @@ main:focus { outline: none; }
 .topbar-contact { display: flex; gap: 18px; flex-wrap: wrap; }
 .topbar a { color: #dbe4f0; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; }
 .topbar a:hover { color: var(--white); }
-.topbar-contact a:last-child span { display: none; }
-@media (min-width: 560px) { .topbar-contact a:last-child span { display: inline; } }
+/* On small screens the email address is hidden visually but kept for screen readers. */
+@media (max-width: 559px) {
+  .topbar-contact a:last-child span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 @media (min-width: 760px) { .topbar-tag { display: inline; } }
 
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--white); border-bottom: 1px solid var(--border); }
@@ -253,7 +259,7 @@ main:focus { outline: none; }
 .card-link h3 a { color: var(--navy); text-decoration: none; }
 .card-link h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
 .card-link h3 a:focus-visible { outline: none; }
-.card-link h3 a:focus-visible::after { outline: 3px solid var(--gold); outline-offset: 2px; }
+.card-link h3 a:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 2px; }
 .card-more { margin-top: auto; padding-top: 16px; display: inline-flex; align-items: center; gap: 6px; font-weight: 650; color: var(--emerald-dark); font-size: .95rem; }
 .card-service .card-icon { background: var(--navy); color: var(--white); }
 .card-wide { flex-direction: row; gap: 18px; align-items: center; margin: 18px 0 28px; background: var(--tint); }
@@ -394,7 +400,7 @@ input[type='text'], input[type='email'], input[type='tel'], input[type='url'], i
 textarea { min-height: 96px; resize: vertical; }
 select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--navy) 50%), linear-gradient(135deg, var(--navy) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
 input[type='file'] { width: 100%; padding: 12px; border: 1.5px dashed #9aa8ba; border-radius: var(--radius-sm); background: var(--tint); font: inherit; }
-input:focus, select:focus, textarea:focus { outline: 3px solid rgba(201, 162, 39, .7); outline-offset: 1px; border-color: var(--navy); }
+input:focus, select:focus, textarea:focus { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--navy); }
 [aria-invalid='true'] { border-color: var(--error) !important; background-color: var(--error-bg); }
 .field-error { color: var(--error); font-weight: 600; font-size: .92rem; margin: 6px 0 0; }
 
@@ -414,7 +420,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(201, 162, 39
 .form-status:not(:empty) { margin-top: 18px; }
 
 .error-summary { border: 2px solid var(--error); background: var(--error-bg); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 20px; }
-.error-summary:focus { outline: 3px solid var(--gold); }
+.error-summary:focus { outline: 3px solid var(--focus); }
 .error-summary h2 { color: var(--error); font-size: 1.15rem; margin-bottom: 8px; }
 .error-summary ul { margin: 0; padding-left: 1.2em; }
 .error-summary a { color: var(--error); font-weight: 600; }
@@ -493,3 +499,13 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(201, 162, 39
 @media (min-width: 900px) { .division-logo-aside { justify-self: end; } }
 .card-grid + p.small { margin-top: 18px; }
 .status-badge { display: inline-block; margin: -4px 0 14px; padding: 4px 12px; border-radius: 999px; background: var(--gold); color: var(--navy); font-weight: 700; font-size: .85rem; letter-spacing: .02em; }
+
+/* Phones: compact two-column category tiles on the homepage. */
+@media (max-width: 619px) {
+  .card-grid-compact { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card-grid-compact .card { padding: 16px; }
+  .card-grid-compact .card-icon { width: 40px; height: 40px; }
+  .card-grid-compact .card-icon .icon { width: 22px; height: 22px; }
+  .card-grid-compact h3 { font-size: 1rem; margin-top: 10px; margin-bottom: 0; }
+  .card-grid-compact p, .card-grid-compact .card-more { display: none; }
+}

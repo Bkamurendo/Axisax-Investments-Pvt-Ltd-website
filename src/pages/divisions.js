@@ -24,7 +24,7 @@ const technologies = {
   path: 'technologies/',
   title: 'Axisax Technologies',
   description:
-    'Axisax Technologies is the technology division of AXISAX INVESTMENTS (PRIVATE) LIMITED: cybersecurity and VAPT, our own software and apps, and connectivity & ICT in Zimbabwe.',
+    'Axisax Technologies, the technology division of Axisax: cybersecurity and VAPT, our own software and apps, and connectivity & ICT in Zimbabwe.',
   body: (L) => `
 ${pageHero(
   {
@@ -54,11 +54,11 @@ ${pageHero(
       <p>Axisax Technologies is developing its own portfolio of mobile apps, web apps and software. Each product will be listed here, with what it does and how to get it, as it is released.</p>
       <p>Interested in a product, early access or a partnership? Get in touch and tell us what you are looking for.</p>
     </div>
-    <aside class="info-card">
+    <div class="info-card">
       <h2>${icon('layers')} Portfolio status</h2>
       ${checkList(['Mobile apps: in development', 'Web apps: in development', 'Software products: in development'])}
       <a class="btn btn-primary btn-block" href="${L('request-a-quote/?category=technology-software')}">Enquire About Our Software</a>
-    </aside>
+    </div>
   </div>
 </section>
 ${ctaBand(L, { title: 'Talk to Axisax Technologies', text: 'Security testing, software or ICT: tell us what you need and we will respond with next steps.', primary: ['request-a-quote/?category=cybersecurity-vapt', 'Request a VAPT Quote'], secondary: ['contact/', 'Contact Axisax'] })}`,
@@ -116,7 +116,7 @@ const vapt = {
   path: 'technologies/cybersecurity-vapt/',
   title: 'Cybersecurity & VAPT',
   description:
-    'Vulnerability assessment and penetration testing (VAPT) in Zimbabwe from Axisax Technologies: authorised, standards-aligned testing on the Axisax VAPT Master Toolkit, with human-approved exploitation and validated findings.',
+    'Authorised, standards-aligned VAPT in Zimbabwe on the Axisax VAPT Master Toolkit: human-approved exploitation, validated findings, clear reports.',
   body: (L) => `
 ${pageHero(
   {
@@ -142,11 +142,11 @@ ${pageHero(
       <p>Our in-house vulnerability assessment and penetration testing platform orchestrates established, industry-standard security engines, consolidates their output into one vulnerability register, and produces consistent, auditable, client-ready reports.</p>
       <p>Broad technical reach, backed by a governance model that keeps testing safe, scoped and accountable.</p>
     </div>
-    <aside class="info-card">
+    <div class="info-card">
       <h2>${icon('shield')} New to VAPT?</h2>
       <p><strong>Vulnerability assessment</strong> finds security weaknesses and rates how serious each one is.</p>
       <p><strong>Penetration testing</strong> safely attempts to exploit them, under agreed rules, to show the real-world risk.</p>
-    </aside>
+    </div>
   </div>
 </section>
 
@@ -215,13 +215,13 @@ ${pageHero(
       <h2 id="process-h">A phased, repeatable approach</h2>
       <ol class="engage-steps">${phases.map(([t, d]) => `<li><strong>${t}</strong>: ${d}</li>`).join('')}</ol>
     </div>
-    <aside class="notice notice-info">
+    <div class="notice notice-info">
       <h2 class="notice-title">Before you contact us</h2>
       ${checkList([
         'We test only systems that you own or are authorised to have tested, with written authorisation and agreed Rules of Engagement, in line with applicable Zimbabwean law.',
         '<strong>Please do not send passwords, credentials, IP address lists or details of vulnerabilities through this website.</strong> Once an engagement is agreed, we arrange a secure way to exchange that information.',
       ])}
-    </aside>
+    </div>
   </div>
 </section>
 
@@ -232,11 +232,11 @@ ${pageHero(
       <p>We respond to VAPT tenders, RFQs and contract requirements from government departments, institutions and companies, including once-off assessments and recurring testing.</p>
       ${checkList(['Send the tender or RFQ document and the submission deadline', 'Describe the systems in scope at a high level (no credentials or sensitive details)', 'Tick “include company documents” on the form if your process requires them'])}
     </div>
-    <aside class="info-card">
+    <div class="info-card">
       <h2>${icon('file')} Submit a tender or RFQ</h2>
       <p>Upload the tender document with your request and we will respond with a proposal or quotation.</p>
       ${quoteBtn(L, 'cybersecurity-vapt', 'Submit a Tender or RFQ', 'btn-primary btn-block')}
-    </aside>
+    </div>
   </div>
 </section>
 ${ctaBand(L, { title: 'Need a security assessment?', text: 'Tell us what you want tested. We will agree the scope and Rules of Engagement with you and send a proposal.', primary: ['request-a-quote/?category=cybersecurity-vapt', 'Request a VAPT Quote'], secondary: ['technologies/', 'Axisax Technologies'] })}`,
@@ -255,9 +255,9 @@ const foodCustomers = ['Households', 'Supermarkets &amp; retailers', 'Hotels &am
 
 const foods = {
   path: 'foods/',
-  title: 'Axisax Foods – Lake Kariba Fish & Seafood, Binga',
+  title: 'Axisax Foods – Lake Kariba Fish & Seafood',
   description:
-    'Axisax Foods, the food division of AXISAX INVESTMENTS (PRIVATE) LIMITED, is launching soon: Lake Kariba fish and seafood from Binga, processed and packaged under our own brand. Fillets, smoked and dried fish, kapenta and more.',
+    'Axisax Foods is launching soon: Lake Kariba fish and seafood from Binga, processed and packaged under our own brand. Register your interest.',
   body: (L) => {
     const wa = whatsappLink('Hello Axisax Foods, I would like to register interest in:');
     return `
@@ -307,12 +307,12 @@ ${pageHero(
         <li>${icon('checkCircle')}<div><h3>Hygiene &amp; food safety</h3><p>A focus on hygienic handling, careful packaging and clear labelling.</p></div></li>
       </ul>
     </div>
-    <aside class="info-card">
+    <div class="info-card">
       <h2>${icon('boxes')} Who we will supply</h2>
       ${checkList(foodCustomers)}
       <p class="small">Interested in stocking or buying Axisax Foods products? Register your interest and we will contact you at launch.</p>
       ${quoteBtn(L, 'foods', 'Register Your Interest', 'btn-primary btn-block')}
-    </aside>
+    </div>
   </div>
 </section>
 ${ctaBand(L, { title: 'Be first to hear when Axisax Foods launches', text: 'Tell us which products interest you, roughly how much and where. We will contact you at launch.', primary: ['request-a-quote/?category=foods', 'Register Your Interest'], secondary: ['contact/', 'Contact Axisax'] })}`;

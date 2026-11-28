@@ -37,7 +37,7 @@ const supplies = {
   path: 'products-supply/',
   title: 'Product Supply',
   description:
-    'Axisax supplies business, office, medical, cleaning, PPE and other products to businesses, institutions and individuals in Zimbabwe, for once-off, bulk and repeat orders.',
+    'Business, office, medical, cleaning, PPE and other products supplied across Zimbabwe for once-off, bulk and repeat orders. Request a supply quote.',
   body: (L) => `
 ${pageHero(
   {
@@ -98,7 +98,7 @@ const consultancy = {
   path: 'business-consultancy/',
   title: 'Business Consultancy',
   description:
-    'Company registration, shelf-company enquiries and PRAZ, ZIMRA and NSSA-related documentation services in Zimbabwe, with clear deliverables and separate official fees.',
+    'Company registration, shelf companies and PRAZ, ZIMRA and NSSA documentation in Zimbabwe, with clear deliverables and official fees shown separately.',
   body: (L) => `
 ${pageHero(
   {
@@ -165,7 +165,7 @@ const ict = {
   path: 'connectivity-ict/',
   title: 'Connectivity & ICT',
   description:
-    'Connectivity, networking and ICT equipment supplied in Zimbabwe, with setup and configuration where agreed. Request a quote for your office, school, clinic or site.',
+    'Connectivity, networking and ICT equipment supplied in Zimbabwe, with setup where agreed. Request a quote for your office, school, clinic or site.',
   body: (L) => `
 ${pageHero(
   {
@@ -260,11 +260,11 @@ ${pageHero(
         'Attachments: BOQ, specification sheet or RFQ document',
       ])}
     </div>
-    <aside class="info-card">
+    <div class="info-card">
       <h2>${icon('file')} Company information</h2>
       <p>Our registered details are available on the <a href="${L('about/')}">About page</a>. Tick “include company documents” on the quote form and we will send the documents relevant to your request.</p>
       <p class="small">We only provide documents that are current and applicable. We do not claim approved-supplier status with any organisation unless confirmed in writing.</p>
-    </aside>
+    </div>
   </div>
 </section>
 ${ctaBand(L, { title: 'Have an RFQ or contract requirement?', text: 'Upload your BOQ or specification and we will respond with a consolidated quotation.', primary: ['request-a-quote/?category=institutional-contract', 'Discuss a Contract'] })}`,

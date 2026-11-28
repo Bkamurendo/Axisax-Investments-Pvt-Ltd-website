@@ -19,6 +19,7 @@ ${pageHero(
 )}
 <section class="section">
   <div class="container">
+    <div class="section-head"><h2>All product categories</h2><p>Choose a category to see example products and the details to include in your request.</p></div>
     ${categoryCards(L, publishedCategories())}
     <div class="card card-wide">
       <span class="card-icon">${icon('layers')}</span>
@@ -36,7 +37,7 @@ ${ctaBand(L)}`,
 const detail = (c) => ({
   path: `product-categories/${c.slug}/`,
   title: c.seoTitle,
-  description: `${c.name}: ${c.short} Supplied to your specification by Axisax in Zimbabwe. Request a quotation with sizes, quantities and delivery location.`,
+  description: `${c.name} from Axisax in Zimbabwe. ${c.short} Request a quotation today.`,
   body: (L) => `
 ${pageHero(
   {
@@ -55,13 +56,13 @@ ${pageHero(
       ${checkList(c.items.map(esc))}
       <p class="small muted">Examples of products in this category; other items are available on request. Some items may be available from stock, others are ordered for you after you confirm. Brands, availability, lead times and prices are confirmed on each quotation.</p>
     </div>
-    <aside class="info-card">
+    <div class="info-card">
       <h2>${icon('clipboard')} Information to include</h2>
       <p>To quote accurately, please tell us:</p>
       ${checkList(c.specify.map(esc))}
       <p class="small">Plus your delivery town and required-by date. You can attach a list, specification or photo.</p>
       <a class="btn btn-primary btn-block" href="${L(`request-a-quote/?category=${c.slug}`)}">Submit Your Requirements</a>
-    </aside>
+    </div>
   </div>
 </section>
 ${
