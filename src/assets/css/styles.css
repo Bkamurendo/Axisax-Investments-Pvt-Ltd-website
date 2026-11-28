@@ -486,3 +486,5 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(201, 162, 39
 .numbered-list strong { color: var(--navy); }
 @media (min-width: 620px) { .steps-6 { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 960px) { .steps-6 { grid-template-columns: repeat(3, 1fr); } }
+
+.footer-company { margin-top: 14px; }

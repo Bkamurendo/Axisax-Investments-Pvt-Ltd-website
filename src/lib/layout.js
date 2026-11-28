@@ -111,6 +111,10 @@ function footer(L) {
       <img class="footer-logo" src="${L('assets/img/logo-white.png')}" width="208" height="48" alt="${esc(c.legalName)}" loading="lazy">
       <p class="muted-light">A Zimbabwean supplier and service provider.</p>
       <p class="muted-light">Company number: ${esc(c.number)}</p>
+      <ul class="footer-links footer-company">
+        <li><a href="${L('about/')}">About Axisax</a></li>
+        <li><a href="${L('suppliers-partnerships/')}">Suppliers &amp; Partnerships</a></li>
+      </ul>
     </div>
     <div>
       <h2 class="footer-heading">Products</h2>
@@ -126,7 +130,6 @@ function footer(L) {
         .filter(([h]) => !['products-supply/', 'business-consultancy/'].includes(h))
         .map(([h, t]) => `<li><a href="${L(h)}">${esc(t)}</a></li>`)
         .join('')}
-        <li><a href="${L('suppliers-partnerships/')}">Suppliers &amp; Partnerships</a></li>
       </ul>
     </div>
     <div>
