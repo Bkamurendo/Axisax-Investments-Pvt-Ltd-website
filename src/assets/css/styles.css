@@ -32,6 +32,9 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+/* Keep the hidden attribute working on elements that set their own display (e.g. .btn). */
+[hidden] { display: none !important; }
+
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -465,3 +468,5 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(240, 163, 58
 .hero-title span { display: block; }
 .hero-title .accent { color: var(--gold); }
 @media (min-width: 960px) { .hero .hero-title { font-size: clamp(3.5rem, 5.4vw, 4.75rem); } }
+
+.card-grid + .center { margin-top: 28px; }
