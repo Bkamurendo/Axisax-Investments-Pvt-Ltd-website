@@ -31,6 +31,8 @@ for (const page of pages) {
 }
 
 await cp(join(root, 'src/assets'), join(out, 'assets'), { recursive: true });
+// Files that must sit at the site root unchanged, e.g. search-engine verification files.
+await cp(join(root, 'src/root'), out, { recursive: true });
 
 // No <lastmod>: every page would get the build date, which search engines
 // learn to ignore. They re-crawl on their own schedule instead.

@@ -63,6 +63,7 @@ Run `npm run check` after editing.
 Every page has a search-friendly title and description (checked by `npm run check`), a canonical link and, where it shows breadcrumbs, matching breadcrumb data. The home page describes the business (address, phone, area served) and service pages describe their services, so search engines can show richer results. The Netlify address redirects to the main domain, so only one copy is indexed.
 
 Settings are in `seo` in `src/data/site.js`:
+- Google Search Console is verified with the file `src/root/google6fc083dcbe7ce6f5.html`, served at the site root. Keep it, or verification is lost. Files in `src/root/` are copied to the site root unchanged.
 - `googleVerification` / `bingVerification`: paste the code from Google Search Console or Bing Webmaster Tools (HTML-tag method), deploy, then click Verify and submit `sitemap.xml`.
 - `profiles`: the full addresses of official LinkedIn, Facebook or other profiles.
 - `region`: the province of the registered address.

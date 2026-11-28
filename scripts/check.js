@@ -26,8 +26,12 @@ async function exists(p) {
   } catch { return false; }
 }
 
+// Search-engine verification files (copied as-is from src/root) are not pages.
+const isVerificationFile = (rel) => /^google[0-9a-f]+\.html$/.test(rel);
+
 for (const file of await walk(dist)) {
   const rel = relative(dist, file);
+  if (isVerificationFile(rel)) continue;
   const html = await readFile(file, 'utf8');
   if (/\bundefined\b|\[object Object\]/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) problems.push(`${rel}: contains "undefined" or [object Object]`);
 
