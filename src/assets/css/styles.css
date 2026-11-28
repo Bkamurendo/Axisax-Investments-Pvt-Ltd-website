@@ -471,3 +471,18 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(201, 162, 39
 .lead-dark { font-size: 1.15rem; color: var(--muted); max-width: 40em; margin: 0 auto 8px; }
 
 .subsection-head { margin-top: 56px; }
+
+/* Badge-style lists (VAPT methodology and standards). */
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.chips li { padding: 8px 14px; border-radius: 999px; background: var(--navy); color: var(--white); font-weight: 600; font-size: .9rem; }
+.chips-light li { background: var(--white); color: var(--navy); border: 1px solid var(--border); }
+.card .check-list { margin: 12px 0 0; gap: 6px; font-size: .95rem; }
+.panel h3 { font-size: 1.2rem; }
+.panel-navy h3 { color: var(--white); }
+.panel-navy .check-list .icon { color: var(--gold); }
+.numbered-list { counter-reset: num; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.numbered-list li { counter-increment: num; position: relative; padding: 16px 18px 16px 64px; background: var(--tint); border-radius: var(--radius); }
+.numbered-list li::before { content: counter(num, decimal-leading-zero); position: absolute; left: 18px; top: 15px; font-weight: 800; color: var(--gold); font-size: 1.1rem; }
+.numbered-list strong { color: var(--navy); }
+@media (min-width: 620px) { .steps-6 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .steps-6 { grid-template-columns: repeat(3, 1fr); } }

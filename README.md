@@ -111,7 +111,7 @@ The site is written to avoid unverified claims, but these items still need the c
 - [ ] **Photography:** none is used. Add only genuine, licensed images that don't suggest stock, warehouses or facilities Axisax doesn't have.
 - [ ] **Privacy Notice and Terms:** review the drafts against the company's actual quotation, payment, delivery, returns and warranty rules, and get advice where needed.
 - [ ] **Company email domain:** move from Gmail to a company-domain address with SPF, DKIM and DMARC when practical.
-- [ ] **Divisions:** confirm the VAPT deliverables and process on `/technologies/cybersecurity-vapt/`, add app names to the Software & Apps section of `/technologies/` as they launch, and add a description of what Axisax Foods offers (`src/pages/divisions.js`).
+- [ ] **Divisions:** the VAPT page uses Axisax’s own copy (Axisax VAPT Master Toolkit). Add accreditations (CREST, PCI ASV, ISO), insurance and team certifications only once confirmed held; add app names to the Software & Apps section of `/technologies/` as they launch, and add a description of what Axisax Foods offers (`src/pages/divisions.js`).
 - [ ] **Forms:** activate FormSubmit and test all three forms on the live site (see Forms).
 - [ ] **Analytics:** add a privacy-friendly analytics tool if wanted, and update the Privacy Notice to match.
 

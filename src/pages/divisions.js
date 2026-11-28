@@ -40,7 +40,7 @@ ${pageHero(
   <div class="container">
     <div class="section-head"><h2>What the division covers</h2></div>
     ${cards([
-      ['shield', 'Cyber Tech: VAPT', 'Vulnerability assessment and penetration testing (VAPT) consultancy and contracts, delivered with our in-house developed VAPT tool.', 'technologies/cybersecurity-vapt/', L],
+      ['shield', 'Cyber Tech: VAPT', 'Vulnerability assessment and penetration testing (VAPT) consultancy and contracts, run on our in-house Axisax VAPT Master Toolkit.', 'technologies/cybersecurity-vapt/', L],
       ['layers', 'Software &amp; Apps', 'Our own mobile apps, web apps and software products, currently in development.', null, L],
       ['wifi', 'Connectivity &amp; ICT', 'Connectivity, networking and ICT equipment supplied to specification, with setup where agreed.', 'connectivity-ict/', L],
     ])}
@@ -64,82 +64,173 @@ ${pageHero(
 ${ctaBand(L, { title: 'Talk to Axisax Technologies', text: 'Security testing, software or ICT: tell us what you need and we will respond with next steps.', primary: ['request-a-quote/?category=cybersecurity-vapt', 'Request a VAPT Quote'], secondary: ['contact/', 'Contact Axisax'] })}`,
 };
 
+const TOOL = 'Axisax VAPT Master Toolkit';
+
+const coverage = [
+  ['layers', 'Applications &amp; APIs', ['Websites &amp; web applications', 'REST and GraphQL APIs', 'Authorisation flaws (BOLA/BFLA)', 'Source-code review (SAST)']],
+  ['network', 'Network &amp; infrastructure', ['External &amp; internal testing', 'Network segmentation', 'Firewalls, routers, switches', 'Databases &amp; virtualisation']],
+  ['lock', 'Identity &amp; cloud', ['Active Directory', 'Microsoft 365 / Azure / Entra', 'AWS &amp; GCP configuration']],
+  ['shield', 'Perimeter &amp; comms', ['Attack-surface mapping', 'TLS/SSL configuration', 'Email security (SPF/DKIM/DMARC)', 'Voice/PABX &amp; CCTV exposure']],
+  ['users', 'People &amp; endpoints', ['Phishing simulations (aggregate only)', 'Endpoint / EDR validation', 'Wireless', 'Password audit (metrics only)']],
+  ['search', 'Specialist / on request', ['Read-only OT/ICS identification', 'Mobile app static analysis']],
+];
+
+const pipeline = [
+  ['search', 'Discover &amp; scan', 'Map the authorised attack surface and scan in-scope systems.'],
+  ['clipboard', 'Find &amp; rate', 'Identify vulnerabilities and rate each with a full CVSS score and justification.'],
+  ['layers', 'Correlate', 'Merge several tools’ results into one clean, de-duplicated register.'],
+  ['network', 'Show attack paths', 'Chain separate issues into a realistic compromise narrative.'],
+  ['file', 'Report', 'Generate executive and technical reports with prioritised remediation.'],
+  ['checkCircle', 'Retest', 'Re-scan to confirm issues are fixed, with at least two rounds.'],
+];
+
+const standards = ['OWASP Top 10', 'OWASP WSTG', 'OWASP API Top 10', 'CVSS v3.1 / v4.0', 'CWE', 'NIST SP 800-115', 'PTES', 'MITRE ATT&amp;CK', 'ISO 27001:2022', 'NIST CSF', 'CIS Controls v8'];
+
+const governance = [
+  ['Authorisation first.', 'No target is tested until it passes a scope gate; out-of-scope assets are refused, not silently skipped.'],
+  ['Testing window enforced.', 'Active testing runs only inside the agreed dates.'],
+  ['Exploitation is always human-approved.', 'Each action needs a confirmed finding, a logged client approval reference and an explicit tester confirmation. There is no unattended exploitation.'],
+  ['Fragile &amp; critical systems protected.', 'Sensitive and operational-technology systems are handled with reduced-intensity, client-agreed settings.'],
+  ['Four-eyes validation.', 'A second qualified reviewer signs off every finding before it reaches a report.'],
+  ['Full audit trail &amp; chain of custody.', 'Every action is logged, evidence is hashed, and deliverables are encrypted with a recorded chain of custody.'],
+  ['Data stays protected.', 'Credentials and sensitive data are never written into reports or logs.'],
+];
+
+const deliverables = [
+  ['file', 'Executive summary', 'Risk-led and business-focused, for leadership.'],
+  ['clipboard', 'Technical findings', 'Severity, CVSS vector, CWE, affected asset, reproduction steps, evidence and specific remediation.'],
+  ['network', 'Consolidated register &amp; attack paths', 'Cross-tool correlation removes duplicates; attack-path analysis shows how issues chain.'],
+  ['checkCircle', 'Roadmap, retest &amp; formats', 'Prioritised remediation, a validation/retest report, and PDF, DOCX, HTML and machine-readable (SARIF) output. Encrypted delivery on request.'],
+];
+
+const phases = [
+  ['Mobilise', 'scope, Rules of Engagement, authorisation and client decisions recorded.'],
+  ['Discover', 'reconnaissance and mapping of the authorised attack surface.'],
+  ['Assess', 'vulnerability identification across the agreed areas.'],
+  ['Validate', 'confirm findings; human-approved, controlled exploitation where authorised.'],
+  ['Report', 'consolidated, prioritised, standards-aligned deliverables.'],
+  ['Retest &amp; close', 'verify remediation and confirm closure.'],
+];
+
 const vapt = {
   path: 'technologies/cybersecurity-vapt/',
   title: 'Cybersecurity & VAPT',
   description:
-    'VAPT (vulnerability assessment and penetration testing) consultancy and contracts in Zimbabwe from Axisax Technologies, using our in-house developed VAPT tool. Authorised, scoped testing with clear reporting.',
+    'Vulnerability assessment and penetration testing (VAPT) in Zimbabwe from Axisax Technologies: authorised, standards-aligned testing on the Axisax VAPT Master Toolkit, with human-approved exploitation and validated findings.',
   body: (L) => `
 ${pageHero(
   {
-    eyebrow: 'Axisax Technologies · Cyber Tech',
-    title: 'Cybersecurity & VAPT',
-    lead: 'Vulnerability assessment and penetration testing (VAPT) consultancy and contracts, delivered with our in-house developed VAPT tool.',
+    eyebrow: 'Axisax Technologies · Cybersecurity · VAPT',
+    title: 'Authorised testing that proves every finding.',
+    lead: `Axisax delivers vulnerability assessment and penetration testing on a disciplined, standards-aligned methodology, run on our own governed testing platform. Every target is authorised before it is touched, every exploit is human-approved, and every finding is validated and traceable to evidence.`,
     crumbs: [['technologies/', 'Axisax Technologies'], ['technologies/cybersecurity-vapt/', 'Cybersecurity & VAPT']],
     actions: `${quoteBtn(L, 'cybersecurity-vapt', 'Request a VAPT Quote')}<a class="btn btn-outline-light btn-lg" href="#tenders">Tenders &amp; Contracts</a>`,
   },
   L,
 )}
-<section class="section">
+<section class="section section-tight">
+  <div class="container">
+    <ul class="chips" aria-label="Methodology highlights">${['PTES', 'NIST SP 800-115', 'OWASP', 'CVSS v3.1 / v4.0', 'Human-approved exploitation'].map((c) => `<li>${c}</li>`).join('')}</ul>
+  </div>
+</section>
+
+<section class="section section-tint" aria-labelledby="platform-h">
   <div class="container split split-top">
     <div class="prose">
-      <h2>What is VAPT?</h2>
-      <p><strong>Vulnerability assessment</strong> identifies security weaknesses in your systems and rates how serious each one is.</p>
-      <p><strong>Penetration testing</strong> goes a step further: under agreed rules, it safely attempts to exploit those weaknesses to show the real-world risk they pose.</p>
-      <p>Together, they give you a clear, prioritised picture of where your systems are exposed and what to fix first.</p>
+      <p class="eyebrow">The platform</p>
+      <h2 id="platform-h">${TOOL}</h2>
+      <p>Our in-house vulnerability assessment and penetration testing platform orchestrates established, industry-standard security engines, consolidates their output into one vulnerability register, and produces consistent, auditable, client-ready reports.</p>
+      <p>Broad technical reach, backed by a governance model that keeps testing safe, scoped and accountable.</p>
     </div>
     <aside class="info-card">
-      <h2>${icon('shield')} Our approach</h2>
+      <h2>${icon('shield')} New to VAPT?</h2>
+      <p><strong>Vulnerability assessment</strong> finds security weaknesses and rates how serious each one is.</p>
+      <p><strong>Penetration testing</strong> safely attempts to exploit them, under agreed rules, to show the real-world risk.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="coverage-h">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">What we test</p><h2 id="coverage-h">Coverage across your estate</h2></div>
+    <ul class="card-grid card-grid-3">${coverage
+      .map(([ic, t, items]) => `<li class="card"><span class="card-icon">${icon(ic)}</span><h3>${t}</h3>${checkList(items)}</li>`)
+      .join('')}</ul>
+    <p class="muted small">Coverage depth varies by area; each engagement is scoped to what your environment and the agreed Rules of Engagement require.</p>
+  </div>
+</section>
+
+<section class="section section-tint" aria-labelledby="pipeline-h">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">What it does</p><h2 id="pipeline-h">From scan to validated report</h2></div>
+    <ol class="steps steps-6">${pipeline
+      .map(([ic, t, d], i) => `<li class="step"><span class="step-num" aria-hidden="true">${i + 1}</span>${icon(ic, 'icon step-icon')}<h3>${t}</h3><p>${d}</p></li>`)
+      .join('')}</ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="split-h">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">Automated vs. by hand</p><h2 id="split-h">The platform does the heavy work; our testers make the calls</h2></div>
+    <div class="panel-pair">
+      <div class="panel panel-light">
+        <h3>Automated by the platform</h3>
+        ${checkList(['Discovery and scanning', 'Running the security engines', 'Correlating and de-duplicating findings', 'CVSS scoring', 'Report generation and retests'])}
+      </div>
+      <div class="panel panel-navy">
+        <h3>Done by our team, by hand</h3>
+        ${checkList(['<strong>All exploitation is human-approved</strong>: the toolkit never exploits on its own', 'A second qualified reviewer validates every finding (four-eyes)', 'Business-logic and authorisation testing', 'Confirming severity and classification on critical findings', 'Final report review'])}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint" aria-labelledby="standards-h">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">Methodology &amp; standards</p><h2 id="standards-h">Aligned to the standards that matter</h2><p>We align our methodology to recognised standards. These are the ones the platform actually uses.</p></div>
+    <ul class="chips chips-light">${standards.map((c) => `<li>${c}</li>`).join('')}</ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="gov-h">
+  <div class="container narrow">
+    <div class="section-head"><p class="eyebrow">Governance &amp; safety</p><h2 id="gov-h">What sets a governed engagement apart</h2></div>
+    <ol class="numbered-list">${governance.map(([t, d]) => `<li><strong>${t}</strong> ${d}</li>`).join('')}</ol>
+  </div>
+</section>
+
+<section class="section section-tint" aria-labelledby="deliv-h">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">Deliverables</p><h2 id="deliv-h">What clients receive</h2></div>
+    <ul class="card-grid card-grid-4">${deliverables
+      .map(([ic, t, d]) => `<li class="card"><span class="card-icon">${icon(ic)}</span><h3>${t}</h3><p>${d}</p></li>`)
+      .join('')}</ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="process-h">
+  <div class="container split split-top">
+    <div class="prose">
+      <p class="eyebrow">Engagement process</p>
+      <h2 id="process-h">A phased, repeatable approach</h2>
+      <ol class="engage-steps">${phases.map(([t, d]) => `<li><strong>${t}</strong>: ${d}</li>`).join('')}</ol>
+    </div>
+    <aside class="notice notice-info">
+      <h2 class="notice-title">Before you contact us</h2>
       ${checkList([
-        'Testing with our in-house developed VAPT tool',
-        'Scope agreed with you and confirmed in writing before any testing',
-        'Clear reporting for both management and technical teams',
+        'We test only systems that you own or are authorised to have tested, with written authorisation and agreed Rules of Engagement, in line with applicable Zimbabwean law.',
+        '<strong>Please do not send passwords, credentials, IP address lists or details of vulnerabilities through this website.</strong> Once an engagement is agreed, we arrange a secure way to exchange that information.',
       ])}
     </aside>
   </div>
 </section>
-<section class="section section-tint">
-  <div class="container split split-top split-even">
-    <div class="prose">
-      <h2>What you receive</h2>
-      ${checkList([
-        'A written scope and rules of engagement',
-        'An executive summary for management',
-        'Technical findings, each rated by severity, with supporting evidence',
-        'Practical remediation guidance',
-        'A retest of fixed findings, where included in the engagement',
-      ])}
-    </div>
-    <div class="prose">
-      <h2>How an engagement works</h2>
-      <ol class="engage-steps">
-        <li>Tell us what you want tested and why, using the quote form or a call.</li>
-        <li>We agree the scope, testing window and rules of engagement in writing, with written authorisation from the system owner.</li>
-        <li>We carry out testing within the agreed window and scope.</li>
-        <li>We deliver the report and walk you through the findings.</li>
-        <li>Optionally, we retest once fixes are in place.</li>
-      </ol>
-    </div>
-  </div>
-</section>
-<section class="section">
-  <div class="container narrow">
-    <div class="notice notice-info">
-      <h2 class="notice-title">Authorised testing only</h2>
-      ${checkList([
-        'We test only systems that you own or are authorised to have tested, with written authorisation and an agreed scope, in line with applicable Zimbabwean law.',
-        'Findings and reports are treated as confidential and shared only with the people you nominate.',
-        '<strong>Please do not send passwords, credentials, IP address lists or details of vulnerabilities through this website.</strong> Once an engagement is agreed, we arrange a secure way to exchange that information.',
-      ])}
-    </div>
-  </div>
-</section>
+
 <section class="section section-tint" id="tenders" aria-labelledby="tenders-h">
   <div class="container split split-top">
     <div class="prose">
       <h2 id="tenders-h">Tenders &amp; contracts</h2>
       <p>We respond to VAPT tenders, RFQs and contract requirements from government departments, institutions and companies, including once-off assessments and recurring testing.</p>
-      ${checkList(['Send the tender or RFQ document and the submission deadline', 'Tell us the systems in scope at a high level (no credentials or sensitive details)', 'Tick “include company documents” on the form if your process requires them'])}
+      ${checkList(['Send the tender or RFQ document and the submission deadline', 'Describe the systems in scope at a high level (no credentials or sensitive details)', 'Tick “include company documents” on the form if your process requires them'])}
     </div>
     <aside class="info-card">
       <h2>${icon('file')} Submit a tender or RFQ</h2>
@@ -148,7 +239,7 @@ ${pageHero(
     </aside>
   </div>
 </section>
-${ctaBand(L, { title: 'Need a security assessment?', text: 'Tell us what you want tested. We will agree the scope with you and send a proposal.', primary: ['request-a-quote/?category=cybersecurity-vapt', 'Request a VAPT Quote'], secondary: ['technologies/', 'Axisax Technologies'] })}`,
+${ctaBand(L, { title: 'Need a security assessment?', text: 'Tell us what you want tested. We will agree the scope and Rules of Engagement with you and send a proposal.', primary: ['request-a-quote/?category=cybersecurity-vapt', 'Request a VAPT Quote'], secondary: ['technologies/', 'Axisax Technologies'] })}`,
 };
 
 const foods = {
