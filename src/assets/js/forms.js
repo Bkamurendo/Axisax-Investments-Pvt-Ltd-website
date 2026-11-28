@@ -331,7 +331,8 @@
         // (any 5xx, too-large 413, missing 404, or no response): the enquiry
         // was not sent, so use FormSubmit and it still arrives.
         var s = r.res.status;
-        var unavailable = s === 0 || s === 404 || s === 413 || s >= 500;
+        // 405: a host that only serves static files rejects the POST.
+        var unavailable = s === 0 || s === 404 || s === 405 || s === 413 || s >= 500;
         if (unavailable && fallback) return sendViaFormSubmit(form, fallback);
         if (!r.res.ok || r.data.ok !== true) throw new Error(r.data.message || 'HTTP ' + s);
         return r.data;

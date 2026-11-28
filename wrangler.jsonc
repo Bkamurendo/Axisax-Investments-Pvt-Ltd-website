@@ -1,14 +1,18 @@
 // Cloudflare hosting (Workers static assets). Cloudflare runs the build
 // command (npm run verify), then `npx wrangler deploy` uploads dist/.
-// The site is static: no Worker script is needed.
+// The site is static; cloudflare/worker.js only handles the paths in
+// run_worker_first (see the comments there).
 {
   "name": "axisax-investments-pvt-ltd-website",
   "compatibility_date": "2025-09-01",
+  "main": "cloudflare/worker.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     // Unknown addresses get the site's own 404 page.
     "not_found_handling": "404-page",
     // /about and /about/ both serve about/index.html, with one canonical form.
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*", "/google*"]
   }
 }

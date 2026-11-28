@@ -8,8 +8,8 @@
   "scripts": {
     "build": "node build.js",
     "check": "node build.js && node scripts/check.js",
-    "test": "node scripts/test-enquiry.mjs",
-    "verify": "node build.js && node scripts/check.js && node scripts/test-enquiry.mjs",
+    "test": "node scripts/test-enquiry.mjs && node scripts/test-worker.mjs",
+    "verify": "node build.js && node scripts/check.js && node scripts/test-enquiry.mjs && node scripts/test-worker.mjs",
     "serve": "node build.js && node scripts/serve.js",
     "package": "node build.js && node scripts/check.js && cd dist && rm -f ../axisax-website.zip && zip -qr ../axisax-website.zip . && echo 'Created axisax-website.zip'"
   }

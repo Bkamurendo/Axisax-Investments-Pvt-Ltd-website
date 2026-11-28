@@ -109,7 +109,7 @@ Spam protection: a hidden honeypot field, an origin check (only the Axisax site 
 
 A domain is only the address. The site also needs a host. Pick one of these:
 
-**Option A: Cloudflare (recommended, free).** The repository includes `wrangler.jsonc`, so Cloudflare's Workers setup works as-is: connect this repository, set the build command to `npm run verify`, keep the deploy command `npx wrangler deploy`, and set the production branch to `main` (under Advanced settings). Then attach `www.axisaxinvestments.co.zw` under the project's **Settings → Domains & Routes**. Branded enquiry emails need the Netlify function, so on Cloudflare the forms use FormSubmit until the handler is ported.
+**Option A: Cloudflare (recommended, free).** The repository includes `wrangler.jsonc`, so Cloudflare's Workers setup works as-is: connect this repository, set the build command to `npm run verify`, keep the deploy command `npx wrangler deploy`, and set the production branch to `main` (under Advanced settings). Then attach `www.axisaxinvestments.co.zw` under the project's **Settings → Domains & Routes**. Branded enquiry emails need the Netlify function, so on Cloudflare the forms use FormSubmit until the handler is ported. A small script, `cloudflare/worker.js`, runs only for `/api/*` (answers "not found" so the forms fall back to FormSubmit) and for the Google verification file (served at its exact address, which Cloudflare would otherwise redirect); everything else is served as static files.
 
 The older Cloudflare Pages flow also works: It builds on Cloudflare's servers, so it doesn't use GitHub Actions.
 1. Create a free Cloudflare account and go to *Workers & Pages → Create → Pages → Connect to Git*. Choose this repository.
