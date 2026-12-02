@@ -1,10 +1,13 @@
-// Tests for netlify/functions/enquiry.mjs with Resend mocked out.
+// Tests for cloudflare/enquiry.js with Resend mocked out.
 // Run: npm test    (set PREVIEW_DIR=some/folder to also save the rendered emails)
 
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import handler from '../netlify/functions/enquiry.mjs';
+import handleEnquiry from '../cloudflare/enquiry.js';
+
+const env = {};
+const handler = (req) => handleEnquiry(req, env);
 
 const sent = [];
 globalThis.fetch = async (url, opts) => {
@@ -62,7 +65,7 @@ async function test(name, fn) {
   console.log('✓', name);
 }
 
-delete process.env.RESEND_API_KEY;
+delete env.RESEND_API_KEY;
 await test('reports not_configured (503) without an API key', async () => {
   const res = await post(quoteForm());
   assert.equal(res.status, 503);
@@ -70,7 +73,7 @@ await test('reports not_configured (503) without an API key', async () => {
   assert.equal(sent.length, 0);
 });
 
-process.env.RESEND_API_KEY = 're_test';
+env.RESEND_API_KEY = 're_test';
 
 await test('sends notification (with attachment) and confirmation', async () => {
   const fd = quoteForm();

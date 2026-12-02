@@ -41,7 +41,7 @@ Upload the contents of `dist/` to any web host, or let the included GitHub Actio
 | Privacy Notice, Terms & Conditions | `/privacy-notice/`, `/terms-and-conditions/` |
 | Thank-you page, 404 page, `sitemap.xml`, `robots.txt` | |
 
-Old addresses (`/general-supplies-procurement/`, `/institutional-project-procurement/`) redirect to their replacements on Netlify.
+Old addresses (`/general-supplies-procurement/`, `/institutional-project-procurement/`) redirect to their replacements (via `_redirects`).
 
 Features: responsive layout and mobile menu, keyboard and screen-reader support, skip link, accessible form errors, SEO titles and descriptions, canonical URLs, Organization and FAQ structured data, and a print stylesheet. Category links pre-select the category on the quote form (e.g. `/request-a-quote/?category=cleaning-hygiene`), and the RFQ form supports up to 20 line items plus attachments. The quote form changes its questions to suit the category: product supply (items and delivery), services (business consultancy, software), projects (special projects, connectivity & ICT, construction) and contract or tender details (institutional supply and projects). The groups are set in `CATEGORY_GROUPS` in `src/pages/forms.js`. Business Consultancy asks follow-up questions for the service chosen (e.g. proposed names for a company registration), and Connectivity & ICT adds a short site survey; sections use `data-show-for` (category) and `data-show-when` (another answer). Security testing has its own scoping form at `/request-a-vapt-quote/`, formal tenders go to `/submit-a-tender/`, and Axisax Foods uses `/foods/register-interest/`; old `?category=cybersecurity-vapt` and `?category=foods` links redirect to them.
 
@@ -60,7 +60,7 @@ Run `npm run check` after editing.
 
 ## Search engines (SEO)
 
-Every page has a search-friendly title and description (checked by `npm run check`), a canonical link and, where it shows breadcrumbs, matching breadcrumb data. The home page describes the business (address, phone, area served) and service pages describe their services, so search engines can show richer results. The Netlify address redirects to the main domain, so only one copy is indexed.
+Every page has a search-friendly title and description (checked by `npm run check`), a canonical link and, where it shows breadcrumbs, matching breadcrumb data. The home page describes the business (address, phone, area served) and service pages describe their services, so search engines can show richer results.
 
 Settings are in `seo` in `src/data/site.js`:
 - Google Search Console is verified with the file `src/root/google6fc083dcbe7ce6f5.html`, served at the site root. Keep it, or verification is lost. Files in `src/root/` are copied to the site root unchanged.
@@ -75,12 +75,12 @@ Articles live in `src/pages/guides.js` at `/guides/…`. A guide with `published
 
 ## Forms and enquiry emails
 
-Enquiries are handled by the site's own function, `netlify/functions/enquiry.mjs` (served at `/api/enquiry`). It sends **branded Axisax emails** through [Resend](https://resend.com):
+Enquiries are handled by the site's own handler, `cloudflare/enquiry.js` (served at `/api/enquiry` by the Cloudflare Worker). It sends **branded Axisax emails** through [Resend](https://resend.com):
 
 - **To Axisax** (`MAIL_TO`, default bkamurendo.work1@gmail.com): a branded notification with a reference number, the customer's details, an items table, any attachments, and Reply and WhatsApp buttons. Replying goes straight to the customer.
 - **To the customer:** a short branded confirmation with the same reference number. It never repeats what they typed, so the form can't be used to send spam to other people.
 
-The email designs are in `netlify/lib/email-templates.mjs`. Run `npm test` to check the handler; set `PREVIEW_DIR=some/folder` to also save the rendered emails.
+The email designs are in `cloudflare/email-templates.js`. Run `npm test` to check the handler; set `PREVIEW_DIR=some/folder` to also save the rendered emails.
 
 **Fallback:** until `RESEND_API_KEY` is set, the handler reports "not configured" and the forms automatically use FormSubmit instead (already activated for www.axisaxinvestments.co.zw), so enquiries keep arriving. The site only says an enquiry was sent once a service confirms it (Blueprint §8). If sending fails, the visitor sees the reason and is offered pre-filled email and WhatsApp messages.
 
@@ -90,34 +90,32 @@ The email designs are in `netlify/lib/email-templates.mjs`. Run `npm test` to ch
 2. **Add the domain:** in Resend, go to **Domains → Add domain** and enter `axisaxinvestments.co.zw`.
 3. **Add the DNS records** Resend shows (usually an MX and a TXT record on `send`, and a DKIM TXT record on `resend._domainkey`). Add each one in the domain's **DNS Manager** at the registrar. Leave "Cloudflare proxy" unticked. Then click **Verify** in Resend; it can take a few minutes to a few hours.
 4. **Create an API key:** in Resend, go to **API Keys → Create API key**, with sending access.
-5. **Add it to Netlify:** in **Site configuration → Environment variables**, add `RESEND_API_KEY` with that key. Optional variables:
+5. **Add it to Cloudflare:** in **Workers & Pages → axisax-investments-pvt-ltd-website → Settings → Variables and Secrets**, add `RESEND_API_KEY` as a **Secret** with that key. Optional (plain text) variables:
    - `MAIL_TO`: where enquiries go (default bkamurendo.work1@gmail.com);
    - `MAIL_FROM`: the sender (default `Axisax Website <enquiries@axisaxinvestments.co.zw>`);
    - `SEND_CONFIRMATION=false`: turns off customer confirmations.
-6. **Redeploy:** go to **Deploys → Trigger deploy**, then send a test from each form, including one with an attachment.
+6. **Test:** the new values apply straight away. Send a test from each form, including one with an attachment.
 
 Spam protection: a hidden honeypot field, an origin check (only the Axisax site may post), and limits on file types and sizes (PDF, Word, Excel, CSV, JPG, PNG; 4 MB in total).
 
-## Deployment (no GitHub Actions needed)
+## Deployment (Cloudflare)
+
+**Live site:** https://www.axisaxinvestments.co.zw/, hosted on Cloudflare (Workers static assets). DNS is also on Cloudflare. Cloudflare rebuilds and republishes automatically whenever the production branch changes; it doesn't use GitHub Actions.
 
 **Branches and publishing**
-- `main` is the live site. Set Netlify's **production branch** to `main` under *Site configuration → Build & deploy → Branches and deploy contexts*.
-- Work happens on a separate branch (currently `claude/new-session-wktxl9`). With **branch deploys** turned on, Netlify publishes it to a preview address such as `https://claude-new-session-wktxl9--axisaxinvestments.netlify.app`, so changes can be checked before going live. Merging into `main` publishes them.
-- Netlify runs `npm run verify` (build, checks and tests) on every deploy. If anything fails, the previous version stays live.
+- `main` is the live site. Set it as the production branch under the Worker's **Settings → Build** (Branch control).
+- Other branches get preview builds at Cloudflare `workers.dev` preview addresses, so changes can be checked before going live. Merging into `main` publishes them.
+- Cloudflare runs `npm run verify` (build, checks and tests) before every deploy. If anything fails, the previous version stays live.
 
-**Live site:** https://www.axisaxinvestments.co.zw/ (Netlify, Option B below; DNS on Cloudflare, also reachable at https://axisaxinvestments.netlify.app/). Netlify rebuilds and republishes automatically whenever this repository's deployed branch changes.
+**Setting it up (one-off)**
+1. In Cloudflare, go to *Workers & Pages → Create → Import a repository* and choose this repository. The settings are read from `wrangler.jsonc`.
+2. Set the build command to `npm run verify` and keep the deploy command `npx wrangler deploy`.
+3. Under the Worker's **Settings → Domains & Routes**, add `www.axisaxinvestments.co.zw` (and `axisaxinvestments.co.zw`) as **Custom domains**. Cloudflare creates the DNS records itself; remove any old A/CNAME records for those names first (e.g. ones pointing to a previous host), or adding the domain fails.
+4. Add `RESEND_API_KEY` for branded emails (see Forms).
 
-A domain is only the address. The site also needs a host. Pick one of these:
+`cloudflare/worker.js` only runs for `/api/*` (the enquiry handler) and for the Google verification file (served at its exact address, which Cloudflare would otherwise redirect); everything else is served straight from the static files in `dist/`.
 
-**Option A: Cloudflare (recommended, free).** The repository includes `wrangler.jsonc`, so Cloudflare's Workers setup works as-is: connect this repository, set the build command to `npm run verify`, keep the deploy command `npx wrangler deploy`, and set the production branch to `main` (under Advanced settings). Then attach `www.axisaxinvestments.co.zw` under the project's **Settings → Domains & Routes**. Branded enquiry emails need the Netlify function, so on Cloudflare the forms use FormSubmit until the handler is ported. A small script, `cloudflare/worker.js`, runs only for `/api/*` (answers "not found" so the forms fall back to FormSubmit) and for the Google verification file (served at its exact address, which Cloudflare would otherwise redirect); everything else is served as static files.
-
-The older Cloudflare Pages flow also works: It builds on Cloudflare's servers, so it doesn't use GitHub Actions.
-1. Create a free Cloudflare account and go to *Workers & Pages → Create → Pages → Connect to Git*. Choose this repository.
-2. Set the build command to `npm run build` and the output directory to `dist`. Add the environment variable `SITE_URL` = `https://www.yourdomain.co.zw/`.
-3. Under *Custom domains*, add your domain and follow the DNS instructions.
-Every change merged to the production branch republishes the site automatically.
-
-**Option B: Netlify (free).** *Add new site → Import from GitHub*, choose this repository, and the settings are read from `netlify.toml`. Set `SITE_URL` under *Environment variables*, then add your domain under *Domain management*.
+**Other hosts.** The site is static, so it can also be hosted elsewhere (without branded emails; the forms then use FormSubmit):
 
 **Option C: Ordinary web hosting (cPanel / Apache)**, e.g. hosting bought together with a `.co.zw` domain:
 1. Set `url` in `src/data/site.js` to your domain, or run `SITE_URL=https://www.yourdomain.co.zw/ npm run package`.

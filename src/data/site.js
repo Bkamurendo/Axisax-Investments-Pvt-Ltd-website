@@ -9,8 +9,8 @@ export const site = {
   // Public URL where the site is hosted, ending in '/'. Used for canonical
   // links, the sitemap and the 404 page. Set it to the company domain once
   // registered, or override per build with the SITE_URL environment variable
-  // (e.g. in the Cloudflare Pages or Netlify settings).
-  url: withSlash(process.env.SITE_URL || 'https://www.axisaxinvestments.co.zw/'),
+  // (e.g. as a build variable in the Cloudflare settings).
+  url: withSlash((typeof process !== 'undefined' && process.env.SITE_URL) || 'https://www.axisaxinvestments.co.zw/'),
 
   company: {
     legalName: 'AXISAX INVESTMENTS (PRIVATE) LIMITED',
@@ -46,8 +46,8 @@ export const site = {
   // sent and offer email/WhatsApp instead. The site never claims an enquiry
   // was submitted unless the endpoint confirms success (Blueprint §8).
   forms: {
-    // Primary: the site's own handler (netlify/functions/enquiry.mjs), which
-    // sends branded emails via Resend. Until RESEND_API_KEY is set in Netlify
+    // Primary: the site's own handler (cloudflare/enquiry.js), which
+    // sends branded emails via Resend. Until RESEND_API_KEY is set in Cloudflare
     // it reports "not configured" and the forms fall back to FormSubmit below.
     primary: '/api/enquiry',
     quote: 'https://formsubmit.co/ajax/bkamurendo.work1@gmail.com',

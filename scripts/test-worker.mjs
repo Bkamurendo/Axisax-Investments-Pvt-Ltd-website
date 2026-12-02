@@ -22,7 +22,13 @@ assert.equal(r.status, 200);
 assert.equal(await r.text(), 'google-site-verification: google6fc083dcbe7ce6f5.html');
 assert.match(r.headers.get('content-type'), /text\/html/);
 
+// Enquiries reach the handler; without RESEND_API_KEY it answers 503 so the
+// forms fall back to FormSubmit.
 r = await call('/api/enquiry', 'POST');
+assert.equal(r.status, 503);
+assert.equal((await r.json()).code, 'not_configured');
+
+r = await call('/api/other', 'POST');
 assert.equal(r.status, 404);
 assert.equal((await r.json()).ok, false);
 

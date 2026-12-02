@@ -45,21 +45,12 @@ await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${
 // Tell GitHub Pages to serve files as-is.
 await writeFile(join(out, '.nojekyll'), '');
 const base = new URL(site.url).pathname;
-// Send the Netlify address to the real domain so search engines index only
-// one copy. Branch and deploy previews use other addresses and are unaffected.
-const NETLIFY_HOST = 'axisaxinvestments.netlify.app';
-const hostRedirect = new URL(site.url).host === NETLIFY_HOST ? '' : `https://${NETLIFY_HOST}/* ${new URL(site.url).origin}${base}:splat 301!\n`;
-// Netlify: send old page addresses (renamed in the revised blueprint) to their replacements.
-// Redirects, read by both Netlify and Cloudflare. Rules for the Netlify
-// address and query strings are Netlify-only syntax, so they are written
-// only on Netlify (which sets NETLIFY=true); elsewhere, assets/js/forms.js
-// redirects the old ?category= links in the browser.
-const netlifyOnly = process.env.NETLIFY === 'true'
-  ? `${hostRedirect}${base}request-a-quote/ category=cybersecurity-vapt ${base}request-a-vapt-quote/ 301!\n${base}request-a-quote/ category=foods ${base}foods/register-interest/ 301!\n`
-  : '';
+// Send old page addresses (renamed in the revised blueprint) to their
+// replacements. Old ?category= quote links are redirected in the browser by
+// assets/js/forms.js.
 await writeFile(
   join(out, '_redirects'),
-  `${netlifyOnly}${base}general-supplies-procurement/* ${base}products-supply/ 301\n${base}institutional-project-procurement/* ${base}institutional-contract-supply/ 301\n`,
+  `${base}general-supplies-procurement/* ${base}products-supply/ 301\n${base}institutional-project-procurement/* ${base}institutional-contract-supply/ 301\n`,
 );
 // Apache/cPanel hosting: serve the custom 404 page and force HTTPS.
 await writeFile(

@@ -3,8 +3,10 @@
 //   1. a notification to Axisax with the full enquiry and any attachments;
 //   2. a short confirmation to the customer with a reference number.
 //
-// Netlify environment variables:
-//   RESEND_API_KEY  (required)  API key from Resend.
+// Called from cloudflare/worker.js for POST /api/enquiry.
+//
+// Cloudflare variables and secrets (Worker → Settings → Variables and Secrets):
+//   RESEND_API_KEY  (required)  API key from Resend. Add it as a Secret.
 //   MAIL_TO         (optional)  Where enquiries go. Default: the site contact email.
 //   MAIL_FROM       (optional)  Sender. Default: Axisax Website <enquiries@axisaxinvestments.co.zw>.
 //                               The domain must be verified in Resend.
@@ -13,10 +15,10 @@
 // Until RESEND_API_KEY is set, this returns 503 "not_configured" and the
 // website falls back to FormSubmit, so the forms keep working.
 
-import { site } from '../../src/data/site.js';
-import { notificationEmail, confirmationEmail } from '../lib/email-templates.mjs';
+import { site } from '../src/data/site.js';
+import { notificationEmail, confirmationEmail } from './email-templates.js';
 
-// Netlify caps function requests at about 6 MB, so keep a safe margin.
+// Keep emails small: attachments grow by a third when encoded for Resend.
 const MAX_TOTAL_BYTES = 4 * 1024 * 1024;
 const MAX_FILES = 10;
 const ALLOWED_EXT = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'csv', 'jpg', 'jpeg', 'png'];
@@ -31,8 +33,9 @@ const FORM_TYPES = {
 const ALLOWED_ORIGINS = [
   'https://www.axisaxinvestments.co.zw',
   'https://axisaxinvestments.co.zw',
-  'https://axisaxinvestments.netlify.app',
 ];
+// Cloudflare's own addresses for this Worker (workers.dev and preview versions).
+const WORKERS_DEV = /^https:\/\/([a-z0-9-]+-)?axisax-investments-pvt-ltd-website\.[a-z0-9-]+\.workers\.dev$/;
 
 const reply = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
@@ -40,7 +43,7 @@ function originAllowed(req) {
   // Browsers always send Origin on fetch POSTs, so a missing one means a script.
   const origin = req.headers.get('origin');
   if (!origin) return false;
-  return ALLOWED_ORIGINS.includes(origin) || /^https:\/\/[a-z0-9-]+--axisaxinvestments\.netlify\.app$/.test(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin);
+  return ALLOWED_ORIGINS.includes(origin) || WORKERS_DEV.test(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin);
 }
 
 function reference() {
@@ -53,6 +56,13 @@ function reference() {
 const validEmail = (e) => /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(e) && e.length <= 200;
 const oneLine = (s, max) => clean(s, max).replace(/[\r\n]+/g, ' ');
 const clean = (s, max = 2000) => String(s ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, max);
+
+function toBase64(buf) {
+  const bytes = new Uint8Array(buf);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
 
 async function sendEmail(apiKey, payload) {
   const res = await fetch('https://api.resend.com/emails', {
@@ -67,10 +77,10 @@ async function sendEmail(apiKey, payload) {
   return res.json().catch(() => ({}));
 }
 
-export default async (req) => {
+export default async function handleEnquiry(req, env = {}) {
   if (req.method !== 'POST') return reply(405, { ok: false, code: 'method_not_allowed', message: 'Use POST.' });
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = env.RESEND_API_KEY;
   if (!apiKey) return reply(503, { ok: false, code: 'not_configured', message: 'Email sending is not configured yet.' });
   if (!originAllowed(req)) return reply(403, { ok: false, code: 'forbidden', message: 'This form can only be sent from the Axisax website.' });
 
@@ -114,12 +124,12 @@ export default async (req) => {
     if (!ALLOWED_EXT.includes(ext)) return reply(400, { ok: false, code: 'invalid', message: `${f.name} is not an accepted file type.` });
     total += f.size;
     if (total > MAX_TOTAL_BYTES) return reply(400, { ok: false, code: 'invalid', message: 'Attachments must be 4 MB or less in total.' });
-    attachments.push({ filename: clean(f.name, 150), content: Buffer.from(await f.arrayBuffer()).toString('base64') });
+    attachments.push({ filename: clean(f.name, 150), content: toBase64(await f.arrayBuffer()) });
   }
 
   const ref = reference();
-  const mailTo = process.env.MAIL_TO || site.contact.email;
-  const mailFrom = process.env.MAIL_FROM || 'Axisax Website <enquiries@axisaxinvestments.co.zw>';
+  const mailTo = env.MAIL_TO || site.contact.email;
+  const mailFrom = env.MAIL_FROM || 'Axisax Website <enquiries@axisaxinvestments.co.zw>';
   const ctx = { kind: formType.kind, title: formType.title, ref, name, email, fields, attachmentNames: attachments.map((a) => a.filename), site };
 
   const note = notificationEmail(ctx);
@@ -139,7 +149,7 @@ export default async (req) => {
   }
 
   // The enquiry is delivered; a failed confirmation must not turn this into an error.
-  if (process.env.SEND_CONFIRMATION !== 'false') {
+  if (env.SEND_CONFIRMATION !== 'false') {
     const conf = confirmationEmail(ctx);
     try {
       await sendEmail(apiKey, { from: mailFrom, to: [email], reply_to: mailTo, subject: conf.subject, html: conf.html, text: conf.text });
@@ -149,6 +159,4 @@ export default async (req) => {
   }
 
   return reply(200, { ok: true, reference: ref });
-};
-
-export const config = { path: '/api/enquiry' };
+}
