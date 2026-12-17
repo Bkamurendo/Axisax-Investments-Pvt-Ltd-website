@@ -1,10 +1,13 @@
-// Tests for netlify/functions/enquiry.mjs with Resend mocked out.
+// Tests for the enquiry handler (server/enquiry.mjs) with Resend mocked out.
 // Run: npm test    (set PREVIEW_DIR=some/folder to also save the rendered emails)
 
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import handler from '../netlify/functions/enquiry.mjs';
+import { handleEnquiry } from '../server/enquiry.mjs';
+import netlifyHandler from '../netlify/functions/enquiry.mjs';
+
+const settings = {};
 
 const sent = [];
 globalThis.fetch = async (url, opts) => {
@@ -52,7 +55,7 @@ function quoteForm(overrides = {}) {
 }
 
 const post = (fd, origin = ORIGIN) =>
-  handler(new Request('https://www.axisaxinvestments.co.zw/api/enquiry', { method: 'POST', body: fd, headers: origin ? { origin } : {} }));
+  handleEnquiry(new Request('https://www.axisaxinvestments.co.zw/api/enquiry', { method: 'POST', body: fd, headers: origin ? { origin } : {} }), settings);
 
 let passed = 0;
 async function test(name, fn) {
@@ -62,7 +65,6 @@ async function test(name, fn) {
   console.log('✓', name);
 }
 
-delete process.env.RESEND_API_KEY;
 await test('reports not_configured (503) without an API key', async () => {
   const res = await post(quoteForm());
   assert.equal(res.status, 503);
@@ -70,7 +72,16 @@ await test('reports not_configured (503) without an API key', async () => {
   assert.equal(sent.length, 0);
 });
 
-process.env.RESEND_API_KEY = 're_test';
+settings.RESEND_API_KEY = 're_test';
+
+await test('the Netlify function reads its settings from the environment', async () => {
+  delete process.env.RESEND_API_KEY;
+  const req = () => new Request('https://www.axisaxinvestments.co.zw/api/enquiry', { method: 'POST', body: quoteForm(), headers: { origin: ORIGIN } });
+  assert.equal((await netlifyHandler(req())).status, 503);
+  process.env.RESEND_API_KEY = 're_test';
+  assert.equal((await netlifyHandler(req())).status, 200);
+  delete process.env.RESEND_API_KEY;
+});
 
 await test('sends notification (with attachment) and confirmation', async () => {
   const fd = quoteForm();
@@ -133,6 +144,24 @@ await test('rejects disallowed file types and oversize attachments', async () =>
   big.append('attachments', new File([new Uint8Array(4 * 1024 * 1024 + 1)], 'big.pdf'));
   assert.equal((await post(big)).status, 400);
   assert.equal(sent.length, 0);
+});
+
+await test('honours MAIL_TO and SEND_CONFIRMATION settings', async () => {
+  settings.MAIL_TO = 'sales@example.com';
+  settings.SEND_CONFIRMATION = 'false';
+  assert.equal((await post(quoteForm())).status, 200);
+  assert.equal(sent.length, 1);
+  assert.deepEqual(sent[0].to, ['sales@example.com']);
+  delete settings.MAIL_TO;
+  delete settings.SEND_CONFIRMATION;
+});
+
+await test('encodes larger attachments correctly', async () => {
+  const bytes = new Uint8Array(200 * 1024).map((_, i) => (i * 31) % 256);
+  const fd = quoteForm();
+  fd.append('attachments', new File([bytes], 'scan.png'));
+  assert.equal((await post(fd)).status, 200);
+  assert.equal(sent[0].attachments[0].content, Buffer.from(bytes).toString('base64'));
 });
 
 await test('rejects submissions from other websites or with no origin', async () => {

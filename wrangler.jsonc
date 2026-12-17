@@ -1,11 +1,16 @@
 // Cloudflare hosting (Workers static assets). Cloudflare runs the build
 // command (npm run verify), then `npx wrangler deploy` uploads dist/.
-// The site is static; cloudflare/worker.js only handles the paths in
-// run_worker_first (see the comments there).
+// The site is static; cloudflare/worker.js handles the root-to-www redirect,
+// the enquiry handler (/api/enquiry) and the Google verification file.
 {
   "name": "axisax-investments-pvt-ltd-website",
   "compatibility_date": "2025-09-01",
+  // src/data/site.js reads process.env.SITE_URL.
+  "compatibility_flags": ["nodejs_compat"],
   "main": "cloudflare/worker.js",
+  // Keep variables set in the dashboard (e.g. MAIL_TO) when deploying.
+  // RESEND_API_KEY belongs under Settings → Variables and Secrets as a Secret.
+  "keep_vars": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -13,6 +18,8 @@
     "not_found_handling": "404-page",
     // /about and /about/ both serve about/index.html, with one canonical form.
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/api/*", "/google*"]
+    // Pages go through the worker (for the root-to-www redirect); stylesheets,
+    // scripts and images are served directly.
+    "run_worker_first": ["/*", "!/assets/*"]
   }
 }

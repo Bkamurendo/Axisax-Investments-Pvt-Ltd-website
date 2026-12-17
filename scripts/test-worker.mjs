@@ -15,16 +15,30 @@ const env = {
     },
   },
 };
-const call = (path, method = 'GET') => worker.fetch(new Request('https://example.workers.dev' + path, { method }), env);
+const call = (path, method = 'GET', host = 'example.workers.dev', init = {}) => worker.fetch(new Request(`https://${host}${path}`, { method, ...init }), env);
+
+// The address without www redirects to the www address, keeping path and query.
+let r0 = await call('/about/?x=1', 'GET', 'axisaxinvestments.co.zw');
+assert.equal(r0.status, 301);
+assert.equal(r0.headers.get('location'), 'https://www.axisaxinvestments.co.zw/about/?x=1');
+r0 = await call('/api/enquiry', 'POST', 'axisaxinvestments.co.zw', { body: 'x' });
+assert.equal(r0.status, 308);
+r0 = await call('/about/', 'GET', 'www.axisaxinvestments.co.zw');
+assert.equal(r0.status, 200);
 
 let r = await call('/google6fc083dcbe7ce6f5.html');
 assert.equal(r.status, 200);
 assert.equal(await r.text(), 'google-site-verification: google6fc083dcbe7ce6f5.html');
 assert.match(r.headers.get('content-type'), /text\/html/);
 
-r = await call('/api/enquiry', 'POST');
+// Enquiry handler: without RESEND_API_KEY it reports not_configured (503), so
+// the forms fall back to FormSubmit.
+r = await call('/api/enquiry', 'POST', 'www.axisaxinvestments.co.zw', { body: new FormData(), headers: { origin: 'https://www.axisaxinvestments.co.zw' } });
+assert.equal(r.status, 503);
+assert.equal((await r.json()).code, 'not_configured');
+
+r = await call('/api/other', 'POST');
 assert.equal(r.status, 404);
-assert.equal((await r.json()).ok, false);
 
 r = await call('/about/');
 assert.equal(r.status, 200);
