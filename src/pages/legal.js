@@ -3,7 +3,7 @@ import { esc, pageHero } from '../lib/layout.js';
 
 // Review both documents with the company (and an adviser where appropriate)
 // before launch, and update LAST_UPDATED whenever the wording changes.
-const LAST_UPDATED = '12 October 2026';
+const LAST_UPDATED = '17 December 2026';
 
 const c = site.company;
 const k = site.contact;
@@ -26,6 +26,7 @@ ${pageHero({ title: 'Privacy Notice', lead: `Last updated: ${LAST_UPDATED}`, cru
       <li><strong>Supplier details:</strong> company and contact details, product and commercial information, and documents you choose to upload.</li>
       <li><strong>Attachments:</strong> files you upload, such as BOQs, specifications, photos, catalogues or certificates.</li>
       <li><strong>Technical information:</strong> our hosting and form providers may record basic technical data such as IP address, browser type and the time of a request, for security and to prevent spam.</li>
+      <li><strong>Usage statistics:</strong> when you click a WhatsApp, call, email or quotation button, or send a form, we count which button was used, on which page, and the country the visit came from. This uses no cookies and does not identify you.</li>
     </ul>
     <p>Please do not include sensitive personal information (such as health information, identity numbers or banking details) in website forms unless we specifically ask for it.</p>
 

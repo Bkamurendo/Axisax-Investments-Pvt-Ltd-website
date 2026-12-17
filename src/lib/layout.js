@@ -291,7 +291,7 @@ ${path === '' ? homeJsonLd() : ''}
 ${indexable ? breadcrumbJsonLd(html, canonical) : ''}
 ${indexable && service ? serviceJsonLd(service, description, canonical) : ''}
 </head>
-<body>
+<body data-events="${basePath}api/event">
 ${header(L, path)}
 <main id="main" tabindex="-1">
 ${html}

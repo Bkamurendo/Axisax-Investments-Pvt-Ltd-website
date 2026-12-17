@@ -14,6 +14,8 @@
   // Pull requests and other non-main branches are built as Previews
   // (`npx wrangler preview`), which needs this block; it can stay empty.
   "previews": {},
+  // Workers Logs: keeps the usage events from /api/event (README → Traffic).
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

@@ -365,6 +365,7 @@
         syncItems(form);
         applyConditions(form);
         var ref = result && result.reference ? ' Your reference is ' + result.reference + '.' : '';
+        if (window.axisaxTrack) window.axisaxTrack('form_sent', { f: form.getAttribute('data-form-name') });
         showStatus(form, 'success', 'Thank you – your enquiry has been sent', 'We have received your details and will contact you using the information you provided.' + ref, false);
       })
       .catch(function (err) {

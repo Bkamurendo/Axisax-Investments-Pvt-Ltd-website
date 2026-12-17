@@ -79,6 +79,14 @@ The site uses free stock photos from [Unsplash](https://unsplash.com/license) (f
 
 **To use your own photo:** crop it to landscape 3:2, save it as WebP at 800 and 480 pixels wide (and 1600 for the home banner and the sourcing banner) with the same file names, e.g. `cleaning-hygiene-800.webp` and `cleaning-hygiene-480.webp`, and update its description in `src/data/photos.js`. `node scripts/fetch-photos.mjs` downloads any stock photo that is missing and never overwrites existing files.
 
+## Traffic
+
+- **Visitors and pages:** Cloudflare dashboard → **Analytics & Logs → Web Analytics** (no cookies).
+- **Searches that find the site:** [Google Search Console](https://search.google.com/search-console). Submit `https://www.axisaxinvestments.co.zw/sitemap.xml` under **Sitemaps** once.
+- **Enquiry clicks:** the site counts clicks on WhatsApp, Call, Email and quotation links, and sent forms (`assets/js/main.js` → `/api/event` in `cloudflare/worker.js`). It records only the action, the page, the form name and the visitor's country: no cookies, nothing that identifies anyone. To see them: **Workers & Pages → axisax-investments-pvt-ltd-website → Observability** (Logs), filter on `event` = `axisax_click`, then count grouped by `action` (or by `page` to see which pages bring enquiries). Workers Logs keep events for 3 days on the free plan (7 on paid), so note the weekly totals.
+
+Actions: `whatsapp`, `call`, `email`, `quote_link` (a link to a quotation, VAPT or tender form), `form_sent` (`form` says which form; `FormSubmit` means a form with attachments).
+
 ## Forms and enquiry emails
 
 Enquiries are handled by the site's own enquiry handler, `server/enquiry.mjs`, served at `/api/enquiry` on both hosts: by `cloudflare/worker.js` on Cloudflare and by `netlify/functions/enquiry.mjs` on Netlify. It sends **branded Axisax emails** through [Resend](https://resend.com):
