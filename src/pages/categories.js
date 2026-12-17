@@ -14,6 +14,7 @@ ${pageHero(
     title: 'Product Categories',
     lead: 'Browse the products we supply. Availability, lead time and price for each item are confirmed on your quotation.',
     crumbs: [['products-supply/', 'Product Supply'], ['product-categories/', 'Product Categories']],
+    image: 'institutional-contract-supply',
   },
   L,
 )}
@@ -45,6 +46,7 @@ ${pageHero(
     title: c.name,
     lead: esc(c.intro),
     crumbs: [['product-categories/', 'Product Categories'], [`product-categories/${c.slug}/`, c.name]],
+    image: c.slug,
     actions: `<a class="btn btn-primary btn-lg" href="${L(`request-a-quote/?category=${c.slug}`)}">Request a Quote</a>`,
   },
   L,

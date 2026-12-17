@@ -1,4 +1,5 @@
 import { site } from '../data/site.js';
+import { photos, photo } from '../data/photos.js';
 import { publishedCategories, featuredCategories } from '../data/categories.js';
 import { icon } from './icons.js';
 import { publishedGuides } from '../pages/guides.js';
@@ -306,21 +307,25 @@ ${scripts.map((s) => `<script src="${L(s)}" defer></script>`).join('\n')}
 
 // ---------- Shared content blocks ----------
 
-export function pageHero({ eyebrow, title, lead, crumbs = [], actions = '' }, L) {
+// `image`: a key from src/data/photos.js, shown beside the text on wide screens.
+export function pageHero({ eyebrow, title, lead, crumbs = [], actions = '', image = '' }, L) {
   const trail = crumbs.length
     ? `<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
         <li><a href="${L()}">Home</a></li>
         ${crumbs.map(([href, text], i) => (i === crumbs.length - 1 ? `<li><span aria-current="page">${esc(text)}</span></li>` : `<li><a href="${L(href)}">${esc(text)}</a></li>`)).join('')}
       </ol></nav>`
     : '';
-  return `
-<section class="page-hero">
-  <div class="container">
-    ${trail}
+  const text = `
     ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}
     <h1>${esc(title)}</h1>
     ${lead ? `<p class="lead">${lead}</p>` : ''}
-    ${actions ? `<div class="hero-actions">${actions}</div>` : ''}
+    ${actions ? `<div class="hero-actions">${actions}</div>` : ''}`;
+  const media = image ? photo(L, image, { sizes: '(min-width: 900px) 460px, 100vw', cls: 'page-hero-img', eager: true }) : '';
+  return `
+<section class="page-hero${media ? ' page-hero-media' : ''}">
+  <div class="container">
+    ${trail}
+    ${media ? `<div class="page-hero-split"><div>${text}</div>${media}</div>` : text}
   </div>
 </section>`;
 }
@@ -362,8 +367,8 @@ export function processSteps() {
 export function categoryCards(L, cats, extraClass = '') {
   return `<ul class="card-grid card-grid-3${extraClass ? ' ' + extraClass : ''}">${cats
     .map(
-      (c) => `<li class="card card-link">
-        <span class="card-icon">${icon(c.icon)}</span>
+      (c) => `<li class="card card-link${photos[c.slug] ? ' card-photo' : ''}">
+        ${photos[c.slug] ? `<div class="card-media">${photo(L, c.slug)}<span class="card-icon">${icon(c.icon)}</span></div>` : `<span class="card-icon">${icon(c.icon)}</span>`}
         <h3><a href="${L(`product-categories/${c.slug}/`)}">${esc(c.name)}</a></h3>
         <p>${esc(c.short)}</p>
         <span class="card-more" aria-hidden="true">View category ${icon('arrow')}</span>

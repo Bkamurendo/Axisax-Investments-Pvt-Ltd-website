@@ -73,6 +73,12 @@ Settings are in `seo` in `src/data/site.js`:
 
 Articles live in `src/pages/guides.js` at `/guides/…`. A guide with `published: false` is a draft: it can be read on a preview, but it is hidden from search engines, the sitemap, the guides list and the footer, and it shows a "facts to confirm" box. To publish one, check each item in its `confirm` list, edit the text if needed, update `reviewed` to today's date and set `published: true`. The guides page and footer link appear once at least one guide is published.
 
+## Photos
+
+The site uses free stock photos from [Unsplash](https://unsplash.com/license) (free for commercial use, no credit required) until Axisax's own photos are ready. Every photo, with its description for screen readers, is listed in `src/data/photos.js`; the files are in `src/assets/img/photos/`.
+
+**To use your own photo:** crop it to landscape 3:2, save it as WebP at 800 and 480 pixels wide (and 1600 for the home banner and the sourcing banner) with the same file names, e.g. `cleaning-hygiene-800.webp` and `cleaning-hygiene-480.webp`, and update its description in `src/data/photos.js`. `node scripts/fetch-photos.mjs` downloads any stock photo that is missing and never overwrites existing files.
+
 ## Forms and enquiry emails
 
 Enquiries are handled by the site's own enquiry handler, `server/enquiry.mjs`, served at `/api/enquiry` on both hosts: by `cloudflare/worker.js` on Cloudflare and by `netlify/functions/enquiry.mjs` on Netlify. It sends **branded Axisax emails** through [Resend](https://resend.com):

@@ -594,3 +594,81 @@ details.m-collapse > summary::-webkit-details-marker { display: none; }
 }
 
 @media print { .quick-bar { display: none !important; } body { padding-bottom: 0; } }
+
+/* ---------- Photos ---------- */
+/* Cards with a photo across the top; the category icon sits on the photo. */
+.card-photo { padding-top: 0; overflow: hidden; }
+.card-media { position: relative; margin: 0 -24px 6px; aspect-ratio: 3 / 2; background: var(--tint-2); }
+.card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.card-link:hover .card-media img, .card-link:focus-within .card-media img { transform: scale(1.04); }
+.card-media .card-icon { position: absolute; left: 16px; bottom: -20px; background: var(--white); box-shadow: var(--shadow); }
+.card-photo h3 { margin-top: 28px; }
+.card-service.card-photo .card-media .card-icon { background: var(--navy); color: var(--white); }
+@media (max-width: 619px) {
+  .card-grid-compact .card-photo { padding-top: 0; }
+  .card-grid-compact .card-media { margin: 0 -16px 4px; }
+  .card-grid-compact .card-media .card-icon { left: 10px; bottom: -16px; }
+  .card-grid-compact .card-photo h3 { margin-top: 22px; }
+}
+
+/* Page banners with a photo beside the text. */
+.page-hero-split { display: grid; gap: 28px; align-items: center; }
+.page-hero-img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+@media (max-width: 899px) { .page-hero-img { max-height: 240px; } }
+@media (min-width: 900px) { .page-hero-split { grid-template-columns: 1.3fr 1fr; gap: 48px; } }
+
+/* Home: photo behind the headline, darkened so the text stays readable. */
+.hero-photo { position: relative; isolation: isolate; overflow: hidden; }
+.hero-photo .hero-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.hero-photo::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(100deg, rgba(21, 29, 49, .96) 0%, rgba(21, 29, 49, .88) 45%, rgba(31, 42, 68, .72) 100%);
+}
+
+/* A photo paired with text in a two-column section. */
+.media-split { display: grid; gap: 32px; align-items: center; }
+.media-split .media { position: relative; }
+.media-split .media img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); display: block; }
+.media-split .media .media-inset { position: absolute; width: 46%; right: -12px; bottom: -24px; border: 5px solid var(--white); }
+@media (min-width: 900px) {
+  .media-split { grid-template-columns: 1fr 1fr; gap: 64px; }
+  .media-split-reverse .media { order: 2; }
+}
+@media (max-width: 899px) { .media-split .media .media-inset { display: none; } }
+.media-split .prose > :last-child { margin-bottom: 0; }
+
+/* Short feature points (Why choose Axisax). */
+.feature-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+@media (min-width: 620px) { .feature-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .feature-grid { grid-template-columns: repeat(4, 1fr); } }
+.feature { padding: 22px; border-radius: var(--radius); background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--gold); }
+.feature .icon { width: 30px; height: 30px; color: var(--emerald-dark); }
+.feature h3 { font-size: 1.1rem; margin: 12px 0 6px; }
+.feature p { color: var(--muted); margin: 0; }
+
+/* Who we serve: simple labelled tiles. */
+.sector-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.sector-list li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm); font-weight: 600; color: var(--navy); }
+.sector-list .icon { width: 24px; height: 24px; color: var(--emerald-dark); flex: none; }
+
+/* Full-width photo band with a short statement. */
+.photo-band { position: relative; isolation: isolate; overflow: hidden; color: var(--white); padding: 72px 0; }
+.photo-band img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.photo-band img { object-position: center 50%; }
+.photo-band::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(21, 29, 49, .94) 0%, rgba(21, 29, 49, .8) 50%, rgba(21, 29, 49, .35) 100%); }
+@media (max-width: 899px) { .photo-band::before { background: rgba(21, 29, 49, .82); } }
+.photo-band h2 { color: var(--white); }
+.photo-band p { color: #dbe4f0; max-width: 46em; }
+.photo-band { --focus: var(--gold); }
+
+/* Mission / vision pair. */
+.statement-grid { display: grid; gap: 18px; }
+@media (min-width: 800px) { .statement-grid { grid-template-columns: 1fr 1fr; } }
+.statement { padding: 28px; border-radius: var(--radius); background: var(--navy); color: #dbe4f0; }
+.statement h3 { color: var(--gold); font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 10px; }
+.statement p { margin: 0; font-size: 1.15rem; line-height: 1.55; color: var(--white); }
+
+/* An eyebrow label sits directly above its heading. */
+.prose .eyebrow + h2 { margin-top: 0; }
+/* Five items: one row on wide screens. */
+@media (min-width: 1000px) { .feature-grid-5 { grid-template-columns: repeat(5, 1fr); } }
