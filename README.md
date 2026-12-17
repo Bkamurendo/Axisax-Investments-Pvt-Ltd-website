@@ -111,7 +111,7 @@ Spam protection: a hidden honeypot field, an origin check (only the Axisax site 
 - Work happens on a separate branch (currently `claude/new-session-wktxl9`). With **branch deploys** turned on, Netlify publishes it to a preview address such as `https://claude-new-session-wktxl9--axisaxinvestments.netlify.app`, so changes can be checked before going live. Merging into `main` publishes them.
 - Netlify runs `npm run verify` (build, checks and tests) on every deploy. If anything fails, the previous version stays live.
 
-**Live site:** https://www.axisaxinvestments.co.zw/ (Cloudflare Workers, Option A below; DNS also on Cloudflare). `www.axisaxinvestments.co.zw` and `axisaxinvestments.co.zw` are attached to the Worker under **Settings → Domains & Routes**, and the address without www redirects to www. Cloudflare rebuilds and republishes automatically whenever `main` changes. The earlier Netlify copy is still reachable at https://axisaxinvestments.netlify.app/, which redirects to the live domain.
+**Live site:** https://www.axisaxinvestments.co.zw/ (Cloudflare Workers, Option A below; DNS also on Cloudflare). `www.axisaxinvestments.co.zw` and `axisaxinvestments.co.zw` are attached to the Worker under **Settings → Domains & Routes**, and the address without www redirects to www. Cloudflare rebuilds and republishes automatically whenever `main` changes: `main` is the production branch under the Worker's **Settings → Build → Branch control**, and other branches and pull requests are built as previews only. The earlier Netlify copy is still reachable at https://axisaxinvestments.netlify.app/, which redirects to the live domain.
 
 A domain is only the address. The site also needs a host. Pick one of these:
 
