@@ -45,4 +45,23 @@ assert.equal(r.status, 200);
 
 r = await call('/google0000.html'); // unknown verification file falls through
 assert.equal(r.status, 307);
+// Usage events: valid ones are logged (action, page, form, country only).
+const logged = [];
+const realLog = console.log;
+console.log = (x) => logged.push(x);
+const ev = (body) => call('/api/event', 'POST', 'www.axisaxinvestments.co.zw', { body: typeof body === 'string' ? body : JSON.stringify(body) });
+r = await ev({ a: 'whatsapp', p: '/product-categories/cleaning-hygiene/', name: 'Eve', email: 'x@example.com' });
+assert.equal(r.status, 204);
+r = await ev({ a: 'form_sent', p: '/request-a-quote/', f: 'Request a Quote' });
+r = await ev({ a: 'hack', p: '/' });               // unknown action: ignored
+r = await ev({ a: 'call', p: 'https://evil.example/' }); // not a site path: ignored
+r = await ev('not json');
+assert.equal(r.status, 204);
+r = await call('/api/event', 'GET', 'www.axisaxinvestments.co.zw');
+assert.equal(r.status, 405);
+console.log = realLog;
+assert.equal(logged.length, 2);
+assert.deepEqual(logged[0], { event: 'axisax_click', action: 'whatsapp', page: '/product-categories/cleaning-hygiene/', country: '' });
+assert.deepEqual(logged[1], { event: 'axisax_click', action: 'form_sent', page: '/request-a-quote/', country: '', form: 'Request a Quote' });
+
 console.log('worker logic: all assertions passed');
