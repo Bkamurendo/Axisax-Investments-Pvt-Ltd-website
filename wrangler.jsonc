@@ -11,6 +11,9 @@
   // Keep variables set in the dashboard (e.g. MAIL_TO) when deploying.
   // RESEND_API_KEY belongs under Settings → Variables and Secrets as a Secret.
   "keep_vars": true,
+  // Pull requests and other non-main branches are built as Previews
+  // (`npx wrangler preview`), which needs this block; it can stay empty.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
