@@ -73,14 +73,20 @@ Settings are in `seo` in `src/data/site.js`:
 
 Articles live in `src/pages/guides.js` at `/guides/…`. A guide with `published: false` is a draft: it can be read on a preview, but it is hidden from search engines, the sitemap, the guides list and the footer, and it shows a "facts to confirm" box. To publish one, check each item in its `confirm` list, edit the text if needed, update `reviewed` to today's date and set `published: true`. The guides page and footer link appear once at least one guide is published.
 
+## Photos
+
+The site uses free stock photos from [Unsplash](https://unsplash.com/license) (free for commercial use, no credit required) until Axisax's own photos are ready. Every photo, with its description for screen readers, is listed in `src/data/photos.js`; the files are in `src/assets/img/photos/`.
+
+**To use your own photo:** crop it to landscape 3:2, save it as WebP at 800 and 480 pixels wide (and 1600 for the home banner and the sourcing banner) with the same file names, e.g. `cleaning-hygiene-800.webp` and `cleaning-hygiene-480.webp`, and update its description in `src/data/photos.js`. `node scripts/fetch-photos.mjs` downloads any stock photo that is missing and never overwrites existing files.
+
 ## Forms and enquiry emails
 
-Enquiries are handled by the site's own function, `netlify/functions/enquiry.mjs` (served at `/api/enquiry`). It sends **branded Axisax emails** through [Resend](https://resend.com):
+Enquiries are handled by the site's own enquiry handler, `server/enquiry.mjs`, served at `/api/enquiry` on both hosts: by `cloudflare/worker.js` on Cloudflare and by `netlify/functions/enquiry.mjs` on Netlify. It sends **branded Axisax emails** through [Resend](https://resend.com):
 
 - **To Axisax** (`MAIL_TO`, default bkamurendo.work1@gmail.com): a branded notification with a reference number, the customer's details, an items table, any attachments, and Reply and WhatsApp buttons. Replying goes straight to the customer.
 - **To the customer:** a short branded confirmation with the same reference number. It never repeats what they typed, so the form can't be used to send spam to other people.
 
-The email designs are in `netlify/lib/email-templates.mjs`. Run `npm test` to check the handler; set `PREVIEW_DIR=some/folder` to also save the rendered emails.
+The email designs are in `server/email-templates.mjs`. Run `npm test` to check the handler; set `PREVIEW_DIR=some/folder` to also save the rendered emails.
 
 **Fallback:** until `RESEND_API_KEY` is set, the handler reports "not configured" and the forms automatically use FormSubmit instead (already activated for www.axisaxinvestments.co.zw), so enquiries keep arriving. The site only says an enquiry was sent once a service confirms it (Blueprint §8). If sending fails, the visitor sees the reason and is offered pre-filled email and WhatsApp messages.
 
@@ -88,13 +94,13 @@ The email designs are in `netlify/lib/email-templates.mjs`. Run `npm test` to ch
 
 1. **Create a free Resend account** at resend.com.
 2. **Add the domain:** in Resend, go to **Domains → Add domain** and enter `axisaxinvestments.co.zw`.
-3. **Add the DNS records** Resend shows (usually an MX and a TXT record on `send`, and a DKIM TXT record on `resend._domainkey`). Add each one in the domain's **DNS Manager** at the registrar. Leave "Cloudflare proxy" unticked. Then click **Verify** in Resend; it can take a few minutes to a few hours.
+3. **Add the DNS records** Resend shows (usually an MX and a TXT record on `send`, and a DKIM TXT record on `resend._domainkey`). The domain's DNS is on Cloudflare, so Resend can usually add them for you (**Auto configure**); otherwise add each one in Cloudflare under **DNS → Records**, with the proxy off (DNS only). Then click **Verify** in Resend; it can take a few minutes to a few hours.
 4. **Create an API key:** in Resend, go to **API Keys → Create API key**, with sending access.
-5. **Add it to Netlify:** in **Site configuration → Environment variables**, add `RESEND_API_KEY` with that key. Optional variables:
+5. **Add it to the host.** On Cloudflare (the live site): **Workers & Pages → axisax-investments-pvt-ltd-website → Settings → Variables and Secrets → Add**, type **Secret**, name `RESEND_API_KEY`. On Netlify: **Site configuration → Environment variables**. Optional variables (plain text on Cloudflare):
    - `MAIL_TO`: where enquiries go (default bkamurendo.work1@gmail.com);
    - `MAIL_FROM`: the sender (default `Axisax Website <enquiries@axisaxinvestments.co.zw>`);
    - `SEND_CONFIRMATION=false`: turns off customer confirmations.
-6. **Redeploy:** go to **Deploys → Trigger deploy**, then send a test from each form, including one with an attachment.
+6. **Test:** Cloudflare applies the secret straight away (on Netlify, go to **Deploys → Trigger deploy**). Then send a test from each form, including one with an attachment.
 
 Spam protection: a hidden honeypot field, an origin check (only the Axisax site may post), and limits on file types and sizes (PDF, Word, Excel, CSV, JPG, PNG; 4 MB in total).
 
@@ -105,11 +111,11 @@ Spam protection: a hidden honeypot field, an origin check (only the Axisax site 
 - Work happens on a separate branch (currently `claude/new-session-wktxl9`). With **branch deploys** turned on, Netlify publishes it to a preview address such as `https://claude-new-session-wktxl9--axisaxinvestments.netlify.app`, so changes can be checked before going live. Merging into `main` publishes them.
 - Netlify runs `npm run verify` (build, checks and tests) on every deploy. If anything fails, the previous version stays live.
 
-**Live site:** https://www.axisaxinvestments.co.zw/ (Netlify, Option B below; DNS on Cloudflare, also reachable at https://axisaxinvestments.netlify.app/). Netlify rebuilds and republishes automatically whenever this repository's deployed branch changes.
+**Live site:** https://www.axisaxinvestments.co.zw/ (Cloudflare Workers, Option A below; DNS also on Cloudflare). `www.axisaxinvestments.co.zw` and `axisaxinvestments.co.zw` are attached to the Worker under **Settings → Domains & Routes**, and the address without www redirects to www. Cloudflare rebuilds and republishes automatically whenever `main` changes. The earlier Netlify copy is still reachable at https://axisaxinvestments.netlify.app/, which redirects to the live domain.
 
 A domain is only the address. The site also needs a host. Pick one of these:
 
-**Option A: Cloudflare (recommended, free).** The repository includes `wrangler.jsonc`, so Cloudflare's Workers setup works as-is: connect this repository, set the build command to `npm run verify`, keep the deploy command `npx wrangler deploy`, and set the production branch to `main` (under Advanced settings). Then attach `www.axisaxinvestments.co.zw` under the project's **Settings → Domains & Routes**. Branded enquiry emails need the Netlify function, so on Cloudflare the forms use FormSubmit until the handler is ported. A small script, `cloudflare/worker.js`, runs only for `/api/*` (answers "not found" so the forms fall back to FormSubmit) and for the Google verification file (served at its exact address, which Cloudflare would otherwise redirect); everything else is served as static files.
+**Option A: Cloudflare (recommended, free).** The repository includes `wrangler.jsonc`, so Cloudflare's Workers setup works as-is: connect this repository, set the build command to `npm run verify`, keep the deploy command `npx wrangler deploy`, and set the production branch to `main` (under Advanced settings). Then attach `www.axisaxinvestments.co.zw` and `axisaxinvestments.co.zw` under the project's **Settings → Domains & Routes** (delete any existing DNS records for those names first). A small script, `cloudflare/worker.js`, runs for page addresses (not `/assets/*`): it redirects the address without www to www, serves the enquiry handler at `/api/enquiry` (see Forms above; set `RESEND_API_KEY` under **Settings → Variables and Secrets**), and serves the Google verification file at its exact address, which Cloudflare would otherwise redirect. Everything else is served as static files.
 
 The older Cloudflare Pages flow also works: It builds on Cloudflare's servers, so it doesn't use GitHub Actions.
 1. Create a free Cloudflare account and go to *Workers & Pages → Create → Pages → Connect to Git*. Choose this repository.
